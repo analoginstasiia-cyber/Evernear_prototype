@@ -175,6 +175,10 @@ body.uxon .inv{display:inline-block}
 @media(max-width:700px){#topnav [data-a=next]{display:none}#nav{position:sticky;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding:10px 0;margin-top:16px}#nav .btn{flex:1}}
 
 .prog{margin-top:8px}
+.caption{font-size:12px;line-height:1.4}.hl-m{display:none}
+@media(max-width:600px){.band{padding:28px 0}.band h2{margin-bottom:8px}.herobox{padding-top:12px}.herobox .bigh1{margin-bottom:8px}.herobox .sub{font-size:clamp(14px,4.2vw,18px);white-space:nowrap}.season{margin-bottom:10px}.hl-d{display:none}.hl-m{display:inline;white-space:nowrap}.herobox .hline{font-size:13px}
+.herotext .caption{order:-1;text-align:right;margin:-44px 0 12px;position:relative;z-index:1;color:var(--mut)}.herotext{padding-bottom:12px}.routemap{margin:12px 0 20px}.dacc summary{padding:12px 0}.prog{margin-top:0}}
+@media(max-width:700px){.gslide{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:85%;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.gslide::-webkit-scrollbar{display:none}.gslide>.card{scroll-snap-align:start}}
 #askdlg input,#askdlg textarea,#askdlg .f{width:100%;max-width:none;box-sizing:border-box}#askdlg .btns .btn{min-width:0}
 @media(max-width:600px){.herobox{text-align:center;align-items:center}.herobox .btns{display:none}.herobox .hline{margin:0}.caption{text-align:center}.sticky .btn{padding-left:8px;padding-right:8px;font-size:15px;white-space:nowrap}}
 @media(max-width:700px){#askdlg{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0}#askdlg .adlg{display:block;min-height:100%}#askdlg .adph{display:none!important}#askdlg .adform{padding:20px 16px 0;min-height:100dvh;display:flex;flex-direction:column}#askdlg .adform h2{font-size:22px;margin:0 48px 4px 0}#askdlg .adform>p.sm{margin-bottom:12px}#askdlg textarea{height:96px}#askdlg .f{margin-bottom:10px}#askdlg form{display:flex;flex-direction:column;flex:1}#askdlg form .btns{position:sticky;bottom:0;background:var(--bg);margin-top:auto;padding:10px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}#askdlg form .btns .btn{flex:1}}
@@ -248,9 +252,9 @@ body.uxon .inv{display:inline-block}
    <p class="sub">Українська група з україномовним гідом</p>
    <p class="season">Сезон 2027/28</p>
    <div class="btns eq"><a class="btn" href="#book">Забронювати місце</a><a class="btn ghost" href="#ask">Поставити питання</a></div>
-   <p class="hline">12 днів з Ушуаї · від 9 900 $ за людину · виїзди на Новий рік і в березні <span class="inv">приклад</span></p>
+   <p class="hline"><span class="hl-d">12 днів з Ушуаї · від 9 900 $ за людину · виїзди на Новий рік і в березні</span><span class="hl-m">12 днів · від 9 900 $ · Новий рік і березень</span> <span class="inv">приклад</span></p>
   </div>
-  <p class="caption">Нейко-Харбор, лютий 2026. Знято під час експедиції EVERNEAR. <span class="inv">приклад</span></p>
+  <p class="caption">Нейко-Харбор, лютий 2026.<br>Знято під час експедиції EVERNEAR. <span class="inv">приклад</span></p>
  </div>
 </section>
 
@@ -276,7 +280,7 @@ body.uxon .inv{display:inline-block}
   </div>
  </div>
  <div class="prog" id="prog"></div>
- <div class="btns"><button class="btn ghost" id="progbtn" aria-expanded="false" aria-controls="prog">Розгорнути всі 12 днів</button></div>
+ <div class="btns"><button class="btn ghost" id="progbtn" aria-expanded="false" aria-controls="prog">Показати опис усіх днів</button></div>
 </div></section>
 
 <section class="band" id="included"><div class="wrap">
@@ -476,7 +480,7 @@ body.uxon .inv{display:inline-block}
  </div>
  <h3 style="margin-top:32px">Хто поїде з вами</h3>
  <p style="margin:8px 0 0">На кожному українському рейсі — один гід. Він з групою весь рейс: від зустрічі в Ушуаї до повернення, на борту, в зодіаку і на березі.</p>
- <div class="grid2" style="margin-top:16px;align-items:stretch">
+ <div class="grid2 gslide" style="margin-top:16px;align-items:stretch">
   <div class="card gcard"><div class="ph" style="aspect-ratio:3/2;margin-bottom:16px">Портрет гіда</div><div><p class="sm" style="margin:0 0 6px">Новорічна експедиція · 27 грудня 2027 – 7 січня 2028</p><p style="margin:0;font-size:20px"><b>Андрій Коваль</b></p><p style="margin:2px 0 10px">Біолог, полярник</p><p class="sm" style="margin:0 0 12px">Родом з Києва. Кандидат біологічних наук, досліджує морських птахів Антарктики. Рік зимував на станції «Академік Вернадський» в Українській антарктичній експедиції, а відтоді щосезону повертається на півострів — уже як гід.</p><div class="gfact"><span class="sm">В Антарктиді</span><span>зимівля на «Вернадському» + 6 сезонів на експедиційних суднах, понад 40 рейсів</span></div><div class="gfact"><span class="sm">Кваліфікація</span><span>полярний гід з оцінкою PTGA, водій зодіака, перша допомога в дикій природі</span></div><div class="gfact"><span class="sm">Мови</span><span>українська, англійська, іспанська</span></div><p class="sm" style="margin:12px 0 0"><b style="color:var(--ink)">На рейсі.</b> На березі пояснює, що ви бачите і чому тварини поводяться саме так. Перекладає лекції науковців, щовечора розповідає українською план на завтра, веде новорічну вечерю групи.</p></div></div>
   <div class="card gcard"><div class="ph" style="aspect-ratio:3/2;margin-bottom:16px">Портрет гіда</div><div><p class="sm" style="margin:0 0 6px">Березнева експедиція · 4 – 15 березня 2028</p><p style="margin:0;font-size:20px"><b>Марта Левчук</b></p><p style="margin:2px 0 10px">Фотографка, полярний гід</p><p class="sm" style="margin:0 0 12px">Родом зі Львова. Магістр біології, спеціалізація — морські ссавці. 12 років знімає дику природу, з них 5 сезонів — в Антарктиді й Арктиці. Її серія про зимівлю на «Вернадському» виставлялася у Львові та Києві.</p><div class="gfact"><span class="sm">У полярних регіонах</span><span>5 сезонів: Антарктичний півострів, Шпіцберген, Гренландія — понад 35 рейсів</span></div><div class="gfact"><span class="sm">Кваліфікація</span><span>полярний гід з оцінкою PTGA, водійка зодіака, перша допомога в дикій природі</span></div><div class="gfact"><span class="sm">Мови</span><span>українська, англійська, польська</span></div><p class="sm" style="margin:12px 0 0"><b style="color:var(--ink)">На рейсі.</b> Березень — сезон китів біля півострова. Марта допоможе розпізнати їх за хвостом, підкаже, як зняти кита із зодіака навіть на телефон і не намочити техніку. Увечері — короткий розбір знімків групи.</p></div></div>
  </div>
@@ -729,7 +733,7 @@ const DAYS=[
  [12,'Ушуая','Висадка — зазвичай о 8:00–9:00. Трансфер у готель, вільний день у місті. Наступного дня — трансфер в аеропорт до рейсу додому.',['Дрейк затримав корабель — висадка пізніше. Тому квиток додому радимо купувати на наступний день після висадки: ніч у готелі вже входить у ціну'],1,'Ніч у готелі входить']
 ];
 $('#prog').innerHTML=DAYS.map(d=>`<details class="dacc"${d[0]===1?' open':''}><summary><span class="d">День ${d[0]}</span><span>${esc(d[1])}</span></summary><div class="pday"><div>${d[5]?`<span class="hotel">${esc(d[5])}</span>`:''}${d[2].split('\n').map(t=>`<p>${esc(t)}</p>`).join('')}<div class="planb sm"><i>Якщо щось піде не так:</i>${d[3].length>1?`<ul>${d[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:' '+esc(d[3][0])}</div></div><div class="pics${d[4]===1?' one':''}">${Array.from({length:d[4]},(_,i)=>`<div class="ph">Фото ${i+1} · ${esc(d[1])}</div>`).join('')}</div></div></details>`).join('');
-const progSync=()=>{const all=[...$('#prog').querySelectorAll('details')].every(d=>d.open);$('#progbtn').setAttribute('aria-expanded',all);$('#progbtn').textContent=all?'Згорнути всі дні':'Розгорнути всі 12 днів'};$('#prog').addEventListener('toggle',progSync,true);$('#progbtn').addEventListener('click',()=>{const ds=[...$('#prog').querySelectorAll('details')],all=ds.every(d=>d.open);ds.forEach((d,i)=>d.open=all?i===0:true);progSync();if(all)$('#route').scrollIntoView()});progSync();
+const progSync=()=>{const all=[...$('#prog').querySelectorAll('details')].every(d=>d.open);$('#progbtn').setAttribute('aria-expanded',all);$('#progbtn').textContent=all?'Сховати опис днів':'Показати опис усіх днів'};$('#prog').addEventListener('toggle',progSync,true);$('#progbtn').addEventListener('click',()=>{const ds=[...$('#prog').querySelectorAll('details')],all=ds.every(d=>d.open);ds.forEach((d,i)=>d.open=all?i===0:true);progSync();if(all)$('#route').scrollIntoView()});progSync();
 
 /* ---- категорії ---- */
 var viewCat=0,CATDECK={1:3,2:3,3:4,4:5,5:3};const CATS=[{n:'Стандарт',a:'14 м²',w:'ілюмінатор',d:'палуба 3',k:10,p:'9 900',f:3},{n:'Комфорт',a:'17 м²',w:'панорамне вікно',d:'палуби 3–4',k:10,p:'11 900',f:2},{n:'Преміум',a:'21 м²',w:'власний балкон',d:'палуба 4',k:8,p:'14 500',f:2},{n:'Люкс',a:'32 м²',w:'балкон і окрема вітальня',d:'палуба 5',k:4,p:'19 900',f:1},{n:'Сімейна',a:'24 м²',w:'ілюмінатор або панорамне вікно',d:'палуба 3',k:4,p:'8 900',f:2,fam:1}];
