@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVERNEAR · сірий прототип</title>
+<meta name="claude:search" content="Сірий навчальний прототип лендингу експедиції до Антарктиди для української групи: маршрут по днях, каюти, калькулятор повного бюджету, умови повернення грошей і бронювання з депозитом. Вайрфрейм без кольорів і фото з режимом UX-нотаток і демо-станами форми.">
+<style>
+/*
+VOICE: спокійний, чесний, конкретний — сірий вайрфрейм, не дизайн
+IDEA: робочий макет студії: сітка, сірі плашки, справжні тексти
+PICTURE: самі блоки й форма; місце під фото — сірий прямокутник з підписом
+COLOUR and TYPE: лише сірі; один шрифт (системний гротеск), 4 розміри
+LAYOUT: 1440 — колонка 1200 з двома колонками всередині блоків; 390 — одна колонка, липка кнопка внизу
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1b1b1b);--ink:light-dark(#1e1e1e,#ececec);--mut:light-dark(#666,#a8a8a8);
+--box:light-dark(#ececec,#2c2c2c);--box2:light-dark(#f6f6f6,#242424);--line:light-dark(#c9c9c9,#4a4a4a);
+--btn:light-dark(#1e1e1e,#ececec);--btnink:light-dark(#fff,#1b1b1b);--ux:light-dark(#555,#bbb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+input{accent-color:var(--ink)}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(32px,4.2vw,52px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 12px}
+.sm{font-size:14px;color:var(--mut)}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(40px,5vw,80px) 0;border-top:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.cxl{padding-left:20px;margin:10px 0 8px}#askdlg{border:0;padding:0;border-radius:8px;max-width:960px;width:calc(100% - 32px)}#askdlg::backdrop{background:rgba(0,0,0,.55)}.adlg{display:grid;grid-template-columns:1fr 1fr;min-height:520px}.adph{margin:0;border-radius:0;aspect-ratio:auto;height:100%}.adform{position:relative;padding:40px 32px 32px}.adform h2{margin-top:0;font-size:26px}.adform textarea{width:100%}.adx{position:absolute;top:12px;right:12px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer;font-size:16px}@media(max-width:700px){.adlg{grid-template-columns:1fr}.adph{display:none}}#ask .bookcta{max-width:none}@media(min-width:900px){#ask .bookcta p{white-space:nowrap}}.gstep{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px}.gstep button{width:44px;height:44px;border:0;background:none;font-size:22px;cursor:pointer}.gstep button:disabled{opacity:.3;cursor:default}.gstep output{min-width:44px;text-align:center;font-size:20px;font-weight:700}.bhead{position:sticky;top:65px;z-index:15;background:var(--bg);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding:16px 0 16px;margin:-16px 0 24px;border-bottom:1px solid var(--line)}#topnav[hidden],#nav[hidden]{display:none}@media(max-width:700px){.bhead{position:static;grid-template-columns:1fr}}.vsec{font-weight:600;margin:0 0 10px}.vcard{display:grid;grid-template-columns:38% 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 14px;background:var(--bg);cursor:pointer;max-width:none!important}.vcard:has(input:checked){border:2px solid var(--ink,#111)}.vph{position:relative;margin:0;border:0;border-radius:0;aspect-ratio:auto;min-height:200px}.vbadge{position:absolute;top:14px;left:14px;background:#fff;border:1px solid var(--ink,#111);border-radius:4px;padding:3px 8px;font-size:13px;font-weight:600;color:var(--ink,#111)}.vbody{padding:18px 22px;position:relative}.vbody input[type=radio]{position:absolute;opacity:0;pointer-events:none}.vtag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--mut)}.vbody h4{font-size:20px;margin:4px 0 6px}.vbody>.sm{margin:0 0 10px}.vm{display:flex;flex-direction:column;gap:6px;margin:0 0 12px;font-size:14px}.vm span{display:inline-flex;align-items:center;gap:6px}.vm svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--mut)}.vsold{cursor:default}.vfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:12px}.vprice{font-size:22px}.vsel{text-align:right}.vfree{font-size:14px;color:var(--mut)}.vchk,.vpick{display:inline-block;padding:9px 16px;border-radius:6px;font-weight:600;font-size:14px}.vpick{border:1px solid var(--ink,#111)}.vchk{display:none;background:var(--ink,#111);color:#fff}.vcard:has(input:checked) .vchk{display:inline-block}.vcard:has(input:checked) .vpick{display:none}.vint{cursor:default}.vsold .vbody{opacity:.55}@media(max-width:700px){.vcard{grid-template-columns:1fr}.vph{min-height:140px}}#bf fieldset[data-s="1"]>*{max-width:none!important}.bookcta{text-align:center;max-width:720px;margin:0 auto}.bookcta .btns{justify-content:center}.cxl li{margin-bottom:6px}.path{list-style:none;padding:0;margin:24px 0 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:st}.path li{position:relative;padding-top:28px}.path li::before{counter-increment:st;content:counter(st);position:absolute;top:0;left:0;width:22px;height:22px;border-radius:50%;background:var(--ink,#111);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}.path li::after{content:"";position:absolute;top:11px;left:30px;right:-18px;height:1px;background:var(--line)}.path li:last-child::after{display:none}.path b{display:block;margin-bottom:4px}.path .t{display:block;font-size:22px;font-weight:700;margin:6px 0 2px}.path p{margin:0;font-size:14px;color:var(--mut)}.path.p3{grid-template-columns:repeat(3,minmax(0,1fr))}.gt3{margin-top:28px}.gt3 p{margin:4px 0 0}.gt4{margin-top:24px}.gt4 .clean li{font-size:15px}.gt4 p{font-size:15px}@media(max-width:960px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}.path li::after{display:none}}@media(max-width:520px){.path{grid-template-columns:1fr}}.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin-top:16px;align-items:start}.vphoto{grid-column:span 2;aspect-ratio:4/3}.vside{grid-column:span 2}.vspecs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px;padding:0 0 16px;border-bottom:1px solid var(--line)}.vspecs div{margin:0}.vspecs dt{font-size:28px;font-weight:700;line-height:1.1}.vspecs dd{margin:4px 0 0;font-size:13px;color:var(--mut)}.vlist li{margin:0 0 10px}.dp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border:1px solid var(--line);border-radius:8px;padding:24px;margin-top:16px}.dpside{grid-column:span 1;border-right:1px solid var(--line);padding-right:20px}.dpmap{grid-column:span 3;align-self:center}.dpside .tabs{flex-wrap:wrap}.dpmini{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin:18px 0}.dpmini i{display:block;height:6px;background:var(--line);border-radius:3px}.dpmini i[data-m="5"]{width:45%}.dpmini i[data-m="4"]{width:65%}.dpmini i[data-m="3"]{width:85%}.dpmini i[data-m="2"]{width:100%}.dpmini i.on{background:var(--ink)}.dpmini b{display:block;width:100%;height:6px;border-bottom:2px dashed var(--mut)}.dplist{padding-left:22px;margin:0 0 16px}.dplist li{margin:0 0 6px}.dpkey{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.dpkey .sw{display:inline-block;width:18px;height:12px;border:1px solid #888;margin-right:6px;vertical-align:middle}.sw.c1,.dpc1{background:#f4f4f4;fill:#f4f4f4}.sw.c2,.dpc2{background:#dcdcdc;fill:#dcdcdc}.sw.c3,.dpc3{background:#b5b5b5;fill:#b5b5b5}.sw.c4,.dpc4{background:#8a8a8a;fill:#8a8a8a}.sw.c5{background:#fff;border:2px dashed #555}.tab:disabled{opacity:.45;cursor:default}.gplan{border-left:3px solid var(--ink,#111);padding-left:14px;margin-top:12px}.catlist{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:8px;max-width:820px}.catbtn{width:100%;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:10px 14px;font:inherit;cursor:pointer;text-align:left}.catbtn[aria-disabled=true]{opacity:.55}.catbtn.sel,.catbtn.act{border:2px solid var(--ink,#111);padding:9px 13px}.catbtn.act{background:#f1f1f1}.catbtn .cpk{margin-left:auto;font-weight:600;white-space:nowrap}.catbtn .sw{width:26px;height:14px;display:inline-block;border-radius:2px;border:1px solid #999}.dpc5{fill:#fff;stroke:#555;stroke-dasharray:5 3;stroke-width:2}#dpsvg{width:100%;height:auto;display:block}#dpsvg text{font:17px Inter,system-ui,sans-serif;fill:#222}#dpsvg .rm{fill:#fff;stroke:#999}#dpsvg .cb{stroke:#777}#dpsvg .mk circle{fill:#fff;stroke:#222}#dpsvg .mk text{font-weight:700;font-size:14px}@media(max-width:960px){.dp{grid-template-columns:1fr}.dpside{border-right:0;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:16px}.dpmap{grid-column:auto}}.sp-hero{aspect-ratio:21/8;margin:16px 0 24px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.g4 .card{padding:16px}.g4 h3{margin:0 0 6px;font-size:17px}.g4 p{margin:0}.sp-back{display:inline-block;margin:8px 0 0}#shipview .band h2{margin-top:0}#shipview .vspecs{grid-template-columns:repeat(6,minmax(0,1fr));border:0;padding:0}@media(max-width:960px){.vgrid,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.vphoto,.vside{grid-column:1/-1}#shipview .vspecs{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.g4{grid-template-columns:1fr}.vspecs{grid-template-columns:repeat(2,minmax(0,1fr))}#shipview .vspecs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.box{background:var(--box);border-radius:6px;padding:20px}
+.ph{background:var(--box);border:1px dashed var(--line);border-radius:6px;display:grid;place-items:center;color:var(--mut);font-size:14px;text-align:center;padding:16px}
+.card{border:1px solid var(--line);border-radius:6px;padding:20px;background:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:2px solid var(--btn);background:var(--btn);color:var(--btnink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;text-align:center}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.link{border:0;background:none;color:var(--ink);text-decoration:underline;padding:0 4px;min-height:44px;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.banner{background:var(--ink);color:var(--bg);text-align:center;font-size:14px;padding:8px 16px;font-weight:600}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;min-height:64px}
+.hwa{justify-self:end;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;white-space:nowrap}
+.hwa svg{width:22px;height:22px;flex:none}
+.logo{font-weight:800;letter-spacing:.04em;font-size:18px;text-decoration:none}
+nav.menu{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+nav.menu a{text-decoration:none;font-size:15px}
+nav.menu a:hover{text-decoration:underline}
+.menubtn{display:none}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 4px;font-weight:600}
+.kicker{font-size:14px;font-weight:600;color:var(--mut);margin-bottom:12px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font-weight:600;display:flex;gap:16px;list-style:none;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .d{flex:none;width:92px;color:var(--mut);font-weight:500}
+summary::after{content:"+";margin-left:auto;font-weight:400}
+details[open] summary::after{content:"–"}
+.day{padding:0 0 16px 108px}
+.planb{border-left:3px solid var(--line);padding-left:12px;color:var(--mut)}
+ul.clean{padding-left:20px;margin:0 0 12px}ul.clean li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.tab{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;font:inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.deck{display:block;width:100%;height:auto;margin:12px 0}.deck text{font:17px Inter,system-ui,sans-serif;fill:#222}.deck .rm{fill:#fff;stroke:#999}.deck .cb{stroke:#777}.deck .mk circle{fill:#fff;stroke:#222}.deck .mk text{font-weight:700;font-size:14px}.pk-ua{cursor:pointer}.pk-ua rect{stroke:#222;stroke-width:3}.pk-ua:hover rect,.pk-ua:focus rect{stroke-width:5}.pk-ua:focus{outline:none}.pk.sel rect{fill:#222}.pk.sel text{fill:#fff}.pk-busy text,.pk-intl text,.pk-off text{fill:#888}.pk-off rect{opacity:.35}.pk .hx{stroke:none}.swbusy{background:#e6e6e6!important}.swintl{background:repeating-linear-gradient(45deg,#fff 0 3px,#bbb 3px 5px)}.legend .sw,.dpkey .sw{display:inline-block;width:18px;height:12px;border:1px solid #888;margin-right:6px;vertical-align:middle}
+.cab{min-height:48px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;font:inherit;font-size:14px;cursor:pointer}
+.cab[disabled]{background:var(--box);color:var(--mut);cursor:not-allowed;text-decoration:line-through}
+.cab[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.cab.intl,.cab.intl[disabled]{background:repeating-linear-gradient(45deg,var(--box) 0 6px,var(--bg) 6px 12px);border-style:dashed;text-decoration:none;color:var(--mut)}
+.cab.busy{background:var(--box);color:var(--mut);text-decoration:line-through}
+.room{min-height:48px;border:1px solid var(--line);border-radius:4px;display:grid;place-items:center;font-size:14px;color:var(--mut);background:var(--box2);text-align:center;padding:4px}
+.legend{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px 20px}
+.legend li{display:flex;align-items:center;gap:8px}
+.cab.sw{display:inline-block;width:28px;min-height:20px;height:20px;cursor:default}
+.ship{display:flex;flex-direction:column;align-items:flex-end}
+.dk{border:1px solid var(--line);border-bottom:0;background:var(--box2);padding:10px 12px;font-size:14px;min-height:44px}
+.dk b{display:inline-block;width:20px}
+.dk.hull{width:100%;border-bottom:1px solid var(--line);background:var(--box);border-radius:0 0 40px 8px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;min-height:48px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+textarea{min-height:96px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:8px 0;font-weight:500;cursor:pointer}
+.opt input{width:20px;height:20px;margin-top:2px;flex:none}
+.err{color:var(--ink);font-size:14px;margin-top:6px;font-weight:600;display:none}
+.err::before{content:"! "}
+.invalid input,.invalid select{border:2px solid var(--ink)}
+.invalid .err{display:block}
+.calc-out .row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.calc-out .row b{white-space:nowrap}
+.calc-out .total{font-size:20px;font-weight:700;border-bottom:0}
+.sticky{display:none}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.more{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;margin-top:12px}
+.more::-webkit-scrollbar{display:none}
+.more .card{flex:0 0 min(280px,78%);scroll-snap-align:start;padding:12px}
+.more .ph{aspect-ratio:4/3;margin-bottom:10px}
+.morehead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-top:40px}
+.morehead .galnav{display:flex;gap:8px}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;aspect-ratio:16/7}
+.galnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
+@media(max-width:600px){.slide{aspect-ratio:4/3}}
+.hero{position:relative;min-height:calc(100svh - 101px);display:flex;align-items:flex-end;border-bottom:1px solid var(--line)}
+.heroph{position:absolute;inset:0;background:light-dark(#d4d4d4,#3a3a3a);display:flex;align-items:flex-start;justify-content:flex-end;padding:24px max(4vw,16px)}
+.heroph span{max-width:340px;font-size:14px;color:var(--mut);text-align:right}
+.herotext{position:relative;width:100%;padding-top:96px;padding-bottom:32px}
+.herobox{background:var(--bg);border-radius:6px;padding:28px;max-width:640px}
+.herobox h1{font-size:clamp(30px,3.6vw,46px)}
+.caption{margin:12px 0 0;font-size:14px;color:var(--ink);text-align:right;max-width:none}
+@media(max-width:600px){.hero{min-height:0;display:block}.heroph{position:relative;inset:auto;height:44svh;min-height:240px;padding:16px}.heroph span{text-align:left}.herotext{padding-top:0;padding-bottom:24px}.herobox{padding:20px 0 0;border-radius:0}.caption{text-align:left;color:var(--mut);order:-1;margin:8px 0 0}.herotext{display:flex;flex-direction:column}}
+/* UX-нотатки */
+.ux{display:none;border:2px dashed var(--ux);border-radius:6px;padding:12px 14px;margin:0 0 20px;font-size:14px;color:var(--ux);background:var(--box2)}
+.ux b{color:var(--ink)}
+body.uxon .ux{display:block}
+.inv{display:none;font-size:12px;font-weight:700;border:1px solid var(--ux);color:var(--ux);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+body.uxon .inv{display:inline-block}
+.uxtoggle{position:fixed;right:16px;bottom:16px;z-index:40;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+/* сторінка бронювання */
+.view{display:none}.view.on{display:block}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px;padding:0;list-style:none;font-size:14px}
+.steps li{padding:6px 10px;border:1px solid var(--line);border-radius:4px;color:var(--mut)}
+.steps li.cur{border-color:var(--ink);color:var(--ink);font-weight:700}
+.steps li.done{color:var(--ink)}
+.form{max-width:640px}#bf{max-width:960px}#bf fieldset:not([data-s="4"]):not([data-s="3"])>*{max-width:640px}#bf fieldset[data-s="3"]>.opt,#bf fieldset[data-s="3"]>div>.opt{max-width:640px}
+.state{max-width:640px}
+.summary{border:1px solid var(--line);border-radius:6px;padding:16px;margin:12px 0}
+@media(max-width:900px){
+ .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+ nav.menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:8px 16px 16px;border-bottom:1px solid var(--line);gap:0}
+ nav.menu a{padding:12px 0;border-bottom:1px solid var(--line)}
+ body.navopen nav.menu{display:flex}
+ .menubtn{display:inline-flex;margin-left:auto;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;align-items:center}
+ header.top .wrap{grid-template-columns:auto 1fr auto auto;gap:12px}.hwa span{display:none}.menubtn{justify-self:end}
+ .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:12px;align-items:center}
+ .sticky .btn{flex:1}
+ body{padding-bottom:76px}
+ .uxtoggle{bottom:88px}
+ .day{padding-left:0}
+ summary .d{width:72px}
+ 
+ .stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-weight:700}
+}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.tiers h3{font-size:16px;margin:0 0 4px}
+.tiers ul{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.5}
+.tiers .tag{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.tiers .t2{border-style:dashed}
+.tiers .t4{background:var(--box);border-color:transparent}
+@media(max-width:960px){.tiers{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.tiers{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);background:var(--bg)}
+.bigh1{font-size:clamp(48px,7vw,96px)!important;line-height:1;letter-spacing:-.02em;margin:8px 0 12px}
+.lead{font-size:18px;margin:0 0 4px}.leadsub{margin:0 0 16px}
+.hfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 4px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hfacts dt{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.hfacts dd{margin:2px 0 0;font-weight:600}
+.hfacts a.sm{font-weight:400;color:var(--mut)}
+.promo{position:relative;border-radius:8px;overflow:hidden;min-height:440px;display:flex;align-items:center;background:light-dark(#d4d4d4,#3a3a3a)}
+.promo .phn{position:absolute;right:24px;top:20px;max-width:300px;font-size:14px;color:var(--mut);text-align:right}
+.promo .in{position:relative;padding:clamp(24px,6vw,96px)}
+.promo .it{font-style:italic;font-family:Georgia,"Times New Roman",serif;font-size:clamp(24px,3vw,40px);margin:0}
+.promo h2{font-size:clamp(32px,4.6vw,64px);line-height:1.05;margin:4px 0 24px;max-width:16ch}
+@media(max-width:600px){.promo{min-height:360px}.promo .phn{position:relative;right:auto;top:auto;text-align:left;padding:16px 16px 0}.promo{flex-direction:column;align-items:flex-start}}
+.sub{font-size:18px;margin:0 0 4px;font-weight:500}
+.season{font-size:14px;color:var(--mut);margin:0 0 20px}
+.hline{margin:16px 0 0;font-size:14px;color:var(--mut)}
+.prog{margin-top:8px}
+.pday{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:28px 0;border-top:1px solid var(--line)}
+.pday h3{margin:0 0 8px;font-size:20px}
+.pday h3 .n{color:var(--mut);font-weight:600;margin-right:8px}
+.pday p{margin:0 0 10px;max-width:60ch}
+.pday .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pday .pics.one{grid-template-columns:1fr}
+.pday .pics .ph{aspect-ratio:4/3;font-size:13px}
+.pday .pics.one .ph{aspect-ratio:8/3}
+.prog.short .pday.more{display:none}
+.pday .planb ul{margin:4px 0 0;padding-left:18px}
+.hotel{display:inline-block;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+@media(max-width:800px){.pday{grid-template-columns:1fr;gap:12px}}
+.routemap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start;margin:24px 0 32px}
+.routemap{align-items:stretch!important}.routemap>div>p:first-child{margin-top:0}.routemap>div>p:last-child{margin-bottom:0}.routemap .ph{aspect-ratio:auto;height:100%;min-height:280px}
+.ov li{margin:0 0 10px}
+.ov b{display:inline-block;min-width:92px}
+.bonus{border:1px dashed var(--line);border-radius:6px;padding:20px;margin-top:32px;background:var(--box2)}
+.bonus ul{margin:8px 0 0}
+.bgrid.b3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:520px){.bgrid.b3{grid-template-columns:1fr}}
+.bonus.nob{border:0;background:none;padding:0;margin:0}
+.icons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin:24px 0 32px;text-align:center}
+.ico .circ{width:88px;height:88px;border:2px solid var(--ink);border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:12px;color:var(--mut)}
+.ico span{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.incl ul{list-style:none;padding:0;margin:8px 0 0}.incl li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
+.incl .yes li::before{content:"✓";position:absolute;left:4px;font-weight:700}.incl .no li::before{content:"✕";position:absolute;left:4px;font-weight:700}
+.lvlkey{margin:8px 0 4px}.lvlkey p{margin:2px 0}.lvlkey .lk{font-weight:600}.lvlkey .lr{display:grid;grid-template-columns:100px minmax(0,1fr)}#extras p,#bonuses p{max-width:none}.xwrap{position:relative}.xgrid{--cw:calc(min(1200px,100vw) - 2*max(4vw,16px));display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:calc((var(--cw) - 36px)/4);margin-right:calc(50% - 50vw);padding-right:max(4vw,16px);cursor:grab;user-select:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.xgrid::-webkit-scrollbar{display:none}.xgrid>.card{scroll-snap-align:start}.xgrid.drag{cursor:grabbing;scroll-snap-type:none}.xgrid img,.xgrid .ph{pointer-events:none}.xnav{display:none;gap:8px;justify-content:flex-end;margin-top:12px}.xnav button{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:18px;cursor:pointer}.xnav button:disabled{opacity:.35;cursor:default}@media(max-width:960px){.xgrid{grid-auto-columns:calc((var(--cw) - 12px)/2.3)}}@media(max-width:520px){.xgrid{grid-auto-columns:80%}}.bgrid.b4x{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:16px}.h2sub{font-size:.5em;font-weight:500;color:var(--mut);vertical-align:middle}.bgrid.b4x .bintro{padding:4px 12px 0 0}.only{display:inline-block;font-weight:700;color:var(--ink,#111);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}@media(max-width:960px){.bgrid.b4x{grid-template-columns:repeat(2,minmax(0,1fr))!important}.bgrid.b4x .bintro{grid-column:1/-1}}@media(max-width:520px){.bgrid.b4x{grid-template-columns:1fr!important}}
+.xgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
+.xcard{padding:12px;display:flex;flex-direction:column}.xcard .ph{aspect-ratio:4/3;margin-bottom:10px}.xcard .lvl{font-size:13px;color:var(--mut);margin-bottom:4px}.xcard p{margin:6px 0 0}.xcard .xprice{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:960px){.icons{grid-template-columns:repeat(3,minmax(0,1fr))}.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.icons{grid-template-columns:repeat(2,minmax(0,1fr))}.xgrid{grid-template-columns:1fr}}
+.bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}.bgrid .card{padding:12px}.bgrid .ph{aspect-ratio:4/3;margin-bottom:10px}.bgrid p{margin:6px 0 0}
+@media(max-width:960px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.bgrid{grid-template-columns:1fr}}
+.day p{max-width:68ch}
+@media(max-width:800px){.routemap{grid-template-columns:1fr;gap:16px}}
+.btns.eq .btn{flex:0 0 auto;min-width:200px;white-space:nowrap}.herobox:has(.bigh1){max-width:none;width:fit-content}.bigh1{font-size:clamp(40px,5.6vw,80px)!important}
+@media(max-width:600px){.hfacts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hfacts div:nth-child(3){grid-column:1/-1}.btns.eq .btn{flex:1 1 100%}.lead{font-size:16px}.heroph{height:34svh!important;min-height:200px!important}}
+.gcard{height:100%;box-sizing:border-box;display:flex;flex-direction:column}.gfact{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}@media(max-width:700px){.gfact{grid-template-columns:1fr;gap:2px}}.ftr-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.ftr h4{font-size:15px;margin:0 0 8px}.ftr ul{list-style:none;padding:0;margin:0}.ftr .clean li{margin:0 0 6px}.ftr-logo{font-weight:700;letter-spacing:.08em;margin:0 0 8px}.ftr-badge{width:150px;height:48px;font-size:12px;margin-top:12px}.ftr-bottom{border-top:1px solid var(--line);margin:24px 0 0;padding-top:16px}@media(max-width:900px){.ftr-g{grid-template-columns:1fr 1fr}}@media(max-width:520px){.ftr-g{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="banner">Навчальний прототип. Оплата не списується.</div>
+<header class="top"><div class="wrap">
+ <a class="logo" href="#top">EVERNEAR</a>
+ <nav class="menu" id="menu" aria-label="Розділи">
+  <a href="#route">Програма</a><a href="#included">Що входить</a><a href="#vessel">Судно</a><a href="#ship">Каюти</a><a href="#getthere">Як дістатися</a><a href="#money">Умови</a><a href="#about">Про нас</a>
+ </nav>
+ <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menu">Меню</button>
+ <a class="hwa" href="https://wa.me/380670000000" aria-label="WhatsApp: +380 67 000 00 00"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>+380 67 000 00 00</span></a>
+</div></header>
+
+<!-- ===================== ЛЕНДИНГ ===================== -->
+<main id="landing" class="view on">
+
+<section class="hero" id="top">
+ <div class="heroph" aria-hidden="true"><span>Фото на весь екран: масштаб і тиша — людина або човен-зодіак на тлі льоду. Справжнє фото з експедиції, не стокове; без пінгвінів. Вирішуємо в дизайні.</span></div>
+ <div class="wrap herotext">
+  <div class="ux"><b>1 · Перший екран.</b> Рішення Анастасії 08.12: фото на весь екран + підпис до фото — зачепити за 3 секунди. Питання: «Що це, коли, скільки і чи це для мене?» (шляхи A2, B2, C2). Правки 13.12: дві кнопки, менше тексту, рядок фактів прибрано. Тест 5 секунд — тут: тонкий рядок «12 днів · ціна · місяці» лишено як пропозицію наставника (ціна й дати на першому екрані — у Bodo й Kalipso; позиція «прозорість»), Анастасія вирішує. Підпис до фото — де і коли знято: доказ, що фото справжнє (ТЗ: без стокових айсбергів).</div>
+  <div class="herobox">
+   <h1 class="bigh1">Антарктична<br>експедиція</h1>
+   <p class="sub">Українська група з україномовним гідом</p>
+   <p class="season">Сезон 2027/28</p>
+   <div class="btns eq"><a class="btn" href="#book">Забронювати місце</a><a class="btn ghost" href="#ask">Поставити питання</a></div>
+   <p class="hline">12 днів з Ушуаї · від 9 900 $ за людину · виїзди на Новий рік і в березні <span class="inv">приклад</span></p>
+  </div>
+  <p class="caption">Нейко-Харбор, лютий 2026. Знято під час експедиції EVERNEAR. <span class="inv">приклад</span></p>
+ </div>
+</section>
+
+<section class="band" id="route"><div class="wrap">
+ <div class="ux"><b>3 · Програма експедиції.</b> «Що я побачу? А якщо шторм?» (A4; №2, №5). Обов'язковий блок ТЗ. Правки Анастасії 13.12: назва «Програма експедиції»; по днях, як у Kalipso — заголовок дня, 2–3 речення, 1–2 фото; спершу 4 дні, решта за кнопкою. Готель в Ушуаї до й після — входить (як у New Way: 2 ночі; Bodo: 1 ніч; Kalipso: не входить). Місця — справжні точки класичного маршруту; розклад — приклад, не рішення.</div>
+ <h2>Програма експедиції</h2>
+ <div class="routemap">
+  <div class="ph">Мапа маршруту: Ушуая → протока Бігль → протока Дрейка → Південні Шетландські острови → Антарктичний півострів → назад. Точки висадок — кружечками.</div>
+  <div>
+   <p>Виходимо з Ушуаї — найпівденнішого міста світу. Дві доби морем через протоку Дрейка, потім 5 днів біля Антарктичного півострова: до двох виходів на день — на берег або на човнах-зодіаках між айсбергами.</p>
+   <ul class="clean ov">
+    <li><b>День 1</b> Ушуая, ніч у готелі</li>
+    <li><b>День 2</b> посадка, протока Бігль</li>
+    <li><b>Дні 3–4</b> протока Дрейка</li>
+    <li><b>Дні 5–9</b> Антарктида</li>
+    <li><b>Дні 10–11</b> протока Дрейка</li>
+    <li><b>День 12</b> Ушуая, ніч у готелі</li>
+   </ul>
+   <p class="sm" style="margin-bottom:4px">Точні місця висадок щоранку обирають капітан і керівник експедиції залежно від погоди.</p>
+   <p class="sm">У програмі — місця, де ми зазвичай буваємо, а під кожним днем — що робимо, якщо щось піде не так.</p>
+   <p class="sm" style="margin-bottom:4px">ⓘ Сезон експедицій — з грудня по березень: у Південній півкулі в цей час літо.</p>
+   <p class="sm">Сонце сідає пізно — у грудні близько 22:00. Температура повітря на березі — зазвичай близько 0 °C.</p>
+  </div>
+ </div>
+ <div class="prog short" id="prog"></div>
+ <div class="btns"><button class="btn ghost" id="progbtn" aria-expanded="false" aria-controls="prog">Показати всю програму · 12 днів</button></div>
+</div></section>
+
+<section class="band" id="included"><div class="wrap">
+ <div class="ux"><b>Що входить у вартість.</b> Рішення Анастасії 13.12: після програми — окремими блоками «що включено», «що додатково», «що бонусно», як в Aurora (сітка іконок + ✓/✗). Перевага над Aurora: у нас ✗ лише переліт, страховка й особисті витрати; чайові й 2 ночі в готелі — у ціні (в Aurora чайові 20 $/день додаються до рахунку, готель — 1 ніч).</div>
+ <h2>Що входить у вартість</h2>
+ <div class="icons"><div class="ico"><div class="circ" aria-hidden="true">іконка</div><span>Висадки на берег</span></div><div class="ico"><div class="circ" aria-hidden="true">іконка</div><span>Прогулянки на зодіаках</span></div><div class="ico"><div class="circ" aria-hidden="true">іконка</div><span>Лекції науковців</span></div><div class="ico"><div class="circ" aria-hidden="true">іконка</div><span>Україномовний гід</span></div><div class="ico"><div class="circ" aria-hidden="true">іконка</div><span>Лікар на борту</span></div><div class="ico"><div class="circ" aria-hidden="true">іконка</div><span>Інструктажі з безпеки</span></div></div>
+ <div class="grid2 incl">
+  <div class="card"><h3>Включено</h3><ul class="yes"><li>2 ночі в готелі в Ушуаї зі сніданком — до посадки й після повернення</li><li>Трансфери аеропорт — готель — порт — готель — аеропорт</li><li>Каюта обраної категорії, повний пансіон</li><li>Напої з бару</li><li>Швидкий Wi-Fi на борту — без доплат</li><li>Чайові команді</li><li>Куртка — у подарунок, чоботи — на час рейсу</li><li>Портові збори й дозволи на висадки</li></ul></div>
+  <div class="card"><h3>Не включено</h3><ul class="no"><li><b>Переліт до Ушуаї і назад</b> — квитки купуєте самі. Вам підберуть маршрут із запасом часу, а якщо з вашого міста їдуть ще люди з групи, запропонують летіти разом</li><li><b>Страховка з медичною евакуацією</b> — обов'язкова, з покриттям евакуації від 500 000 $ <span class="inv">приклад</span>. Вам підкажуть, які поліси краще купувати, і перевірять ваш</li><li><b>Витрати в Ушуаї поза програмою</b> — кафе й ресторани в місті, екскурсії та розваги на власний вибір, сувеніри</li></ul><p class="sm" style="margin-top:12px">Вартість експедиції з обраними активностями побачите під час бронювання, ще до оплати.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="extras"><div class="wrap">
+ <div class="ux"><b>Що пропонуємо додатково.</b> Рішення Анастасії 13.12: опції додаються під час бронювання — клієнт до поїздки має готовий пакет і бачить повну ціну, на борту нічого не доплачує. Рівень підготовки — відповідь на страх «чи я впораюсь?»; «Складно» прибрано (таких активностей немає, А. 13.12). Сітка лендингу — 4 колонки; усе, що більше 4, — карусель зі скролом (А. 13.12). Ціни фіксовані за весь рейс (у конкурентів «від» — бо в каталозі рейси різної тривалості; у нас один формат 12 днів). Суми — приклад, не рішення (орієнтири Aurora: каяк від 1 330 $, веслування від 640 $, снорклінг від 675 $, снігоступи від 370 $, кемпінг від 165 $ — bunniktours.com.au). Фотографа прибрано (А. 13.12).</div>
+ <h2>Що пропонуємо додатково</h2>
+ <p>Додаєте під час бронювання — і одразу бачите повну ціну поїздки.<br>На борту доплачувати не потрібно. Місць на кожну активність обмежено.</p>
+ <div class="lvlkey"><p class="sm"><b>Навантаження</b> — щоб одразу було видно, чи вам це підійде:</p><p class="sm lr"><span class="lk">○ Легко</span> спеціальних навичок не треба: підійде кожному, хто ходить на звичайні висадки.</p><p class="sm lr"><span class="lk">○○ Помірно</span> потрібна базова форма: 2–3 години активного руху, а на воді — впевнено триматися на плаву.</p></div>
+ <div class="xgrid" id="xgrid"><div class="card xcard"><div class="ph">Фото · Морський каяк</div><div class="lvl" title="Помірно"><span aria-hidden="true">○○</span> Помірно</div><b>Морський каяк</b><p class="sm">Кілька виходів на двомісному каяку серед льоду з гідом-каякером. Досвід не потрібен, але треба впевнено триматися у воді. Від 16 років.</p><p class="xprice"><b>690 $</b> <span class="sm">на особу за рейс</span></p></div><div class="card xcard"><div class="ph">Фото · Веслування</div><div class="lvl" title="Легко"><span aria-hidden="true">○</span> Легко</div><b>Веслування</b><p class="sm">Надувні каяки біля берега і між крижинами — для тих, хто вперше тримає весло.</p><p class="xprice"><b>390 $</b> <span class="sm">на особу за рейс</span></p></div><div class="card xcard"><div class="ph">Фото · Снорклінг</div><div class="lvl" title="Помірно"><span aria-hidden="true">○○</span> Помірно</div><b>Снорклінг</b><p class="sm">Пірнання з маскою в сухому гідрокостюмі під наглядом інструктора: лід і життя під водою зблизька.</p><p class="xprice"><b>490 $</b> <span class="sm">на особу за рейс</span></p></div><div class="card xcard"><div class="ph">Фото · Ходьба на снігоступах</div><div class="lvl" title="Помірно"><span aria-hidden="true">○○</span> Помірно</div><b>Ходьба на снігоступах</b><p class="sm">Прогулянка пологими схилами туди, куди в звичайному взутті не дійти.</p><p class="xprice"><b>150 $</b> <span class="sm">на особу за рейс</span></p></div><div class="card xcard"><div class="ph">Фото · Ніч на березі Антарктиди</div><div class="lvl" title="Легко"><span aria-hidden="true">○</span> Легко</div><b>Ніч на березі Антарктиди</b><p class="sm">Ночівля просто неба: після вечері — на берег, сон у теплому спальнику на снігу, вранці — назад на корабель.</p><p class="xprice"><b>250 $</b> <span class="sm">на особу за рейс</span></p></div></div>
+</div></section>
+
+<section class="band" id="bonuses"><div class="wrap">
+<div class="bonus nob">
+  <h2 style="margin:0">Бонусно <span class="h2sub">(за сприятливої погоди)</span></h2>
+  <p>Усе, що відбудеться, — включено у вартість.</p>
+  <div class="bgrid b4x">
+   <div class="card"><div class="ph">Фото · станція</div><b>Станція «Академік Вернадський»</b><p class="sm">Українська антарктична станція. Якщо станція зможе прийняти групу: екскурсія 30–45 хвилин, усього на станції — до 3 годин.</p></div>
+   <div class="card"><div class="ph">Фото · нічне небо</div><b>Полярне сяйво</b><p class="sm"><span class="only">Лише на березневому рейсі</span></p><p class="sm">Ночі вже темні, і за ясного неба над льодом можна побачити південне сяйво.</p><p class="sm">У грудні ночі світлі — сяйва не буде.</p></div>
+   <div class="card"><div class="ph">Фото · Порт-Локрой</div><b>Порт-Локрой: музей і пошта</b><p class="sm">Британська база 1944 року, тепер музей. З місцевої пошти можна надіслати листівку додому. Висадка можлива не щоразу: туди одночасно пускають обмежену кількість людей.</p></div>
+   <div class="card"><div class="ph">Фото · купання</div><b>Полярне купання</b><p class="sm">Кілька секунд у крижаній воді біля берега — для охочих, під наглядом лікаря. Потім — гарячий душ і рушник на борту.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- Блок «Група» збережено (13.12): повернемо разом із розділом про гіда -->
+<template id="group-later">
+<section class="band" id="group" data-later="guide"><div class="wrap">
+ <div class="ux"><b>2 · Українська група.</b> «З ким я поїду? А якщо група не набереться?» (A3; цитати №7, №10, №11). Гід з обличчям, мова, гарантований виїзд групи за будь-якої кількості (рішення 13.12), політика продажів словами Анастасії.</div>
+ <div class="grid2">
+  <div>
+   <h2>10 кают, один гід, одна мова</h2>
+   <p>Новорічний рейс веде Андрій Коваль, березневий — Марта Левчук. Гід зустрічає групу в Ушуаї і всі 12 днів поруч на висадках і лекціях.</p>
+   <div class="box"><h3>Як збирається група</h3><p>Група їде за будь-якої кількості учасників: україномовний гід буде з вами, навіть якщо вас двоє. Вільні місця на судні займуть гості міжнародної групи.</p></div>
+  </div>
+  <div>
+   <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px"><div class="ph" style="width:96px;height:96px;flex:none">Фото гіда</div><div><b>Андрій Коваль і Марта Левчук</b><br><span class="sm">україномовні гіди · 6 і 5 сезонів в Антарктиді</span></div></div>
+   <p class="sm">Українська група формується окремо та подорожує з україномовним гідом. Місця на рейсах EVERNEAR не продаються громадянам рф. Водночас експедиція є міжнародною, тому на борту можуть перебувати мандрівники з різних країн.</p>
+   <div class="btns"><a class="btn" href="#book">Обрати каюту в цій групі</a><a class="btn link" href="#ask">Поставити питання</a></div>
+  </div>
+ </div>
+</div></section>
+
+</template>
+
+<template id="hard-later">
+<section class="band" id="hard"><div class="wrap">
+ <div class="ux"><b>4 · Хто веде і що складно.</b> «Я витримаю Дрейк? Кому це не підходить?» (C3; №3, №4). Чесно про складне до оплати — голос «чесний про ризики».</div>
+ <div class="grid2">
+  <div>
+   <h2>Що буде складно — кажемо до оплати</h2>
+   <p>Спортивна підготовка не потрібна. Потрібна готовність до хитавиці, холоду й змін планів.</p>
+   <ul class="clean">
+    <li><b>Дрейк</b> — дві доби хитавиці в кожен бік.</li>
+    <li><b>Морська хвороба</b> — лікар і ліки на борту.</li>
+    <li><b>Висадки</b> — з човна-зодіака на берег, допомагають гіди.</li>
+    <li><b>Каяк</b> — за доплату, треба впевнено триматися у воді; див. «Що пропонуємо додатково».</li>
+   </ul>
+   <div class="box"><b>Кому не варто:</b> якщо вам складно самостійно спуститися трапом у човен або медичні обмеження не дозволяють довго бути далеко від лікарні.</div>
+  </div>
+  <div>
+   <h3>Команда</h3>
+   <ul class="clean"><li>Керівник експедиції</li><li>8 гідів на висадках</li><li>Лікар</li><li>Науковці-лектори</li><li>Андрій Коваль або Марта Левчук — україномовний гід</li></ul>
+  </div>
+ </div>
+</div></section>
+</template>
+
+<section class="band" id="vessel"><div class="wrap">
+ <div class="ux"><b>5а · Судно (коротко).</b> Рішення Анастасії 13.12: як Aurora й Antarctica21 — на лендингу головне про судно, детально — окрема сторінка «Про судно» (#sudno). Тут: фото, 4 цифри, 4 переваги, посилання. Судно в Антарктиді щосезону з 2017 — 10 сезонів до 2027/28.</div>
+ <h2>EVERNEAR Horizon: 10 сезонів в Антарктиді</h2>
+ <p>Наше власне судно. Ходить в Антарктиду щосезону з 2017 року, у 2025-му повністю оновили каюти й салони.</p>
+ <div class="vgrid">
+  <div class="ph vphoto">Фото · Судно серед льоду біля півострова</div>
+  <div class="vside">
+   <dl class="vspecs"><div><dt>10</dt><dd>кают в українській групі</dd></div><div><dt>70</dt><dd>гостей на рейсі, не більше</dd></div><div><dt>50</dt><dd>екіпаж і команда експедиції <span class="inv">приклад</span></dd></div><div><dt>10</dt><dd>сезонів в Антарктиді</dd></div></dl>
+   <ul class="clean vlist">
+    <li><b>Уся група — на березі разом.</b> За правилами IAATO на березі одночасно може бути не більше 100 людей, тож малий корабель висаджує всіх, а не по черзі.</li>
+    <li><b>Менше хитає в Дрейку.</b> Стабілізатори качки.</li>
+    <li><b>Полярний сертифікат.</b> Льодовий клас PC6, судно відповідає Полярному кодексу ІМО.</li>
+    <li><b>Лікар і медпункт на борту.</b></li>
+   </ul>
+   <p><a class="btn ghost" href="#sudno">Детальніше про судно →</a></p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="ship"><div class="wrap">
+ <div class="ux"><b>5б · Каюти.</b> «Де я житиму і скільки коштує моя каюта?» (A5, C4; №8). Варіант D: категорія, за бажанням — конкретна каюта на плані палуб. Три стани: вільна в українській групі / зайнята / міжнародна група (не обирається, але й не «зайнята» — без штучного дефіциту). Розміщення групи на палубах 3–4, номери кают і 3 категорії — вигадано для макета.</div>
+ <h2>Каюти</h2>
+ <p>5 категорій: від стандарту з ілюмінатором до люксу з балконом і вітальнею, а також сімейна каюта на 3–4 гостей. У кожній каюті — власна ванна кімната.</p>
+ <div class="xgrid" id="cats" tabindex="0" aria-label="Категорії кают"></div>
+ <p style="margin-top:16px">Конкретну каюту обираєте під час бронювання. Подивитися заздалегідь, які каюти вільні в українській групі, можна на плані палуб.</p>
+ <div class="btns"><button class="btn ghost" id="deckbtn" aria-expanded="false" aria-controls="deckbox">Відкрити план палуб</button></div>
+ <div id="deckbox" hidden class="card" style="margin-top:16px">
+  <h3>План судна: обрати можна каюти української групи</h3>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="false" data-deck="5">Палуба 5</button><button class="tab" role="tab" aria-selected="false" data-deck="4">Палуба 4</button><button class="tab" role="tab" aria-selected="true" data-deck="3">Палуба 3</button><button class="tab" role="tab" aria-selected="false" data-deck="2">Палуба 2</button></div>
+  <ul class="legend sm"><li><span class="sw c1" style="border:2px solid #222"></span>Вільна в українській групі — можна обрати (колір = категорія)</li><li><span class="sw c1 swbusy"></span>Зайнята</li><li><span class="sw swintl"></span>Міжнародна група цього ж рейсу — не обирається</li></ul><ul class="dpkey sm" style="grid-template-columns:repeat(5,auto);justify-content:start;gap:16px;margin:8px 0"><li><span class="sw c1"></span>Стандарт</li><li><span class="sw c2"></span>Комфорт</li><li><span class="sw c3"></span>Преміум</li><li><span class="sw c4"></span>Люкс</li><li><span class="sw c5"></span>Сімейна</li></ul>
+  <p class="sm">Корма ← · → ніс. Ціна каюти — як у її категорії. Зайнятість показано для новорічного рейсу; для березневого — на кроці бронювання.</p>
+  <svg class="deck" id="deck" viewBox="0 0 1000 230" role="img" aria-label="План палуби: обрати можна каюти української групи"></svg>
+  <p class="sm" id="deckhint"></p>
+  <p id="deckpick" class="sm">Каюту не обрано.</p><div class="btns" id="deckgo" hidden><a class="btn" href="#book">Забронювати цю каюту</a></div>
+ </div>
+ <div class="box" style="margin-top:20px"><b>Гарантія каюти.</b> Якщо обрана каюта стане недоступною, попередимо заздалегідь і запропонуємо таку саму. Немає такої — каюта вищої категорії без доплати, нижчої — тільки з вашої згоди й з поверненням різниці, або скасування з поверненням усіх коштів за експедицію.</div>
+</div></section>
+
+
+
+<section class="band" id="getthere"><div class="wrap">
+ <div class="ux"><b>7 · Як дістатися до Ушуаї.</b> «Хто допоможе, якщо рейс зірветься?» (B4; №6). Варіант Б (рішення Анастасії 13.12): у блоці — лише спільна частина шляху й 3 факти, без цін і без вкладок; подробиці (Україна, запас між рейсами, багаж, зірваний рейс) — у FAQ. Джерела часу: Swoop, Antarctica Travel Group.</div>
+ <h2>Як дістатися до Ушуаї</h2>
+ <p>З будь-якого міста шлях сходиться в Буенос-Айресі.</p>
+ <ol class="path p3" id="routes">
+  <li><b>Ваше місто</b><p>Звідки завгодно. З України — через аеропорти Польщі.</p></li>
+  <li><b>Буенос-Айрес</b><p>Сюди прилітають міжнародні рейси. Звідси до Ушуаї ≈ 3,5 год.</p></li>
+  <li><b>Ушуая</b><p>Зустріч в аеропорту й ніч у готелі вже входять. Наступного дня — посадка.</p></li>
+ </ol>
+ <div class="grid3 gt3">
+  <div class="box"><b>Квитки купуєте самі</b><p>Маршрут із запасом часу вам допоможуть підібрати.</p></div>
+  <div class="box"><b>Судно не чекає</b><p>Прилітайте в Ушуаю щонайменше за день до посадки.</p></div>
+  <div class="box"><b>Рейс зірвався</b><p>Пишіть нам у будь-який час — вам допоможуть.</p></div>
+ </div>
+ <p class="sm" style="margin-top:16px">Виїжджаєте з України — перевірте правила перетину кордону ще до бронювання. <a href="#faq-road" data-openfaq>Детальніше про дорогу — у питаннях</a></p>
+</div></section>
+
+<section class="band" id="money"><div class="wrap">
+ <div class="ux"><b>8 · Що буде з грошима.</b> «Що я втрачу, якщо передумаю?» (A6, B5, C5; №1, №6, №7). Обов'язковий. Головний аргумент позиції «фінансова прозорість». Шкала скасування — бізнес-гіпотеза Анастасії.</div>
+ <h2>Умови оплати й скасування</h2>
+ <p>Тут усе, що в договорі стосується грошей. Без дрібного шрифту.</p>
+ <div class="box" style="margin-bottom:16px"><b>Оплата у два етапи</b><br>Під час бронювання — депозит 20% від вартості експедиції й обраних активностей.<br>За 3 місяці до початку експедиції — решта 80%.<br>Бронюєте пізніше ніж за 3 місяці — оплачуєте всю суму одразу.<br><span class="sm">Початок експедиції — день посадки на судно в Ушуаї.</span></div>
+ <table class="stack"><thead><tr><th style="width:34%">Ситуація</th><th>Що відбувається</th></tr></thead><tbody id="iftable"></tbody></table>
+</div></section>
+
+<section class="band" id="booking"><div class="wrap">
+ <div class="ux"><b>9 · Бронювання.</b> «Скільки полів і що станеться після оплати?» (A7, B6, C6). Обов'язковий. 5 кроків, 8 полів до депозиту (Baymard); паспорт і дієта — після. Форма — окрема сторінка (#book).</div>
+ <div class="bookcta">
+  <h2>Закріпити каюту за 20%</h2><p>Сьогодні ви платите лише депозит, решту — за 3 місяці до початку експедиції.</p>
+  <div class="btns"><a class="btn" href="#book">Забронювати місце</a><a class="btn link" href="#book">або зарезервувати на 24 години без оплати</a></div>
+ </div>
+</div></section>
+
+
+<section class="band" id="faq"><div class="wrap">
+ <div class="ux"><b>11 · FAQ</b> (резервний кандидат; рішення Анастасії — лишається й розширюється). Організаційні питання, 1–2 речення + посилання на блок.</div>
+ <h2>Короткі відповіді на організаційні питання</h2>
+ <div id="faqlist"></div>
+</div></section>
+
+<section class="band" id="ask"><div class="wrap">
+ <div class="ux"><b>10 · Питання</b> (рішення Анастасії 13.12: після FAQ, від імені команди; форма — у вікні, як у Lindblad, але відкривається лише по кнопці, без автопоказу). «Хочу спершу поговорити з людиною» (B6). Усі кнопки «Поставити питання / Написати нам» відкривають це вікно.</div>
+ <div class="bookcta">
+  <h2>Не знайшли відповіді?</h2><p>Напишіть нам — відповімо українською, дзвінком, у WhatsApp або листом. Зазвичай протягом доби. <span class="inv">приклад</span></p>
+  <div class="btns"><button class="btn" type="button" data-ask>Поставити питання</button></div>
+ </div>
+</div></section>
+
+<dialog id="askdlg" aria-labelledby="askttl">
+ <div class="adlg">
+  <div class="ph adph">Фото: група на березі або в зодіаку<br>(без пінгвінів — за ТЗ)</div>
+  <div class="adform">
+   <button class="adx" type="button" aria-label="Закрити" data-askclose>✕</button>
+   <h2 id="askttl">Поставте питання команді</h2>
+   <p class="sm">Відповімо українською, зазвичай протягом доби. <span class="inv">приклад</span></p>
+   <form id="askform" novalidate>
+    <div class="f"><label for="a-name">Ім'я</label><input type="text" id="a-name" autocomplete="given-name"><div class="err">Вкажіть ім'я — так до вас звертатимемося.</div></div>
+    <div class="f"><label for="a-contact">Телефон (WhatsApp) або пошта</label><input type="text" id="a-contact" placeholder="+380… або name@gmail.com"><div class="err">Залиште телефон або пошту — інакше нам не буде куди відповісти.</div></div>
+    <label for="a-q">Ваше питання</label><textarea id="a-q" rows="4"></textarea>
+    <p class="sm">Натискаючи кнопку, ви погоджуєтеся з <a href="#">політикою конфіденційності</a>. Розсилок без вашої згоди не надсилаємо.</p>
+    <div class="btns"><button class="btn" type="submit">Надіслати питання</button></div>
+   </form>
+   <p id="askok" hidden class="box"></p>
+  </div>
+ </div>
+</dialog>
+
+<section class="band" id="about"><div class="wrap">
+ <div class="ux"><b>12 · Хто ми.</b> «Чи це справжня компанія і хто ці люди?» Розширено за запитом Анастасії 08.12: історія, люди з обличчями, цифри, а вже потім реквізити. Окремий абзац історії прибрано 13.12 (рішення Анастасії): про те, чому є українські групи, вже сказано в заголовку і першому абзаці. Пункт меню «Про нас».</div>
+ <h2>EVERNEAR: хто ми і чому збираємо українські групи</h2>
+ <div class="grid2">
+  <div>
+   <p>Ми міжнародна експедиційна компанія з власним кораблем і офісом в Ушуаї. Ходимо в Антарктиду з 2017 року, це 10 сезонів. Частину виїздів сезону збираємо як українські групи з україномовним гідом.</p>
+   <p class="sm">Ми чесно кажемо, що залежить від погоди, і показуємо всі гроші до депозиту. Тому на цьому сайті немає «останніх місць» і таймерів.</p>
+  </div>
+  <div class="grid3">
+   <div class="stat box"><b style="font-size:28px">10</b><p class="sm">сезонів в Антарктиді</p></div>
+   <div class="stat box"><b style="font-size:28px">11</b><p class="sm">рейсів за сезон</p></div>
+   <div class="stat box"><b style="font-size:28px">70</b><p class="sm">гостей на борту, не більше</p></div>
+  </div>
+ </div>
+ <h3 style="margin-top:32px">Хто поїде з вами</h3>
+ <p style="margin:8px 0 0">На кожному українському рейсі — один гід. Він з групою весь рейс: від зустрічі в Ушуаї до повернення, на борту, в зодіаку і на березі.</p>
+ <div class="grid2" style="margin-top:16px;align-items:stretch">
+  <div class="card gcard"><div class="ph" style="aspect-ratio:3/2;margin-bottom:16px">Портрет гіда</div><div><p class="sm" style="margin:0 0 6px">Новорічна експедиція · 27 грудня 2027 – 7 січня 2028</p><p style="margin:0;font-size:20px"><b>Андрій Коваль</b></p><p style="margin:2px 0 10px">Біолог, полярник</p><p class="sm" style="margin:0 0 12px">Родом з Києва. Кандидат біологічних наук, досліджує морських птахів Антарктики. Рік зимував на станції «Академік Вернадський» в Українській антарктичній експедиції, а відтоді щосезону повертається на півострів — уже як гід.</p><div class="gfact"><span class="sm">В Антарктиді</span><span>зимівля на «Вернадському» + 6 сезонів на експедиційних суднах, понад 40 рейсів</span></div><div class="gfact"><span class="sm">Кваліфікація</span><span>полярний гід з оцінкою PTGA, водій зодіака, перша допомога в дикій природі</span></div><div class="gfact"><span class="sm">Мови</span><span>українська, англійська, іспанська</span></div><p class="sm" style="margin:12px 0 0"><b style="color:var(--ink)">На рейсі.</b> На березі пояснює, що ви бачите і чому тварини поводяться саме так. Перекладає лекції науковців, щовечора розповідає українською план на завтра, веде новорічну вечерю групи.</p></div></div>
+  <div class="card gcard"><div class="ph" style="aspect-ratio:3/2;margin-bottom:16px">Портрет гіда</div><div><p class="sm" style="margin:0 0 6px">Березнева експедиція · 4 – 15 березня 2028</p><p style="margin:0;font-size:20px"><b>Марта Левчук</b></p><p style="margin:2px 0 10px">Фотографка, полярний гід</p><p class="sm" style="margin:0 0 12px">Родом зі Львова. Магістр біології, спеціалізація — морські ссавці. 12 років знімає дику природу, з них 5 сезонів — в Антарктиді й Арктиці. Її серія про зимівлю на «Вернадському» виставлялася у Львові та Києві.</p><div class="gfact"><span class="sm">У полярних регіонах</span><span>5 сезонів: Антарктичний півострів, Шпіцберген, Гренландія — понад 35 рейсів</span></div><div class="gfact"><span class="sm">Кваліфікація</span><span>полярний гід з оцінкою PTGA, водійка зодіака, перша допомога в дикій природі</span></div><div class="gfact"><span class="sm">Мови</span><span>українська, англійська, польська</span></div><p class="sm" style="margin:12px 0 0"><b style="color:var(--ink)">На рейсі.</b> Березень — сезон китів біля півострова. Марта допоможе розпізнати їх за хвостом, підкаже, як зняти кита із зодіака навіть на телефон і не намочити техніку. Увечері — короткий розбір знімків групи.</p></div></div>
+ </div>
+ <p style="margin:20px 0 0"><b>Бонус від гідів:</b> після рейсу — спільний альбом групи, куди гід додає свої кадри, а ви — свої.</p>
+ <p class="sm" style="margin:8px 0 0">Гід — ваша людина в міжнародній команді судна: керівник експедиції, лікар, науковці й гіди-натуралісти говорять англійською, гід перекладає. <a href="#sudno">Уся команда — на сторінці судна</a>. Імена й фото команди вашого рейсу надішлемо за 2 тижні до початку експедиції.</p>
+ <div class="ux"><b>Інші експедиції EVERNEAR.</b> Рішення Анастасії 13.12: напрямки — Антарктида й Арктика (варіант А), судно працює цілий рік. Не акцент, а інформація: компанія справжня й працює весь рік. Один рядок, гортається вліво-вправо; групи на цих рейсах міжнародні, англійською. Місяці — приклад, не рішення.</div>
+ <div class="morehead"><div><h3 style="margin:0">Куди ще ходить наше судно</h3><p class="sm" style="margin:4px 0 0">Міжнародні групи, англійською</p></div></div>
+ <div class="xgrid more" id="more" tabindex="0" aria-label="Інші експедиції EVERNEAR">
+  <div class="card"><div class="ph">Фото</div><b>Антарктида за полярне коло</b><br><span class="sm">лютий · 16 днів</span></div>
+  <div class="card"><div class="ph">Фото</div><b>Шпіцберген</b><br><span class="sm">червень–липень · 10 днів</span></div>
+  <div class="card"><div class="ph">Фото</div><b>Східна Гренландія</b><br><span class="sm">серпень–вересень · 12 днів</span></div>
+  <div class="card"><div class="ph">Фото</div><b>Ісландія і Гренландія</b><br><span class="sm">вересень · 14 днів</span></div>
+  <div class="card"><div class="ph">Фото</div><b>Через Атлантику на північ</b><br><span class="sm">квітень · 30 днів</span></div>
+ </div>
+ <p style="margin-top:12px"><a href="#about">Усі експедиції EVERNEAR (англійською) →</a></p>
+</div></section>
+
+<footer class="band ftr"><div class="wrap">
+ <div class="ftr-g">
+  <div><p class="ftr-logo">EVERNEAR</p><p class="sm">Експедиції в Антарктиду й Арктику на власному судні EVERNEAR Horizon.</p><div class="ph ftr-badge">Логотип IAATO</div></div>
+  <div><h4>Контакти</h4><ul class="clean sm"><li>Офіс в Ушуаї: Av. San Martín, Ушуая, Аргентина</li><li>+380 67 000 00 00 · WhatsApp</li><li><a href="mailto:hello@evernear.travel">hello@evernear.travel</a></li></ul></div>
+  <div><h4>Документи</h4><ul class="clean sm"><li><a href="#money">Договір і умови оплати та скасування</a></li><li><a href="#">Політика конфіденційності</a></li><li><a href="#">Реквізити для оплати</a></li><li>Зареєстрована в Аргентині, CUIT 30-71234567-8</li></ul></div>
+  <div><h4>Перевірити нас</h4><ul class="clean sm"><li>Член IAATO, асоціації операторів Антарктиди: <a href="https://iaato.org" target="_blank" rel="noopener">перелік членів на iaato.org</a></li><li>Судно: льодовий клас PC6, сертифікат за Полярним кодексом ІМО</li></ul></div>
+ </div>
+ <p class="sm ftr-bottom">© EVERNEAR · Навчальний прототип диплома DMD. Оплата не списується.</p>
+</div></footer>
+</main>
+
+<!-- ===================== СТОРІНКА «ПРО СУДНО» ===================== -->
+<main id="shipview" class="view">
+<section class="band" style="border-top:0"><div class="wrap">
+ <div class="ux"><b>Окрема сторінка «Про судно».</b> Рішення Анастасії 13.12, за зразком Aurora (aurora-expeditions.com/ship/greg-mortimer: цифри → конструкція → безпека → на борту → каюти) і Antarctica21 («More About This Vessel»). Судно вигадане; цифри з позначкою «приклад» видно в режимі UX-нотаток.</div>
+ <a class="sp-back" href="#vessel">← Повернутися до експедиції</a>
+ <h1 class="bigh1" style="margin-top:16px">EVERNEAR Horizon</h1>
+ <p class="sub">Власне експедиційне судно EVERNEAR. В Антарктиді щосезону з 2017 року, повністю оновлене у 2025-му.</p>
+ <div class="ph sp-hero">Фото · Судно серед льоду, вид збоку</div>
+ <dl class="vspecs"><div><dt>70</dt><dd>гостей на рейсі, не більше</dd></div><div><dt>50</dt><dd>екіпаж і команда експедиції <span class="inv">приклад</span></dd></div><div><dt>36</dt><dd>кают</dd></div><div><dt>4</dt><dd>палуби для гостей</dd></div><div><dt>82 м</dt><dd>довжина</dd></div><div><dt>2025</dt><dd>повне оновлення (побудоване у 2017)</dd></div></dl>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Створене для полярних рейсів</h2>
+ <div class="g4">
+  <div class="card"><div class="ph" style="aspect-ratio:4/3;margin-bottom:10px">Фото</div><h3>Стабілізатори качки</h3><p class="sm">Зменшують хитавицю в протоці Дрейка.</p></div>
+  <div class="card"><div class="ph" style="aspect-ratio:4/3;margin-bottom:10px">Фото</div><h3>Швидкий вихід до човнів</h3><p class="sm">10 човнів-зодіаків і окремий вихід на палубі 2 — уся група на березі майже одночасно.</p></div>
+  <div class="card"><div class="ph" style="aspect-ratio:4/3;margin-bottom:10px">Фото</div><h3>Роздягальня для висадок</h3><p class="sm">Біля виходу до човнів: тут переодягаються, сушать куртки й чоботи, і бруд не потрапляє в каюти.</p></div>
+  <div class="card"><div class="ph" style="aspect-ratio:4/3;margin-bottom:10px">Фото</div><h3>Відкриті палуби</h3><p class="sm">Спостерігати за льодом і птахами можна з носа й верхньої палуби.</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Безпека</h2>
+ <div class="g4">
+  <div class="box"><h3>Полярний кодекс ІМО</h3><p class="sm">Сертифікат полярного судна, льодовий клас PC6.</p></div>
+  <div class="box"><h3>Лікар і медпункт</h3><p class="sm">Лікар на борту весь рейс, ліки від морської хвороби.</p></div>
+  <div class="box"><h3>Закриті рятувальні шлюпки</h3><p class="sm">Місць більше, ніж людей на борту.</p></div>
+  <div class="box"><h3>Досвід команди</h3><p class="sm">Капітан — 20 років у полярних водах, гіди — від 5 сезонів.</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Команда: 50 людей на 70 гостей <span class="inv">приклад</span></h2>
+ <div class="g4">
+  <div class="box"><h3>16 · судно</h3><p class="sm">Капітан, штурмани, механіки, матроси. Ведуть судно й керують кранами і зодіаками.</p></div>
+  <div class="box"><h3>20 · сервіс</h3><p class="sm">Кухарі, офіціанти, бармени, прибирання кают, інфостійка.</p></div>
+  <div class="box"><h3>12 · експедиція</h3><p class="sm">Керівник експедиції, гіди й водії зодіаків, інструктори з каяків і снорклінгу, науковці-лектори, україномовний гід.</p></div>
+  <div class="box"><h3>2 · медицина</h3><p class="sm">Лікар і медсестра, медпункт працює весь рейс.</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>На борту</h2>
+ <div class="grid2">
+  <div class="ship" aria-label="Профіль судна: 4 палуби">
+   <div class="dk" style="width:46%"><b>5</b> 4 люкси · бібліотека · салон і бар · зодіаки й кран</div>
+   <div class="dk" style="width:68%"><b>4</b> 8 комфорт · 8 преміум · відкрита палуба</div>
+   <div class="dk" style="width:86%"><b>3</b> 10 стандарт · 2 комфорт · 4 сімейні · лекційна зала</div>
+   <div class="dk hull"><b>2</b> Роздягальня і посадка в зодіаки · медпункт · інфостійка · їдальня</div>
+   <p class="sm" style="margin-top:8px">Схема збоку · ніс праворуч</p>
+  </div>
+  <ul class="clean vlist">
+   <li><b>Салон з панорамними вікнами</b> — бар, вечірні зустрічі з гідом.</li>
+   <li><b>Лекційна зала</b> — лекції науковців і план на завтра.</li>
+   <li><b>Їдальня</b> — сніданок, обід і вечеря, усі за одним розкладом.</li>
+   <li><b>Бібліотека</b> — книжки й мапи про Антарктиду.</li>
+   <li><b>Медпункт</b> і <b>роздягальня для висадок</b> — на палубі 2.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" id="sp-decks"><div class="wrap">
+ <h2>План палуб</h2>
+ <div class="dp">
+  <div class="dpside">
+   <div class="tabs" role="tablist" aria-label="Палуба"><button class="tab" role="tab" data-sd="5">Палуба 5</button><button class="tab" role="tab" data-sd="4">Палуба 4</button><button class="tab" role="tab" aria-selected="true" data-sd="3">Палуба 3</button><button class="tab" role="tab" data-sd="2">Палуба 2</button></div>
+   <div class="dpmini" aria-hidden="true"><i data-m="5"></i><i data-m="4"></i><i data-m="3"></i><i data-m="2"></i><b></b></div>
+   <ol class="dplist sm" id="dplist"></ol>
+   <ul class="dpkey sm"><li><span class="sw c1"></span>Стандарт</li><li><span class="sw c2"></span>Комфорт</li><li><span class="sw c3"></span>Преміум</li><li><span class="sw c4"></span>Люкс</li><li><span class="sw c5"></span>Сімейна</li></ul>
+  </div>
+  <div class="dpmap"><svg id="dpsvg" viewBox="0 0 1000 230" role="img" aria-label="План палуби, вигляд згори"></svg><p class="sm" style="text-align:right;margin:4px 0 0">Корма ← · → ніс · схема, не в масштабі</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Каюти</h2>
+ <p>5 категорій: від стандарту з ілюмінатором до люксу з балконом і вітальнею, а також сімейна каюта на 3–4 гостей. У кожній каюті — власна ванна кімната. Конкретну каюту можна обрати на плані палуб під час бронювання.</p>
+ <div class="xgrid" id="cats2" tabindex="0" aria-label="Категорії кают"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Галерея</h2>
+ <div class="gal">
+  <div class="slides" id="slides" tabindex="0" aria-label="Фото судна">
+   <div class="slide ph">Фото 1 · Судно на причалі в Ушуаї</div>
+   <div class="slide ph">Фото 2 · У протоці Дрейка</div>
+   <div class="slide ph">Фото 3 · Серед льоду біля півострова</div>
+   <div class="slide ph">Фото 4 · Зодіаки біля борту</div>
+  </div>
+  <div class="galnav"><button class="tab" id="prev" aria-label="Попереднє фото">←</button><span id="galcount" class="sm">1 з 4</span><button class="tab" id="next" aria-label="Наступне фото">→</button></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Готові обрати дату?</h2>
+ <div class="btns"><a class="btn" href="#book">Забронювати місце</a><a class="btn link" href="#vessel">← Повернутися до експедиції</a></div>
+</div></section>
+<footer class="band ftr"><div class="wrap">
+ <div class="ftr-g">
+  <div><p class="ftr-logo">EVERNEAR</p><p class="sm">Експедиції в Антарктиду й Арктику на власному судні EVERNEAR Horizon.</p><div class="ph ftr-badge">Логотип IAATO</div></div>
+  <div><h4>Контакти</h4><ul class="clean sm"><li>Офіс в Ушуаї: Av. San Martín, Ушуая, Аргентина</li><li>+380 67 000 00 00 · WhatsApp</li><li><a href="mailto:hello@evernear.travel">hello@evernear.travel</a></li></ul></div>
+  <div><h4>Документи</h4><ul class="clean sm"><li><a href="#money">Договір і умови оплати та скасування</a></li><li><a href="#">Політика конфіденційності</a></li><li><a href="#">Реквізити для оплати</a></li><li>Зареєстрована в Аргентині, CUIT 30-71234567-8</li></ul></div>
+  <div><h4>Перевірити нас</h4><ul class="clean sm"><li>Член IAATO, асоціації операторів Антарктиди: <a href="https://iaato.org" target="_blank" rel="noopener">перелік членів на iaato.org</a></li><li>Судно: льодовий клас PC6, сертифікат за Полярним кодексом ІМО</li></ul></div>
+ </div>
+ <p class="sm ftr-bottom">© EVERNEAR · Навчальний прототип диплома DMD. Оплата не списується.</p>
+</div></footer>
+</main>
+
+<!-- ===================== СТОРІНКА БРОНЮВАННЯ ===================== -->
+<main id="bookview" class="view">
+<section class="band" style="border-top:0"><div class="wrap">
+ <div class="ux"><b>Форма бронювання.</b> 5 кроків. Демо-станів п'ять: #payfail (оплата не пройшла), #soldout (місць немає), #expired (резерв скінчився), #thanks (дякуємо після депозиту), #reserved (дякуємо після резерву). На Vercel — ще й ?state=… «Рання ціна скінчилась» не робимо: ранньої ціни в бізнесі немає.</div>
+ <div id="bookform-wrap">
+ <div class="bhead">
+  <div>
+   <p style="margin:0 0 4px"><a href="#top" class="sm">← На сторінку експедиції</a></p>
+   <h1 style="font-size:clamp(28px,3vw,40px);margin:0 0 6px">Закріпити каюту за 20%</h1>
+   <p style="margin:0 0 12px">Сьогодні ви платите лише депозит. Не готові платити — зарезервуйте каюту на 24 години без оплати.</p>
+   <ol class="steps" id="steps" style="margin:0"></ol>
+  </div>
+  <div class="btns" id="topnav" style="margin:0"></div>
+ </div>
+ <form class="form" id="bf" novalidate>
+  <p id="wantbar" class="box sm" hidden style="margin:0 0 16px"></p>
+  <fieldset data-s="1" style="border:0;padding:0;margin:0">
+   <div id="dates"></div>
+  </fieldset>
+  <fieldset data-s="2" style="border:0;padding:0;margin:0" hidden>
+   <p style="margin:0 0 8px"><b>Скільки людей їде?</b></p>
+   <div class="gstep"><button type="button" data-gn="-1" aria-label="Менше">−</button><output id="gnum" aria-live="polite">2</output><button type="button" data-gn="1" aria-label="Більше">+</button></div>
+   <p class="sm" id="gcab" style="margin:10px 0 0"></p>
+   <div id="gplan" class="gplan" hidden>
+    <p class="sm" style="margin:16px 0 4px"><b>Як розміститесь?</b></p>
+    <label class="opt"><input type="radio" name="gplan" value="two" checked> <span><b>Дві каюти</b> — будь-яких категорій, від 9 900 $ за людину</span></label>
+    <label class="opt"><input type="radio" name="gplan" value="fam"> <span><b>Одна сімейна каюта на 3–4 людей</b> — двоспальне й двоярусне ліжко, від 8 900 $ за людину<span id="gfamnote" class="sm"></span></span></label>
+   </div>
+   <div id="godd" hidden>
+    <p class="sm" style="margin:16px 0 4px" id="goddt">Одна людина буде в каюті сама:</p>
+    <label class="opt"><input type="radio" name="godd" value="single" checked> Окрема каюта для однієї людини — доплата 50% до ціни місця</label>
+    <label class="opt"><input type="radio" name="godd" value="later"> Додам ще одного гостя в цю каюту пізніше — до другого платежу, за 3 місяці до початку експедиції. Якщо не додам — доплата 50%</label>
+   </div>
+   <p class="sm" style="margin-top:16px">Пара, родина чи компанія друзів — кожні двоє займають одну каюту. Їде більше 4 людей — оформіть ще одне бронювання після цього або <a href="#ask">напишіть нам</a>, і ми підберемо каюти поруч для всіх.</p>
+  </fieldset>
+  <fieldset data-s="3" style="border:0;padding:0;margin:0" hidden>
+   <div id="grpsw"><p class="sm" style="margin:0 0 6px">Група на цьому рейсі</p><div class="tabs" role="tablist"><button type="button" class="tab" data-grp="ua" aria-selected="true">Українська група</button><button type="button" class="tab" data-grp="in" aria-selected="false">Міжнародна група (англійською)</button></div><p class="sm" style="margin:6px 0 16px">Пара чи подружжя бронює одну каюту на двох у будь-якій групі — навіть якщо партнер не говорить українською.</p></div>
+   <p id="wantnote" class="box sm" hidden style="margin:0 0 12px"></p><div id="bcats"></div>
+   <p style="margin:16px 0 4px"><b id="bneed">Оберіть каюту на плані</b> · натисніть категорію, і на плані лишаться тільки її каюти</p>
+   <div class="tabs" role="tablist"><button type="button" class="tab" data-bdeck="5">Палуба 5</button><button type="button" class="tab" data-bdeck="4">Палуба 4</button><button type="button" class="tab" data-bdeck="3" aria-selected="true">Палуба 3</button></div>
+   <svg class="deck" id="bdeck" viewBox="0 0 1000 230" role="img" aria-label="План палуби для вибору каюти"></svg>
+   <div class="f" id="bpickf"><p class="sm" id="bpick">Каюту ще не обрано.</p><div class="err">Оберіть каюту на плані — без цього бронювання не продовжиться.</div></div>
+  </fieldset>
+  <fieldset data-s="4" style="border:0;padding:0;margin:0" hidden>
+   <p class="sm">Ціна експедиції й активностей фіксована. Переліт до Ушуаї і страховку ви купуєте окремо — у цю суму вони не входять.</p>
+   <div class="grid2">
+    <div>
+     <p style="margin:0 0 4px"><b>Активності</b> · <a href="#extras" class="sm">що це</a></p>
+     <label class="opt"><input type="checkbox" id="c-kayak"> Морський каяк — 690 $ <span class="sm">· від 16 років</span></label>
+     <label class="opt"><input type="checkbox" id="c-paddle"> Веслування — 390 $</label>
+     <label class="opt"><input type="checkbox" id="c-snork"> Снорклінг — 490 $</label>
+     <label class="opt"><input type="checkbox" id="c-camp"> Ніч на березі Антарктиди — 250 $</label>
+     <label class="opt"><input type="checkbox" id="c-shoe"> Ходьба на снігоступах — 150 $</label>
+    </div>
+    <div>
+     <div class="calc-out" id="calcout"></div>
+     <div class="btns"><button class="btn link" type="button" id="sendbtn" aria-expanded="false" aria-controls="sendbox">Надіслати розрахунок на пошту</button></div>
+     <div id="sendbox" hidden class="card" style="margin-top:12px" novalidate>
+      <p class="sm">Собі, партнерові чи другові — лист прийде з усіма рядками розрахунку.</p>
+      <div class="f"><label for="s-mail">Електронна пошта</label><input type="email" id="s-mail" autocomplete="email"><div class="err">Схоже, в адресі помилка. Приклад: name@gmail.com</div></div>
+      <div class="btns"><button class="btn" type="button" id="sendgo">Надіслати розрахунок</button></div>
+     </div>
+     <p id="sentmsg" hidden class="box" style="margin-top:12px"></p>
+    </div>
+   </div>
+  </fieldset>
+  <fieldset data-s="5" style="border:0;padding:0;margin:0" hidden>
+   <div class="grid2" style="gap:0 16px">
+    <div class="f"><label for="b-name">Ім'я</label><input type="text" id="b-name" autocomplete="given-name"><div class="err">Вкажіть ім'я — так до вас звертатимемося.</div></div>
+    <div class="f"><label for="b-last">Прізвище</label><input type="text" id="b-last" autocomplete="family-name"><div class="err">Вкажіть прізвище — воно піде в договір.</div></div>
+   </div>
+   <div class="f"><label for="b-mail">Електронна пошта</label><input type="email" id="b-mail" autocomplete="email"><div class="err">Схоже, в адресі помилка. Приклад: name@gmail.com</div></div>
+   <div class="f"><label for="b-tel">Телефон (для зв'язку)</label><input type="tel" id="b-tel" autocomplete="tel" placeholder="+380 67 123 45 67"><div class="err">Вкажіть номер з кодом країни, наприклад +380 67 123 45 67</div></div>
+   <div class="f"><label for="b-cit">Громадянство (як у паспорті)</label><input type="text" id="b-cit" list="countries" data-cz><div class="err">Вкажіть громадянство — воно потрібне для списку пасажирів.</div></div>
+   <p class="sm" style="margin:-4px 0 12px">Місця на рейсах EVERNEAR не продаються громадянам рф. <a href="#faq-policy" data-openfaq>Чому</a></p>
+   <datalist id="countries"><option>Україна</option><option>Польща</option><option>Німеччина</option><option>Чехія</option><option>Італія</option><option>Іспанія</option><option>Велика Британія</option><option>США</option><option>Канада</option><option>Аргентина</option><option>Грузія</option></datalist>
+   <div id="gextra"></div>
+   <div class="f" style="margin-top:20px"><label for="b-diet">Особливе харчування або алергії (необов'язково)</label><textarea id="b-diet" rows="2" placeholder="Наприклад: Олена — вегетаріанка, Андрій — алергія на горіхи"></textarea><p class="sm" style="margin:6px 0 0">Кухня судна закуповує продукти до виходу з Ушуаї, тому скажіть зараз. Змінити можна до оплати решти 80% (за 3 місяці до початку).</p></div>
+  </fieldset>
+  <fieldset data-s="6" style="border:0;padding:0;margin:0" hidden>
+   <div class="summary" id="sum"></div>
+   <div id="paysum"></div>
+   <p class="sm">Якщо скасуєте більше ніж за 6 місяців до початку експедиції — повернемо депозит повністю. <a href="#money">Усі умови</a></p>
+   <div class="f" id="agreef"><label class="opt"><input type="checkbox" id="agree"> Я прочитав(-ла) умови оплати й скасування</label><div class="err">Підтвердіть, що прочитали умови, — це ваші гроші, і ми хочемо, щоб ви знали правила заздалегідь.</div></div>
+  </fieldset>
+  <div class="btns" id="nav"></div>
+ </form>
+ </div>
+ <div id="states"></div>
+</div></section>
+</main>
+
+<div class="sticky" id="sticky"><a class="btn" href="#book">Забронювати місце</a></div>
+<button class="uxtoggle" id="uxt" aria-pressed="false">UX-нотатки: вимк.</button>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---- маршрут по днях (вигадано наставником, приклад, не рішення) ---- */
+const DAYS=[
+ [1,'Приліт в Ушуаю','Прибуття в Ушуаю — місто між горами й протокою Бігль. В аеропорту зустрічає водій EVERNEAR, трансфер у готель — близько 10 хвилин. Увечері в готелі — зустріч групи з гідом: знайомство й інструктаж українською.',['рейс запізнився — трансфер дочекається, а гід проведе інструктаж вранці перед посадкою'],2,'Ніч у готелі входить'],
+ [2,'Посадка і протока Бігль','Вранці — вільний час у місті. О 16:00 — посадка й заселення в каюти, знайомство з капітаном і командою експедиції. Близько 18:00 корабель відходить від причалу протокою Бігль.',['сильний вітер — капітан може затримати відхід на кілька годин, група вже на борту'],2,''],
+ [3,'Протока Дрейка','Відкрите море між Південною Америкою та Антарктидою. Час на палубі й лекції науковців: як утворюється антарктичний лід, які кити тут живуть, як сюди вперше дісталися люди.',['сильна хитавиця — лекції переносять на спокійніший час; сніданок, обід і вечеря — за розкладом, а кому зле — їжу принесуть у каюту; відпочити можна в каюті або в салоні з панорамними вікнами','морська хвороба — лікар і ліки на борту'],1,''],
+ [4,'Протока Дрейка','Другий день у морі. Інструктаж перед висадками: як сідати в човен-зодіак і як поводитися на березі. Видача всього необхідного для висадок. Під вечір з палуби видно перші айсберги — брили льоду, що відкололися від льодовиків. Перший вихід на берег — на наступний день.',['сильна хитавиця — інструктаж переносять на вечір або наступний ранок'],2,''],
+ [5,'Перша висадка','Південні Шетландські острови — перша земля біля Антарктиди. Одне з можливих місць — острів Десепшн: корабель заходить усередину старого вулкана.\nЗ цього дня — до двох виходів на день: висадка на берег і прогулянка на човнах-зодіаках між льодом і скелями.',['високі хвилі — замість висадки огляд берега з човнів'],2,''],
+ [6,'Материк Антарктиди','Зранку — висадка на сам материк у бухті Нейко-Харбор. Після обіду — прогулянка на човнах між айсбергами.',['лід закрив бухту — висадка в сусідній бухті'],2,''],
+ [7,'Бухти й льодовики','Тиха бухта Парадайз-Харбор, де льодовики сходять просто в море. Зранку — висадка на берег, після обіду — прогулянка на човнах.',['сильний вітер — лекції на борту й огляд з палуби'],2,''],
+ [8,'Протока Лемера','Протока Лемера — вузький морський прохід між скелями й льодовиками, одне з найкрасивіших місць маршруту. Корабель іде ним повільно, усі на палубі. За протокою — найпівденніша точка подорожі.',['протоку закрив лід — корабель іде до іншої бухти'],2,''],
+ [9,'Запасний день','День на випадок, якщо погода зірвала висадку раніше: повернення в пропущене місце або нова бухта.',['насувається шторм — корабель раніше виходить у Дрейк, щоб пройти його спокійніше'],1,''],
+ [10,'Протока Дрейка','Дорога назад. Останні лекції, розбір фото.',['сильна хитавиця — лекції переносять, лікар на борту'],1,''],
+ [11,'Протока Дрейка','Підсумкова зустріч групи українською. Увечері — протока Бігль і вогні Ушуаї.',['сильна хитавиця — зустріч переносять на спокійніший час'],1,''],
+ [12,'Ушуая','Висадка — зазвичай о 8:00–9:00. Трансфер у готель, вільний день у місті. Наступного дня — трансфер в аеропорт до рейсу додому.',['Дрейк затримав корабель — висадка пізніше. Тому квиток додому радимо купувати на наступний день після висадки: ніч у готелі вже входить у ціну'],1,'Ніч у готелі входить']
+];
+$('#prog').innerHTML=DAYS.map(d=>`<div class="pday${d[0]>4?' more':''}"><div><h3><span class="n">День ${d[0]}</span>${esc(d[1])}</h3>${d[5]?`<span class="hotel">${esc(d[5])}</span>`:''}${d[2].split('\n').map(t=>`<p>${esc(t)}</p>`).join('')}<div class="planb sm"><i>Якщо щось піде не так:</i>${d[3].length>1?`<ul>${d[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:' '+esc(d[3][0])}</div></div><div class="pics${d[4]===1?' one':''}">${Array.from({length:d[4]},(_,i)=>`<div class="ph">Фото ${i+1} · ${esc(d[1])}</div>`).join('')}</div></div>`).join('');
+$('#progbtn').addEventListener('click',()=>{const p=$('#prog'),o=p.classList.toggle('short');$('#progbtn').setAttribute('aria-expanded',!o);$('#progbtn').textContent=o?'Показати всю програму · 12 днів':'Згорнути програму';if(o)$('#route').scrollIntoView()});
+
+/* ---- категорії ---- */
+var viewCat=0,CATDECK={1:3,2:3,3:4,4:5,5:3};const CATS=[{n:'Стандарт',a:'14 м²',w:'ілюмінатор',d:'палуба 3',k:10,p:'9 900',f:3},{n:'Комфорт',a:'17 м²',w:'панорамне вікно',d:'палуби 3–4',k:10,p:'11 900',f:2},{n:'Преміум',a:'21 м²',w:'власний балкон',d:'палуба 4',k:8,p:'14 500',f:2},{n:'Люкс',a:'32 м²',w:'балкон і окрема вітальня',d:'палуба 5',k:4,p:'19 900',f:1},{n:'Сімейна',a:'24 м²',w:'ілюмінатор або панорамне вікно',d:'палуба 3',k:4,p:'8 900',f:2,fam:1}];
+$('#cats').innerHTML=CATS.map((c,i)=>`<div class="card"><div class="ph" style="aspect-ratio:16/10;margin-bottom:12px">План каюти</div><h3>${c.n}</h3><p class="sm">${c.a} · ${c.w} · ${c.d} · ${c.k} ${c.k<5?'каюти':'кают'}</p><p><b>від ${c.p} $ за людину</b><br><span class="sm">${c.fam?'для 3–4 гостей · діти від 12 років':'одномісне розміщення +50%'} · в українській групі — ${c.f} ${c.f===1?'каюта':c.f<5?'каюти':'кают'}</span></p><a href="#book" data-pickcat="${i}">Обрати цю категорію</a></div>`).join('');
+$('#cats2').innerHTML=CATS.map(c=>`<div class="card"><div class="ph" style="aspect-ratio:16/10;margin-bottom:12px">Фото каюти</div><h3>${c.n}</h3><p class="sm">${c.a} · ${c.w} · ${c.d} · ${c.k} ${c.k<5?'каюти':'кают'}</p><p class="sm">${c.fam?'Двоспальне ліжко й двоярусне ліжко, власна ванна кімната, для 3–4 гостей.':'Власна ванна кімната, для 2 гостей.'}</p><p><b>від ${c.p} $</b> <span class="sm">за людину</span></p></div>`).join('');
+
+/* ---- галерея судна ---- */
+const sl=$('#slides'),nS=sl.children.length;
+const curS=()=>Math.round(sl.scrollLeft/(sl.clientWidth+12));
+const goS=i=>{i=(i+nS)%nS;sl.scrollTo({left:i*(sl.clientWidth+12),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+$('#prev').addEventListener('click',()=>goS(curS()-1));$('#next').addEventListener('click',()=>goS(curS()+1));
+sl.addEventListener('scroll',()=>{$('#galcount').textContent=`${curS()+1} з ${nS}`});
+sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')goS(curS()+1);if(e.key==='ArrowLeft')goS(curS()-1)});
+
+/* ---- сторінка судна: план палуб (вигадано для макета) ---- */
+{const C={1:'Стандарт',2:'Комфорт',3:'Преміум',4:'Люкс',5:'Сімейна'};
+ const cab=(n,cat)=>({n,cat});
+ const row=(from,cnt,cat)=>Array.from({length:cnt},(_,i)=>cab(from+i,typeof cat==='function'?cat(from+i):cat));
+ const SD={
+  5:{x0:150,top:[...row(501,2,4)],bot:[...row(503,2,4)],cw:70,cx:170,rooms:[{t:'Стоянка|зодіаків|і кран',x:60,w:100,full:1},{t:'Бібліо-|тека',x:320,w:100,full:1},{t:'Салон з панорамними|вікнами і бар',x:430,w:350,full:1}],list:['Люкси 501–504 з балконом і вітальнею','Бібліотека','Салон з панорамними вікнами і бар','Корма: тут зодіаки стоять між висадками. Кран опускає їх на воду, а сідаєте ви в човен з палуби 2']},
+  4:{top:row(401,8,2),bot:row(409,8,3),cw:60,cx:300,rooms:[{t:'Відкрита|палуба',x:60,w:220,full:1}],list:['Комфорт 401–408 з панорамним вікном','Преміум 409–416 з балконом','Відкрита палуба на кормі']},
+  3:{top:row(301,8,n=>n===304||n===307?5:1),bot:row(309,8,n=>n>314?5:n>312?2:1),cw:60,cx:300,rooms:[{t:'Лекційна зала',x:60,w:220,full:1}],list:['Стандарт 301–303, 305–306, 308–312 з ілюмінатором','Комфорт 313–314 з панорамним вікном','Сімейні 304, 307, 315, 316 для 3–4 гостей','Лекційна зала']},
+  2:{top:[],bot:[],rooms:[{t:'Роздягальня|для висадок',x:60,w:180,full:1},{t:'Медпункт',x:260,w:130,side:'top'},{t:'Інфостійка',x:260,w:130,side:'bot'},{t:'Їдальня',x:410,w:370,full:1}],mk:[[150,14,'1'],[150,216,'1'],[30,110,'2']],list:['① Посадка в зодіаки — з обох бортів (самі човни зберігаються на палубі 5)','Роздягальня для висадок: тут перед виходом одягають куртку, рятувальний жилет і чоботи, а після — сушать їх','② Платформа на кормі: звідси стартують каяки й снорклінг','Медпункт і лікар','Інфостійка: розклад дня, питання до команди','Їдальня']}
+ };
+ const hull='<path d="M60 20 H800 L985 115 L800 210 H60 Q20 210 20 170 V60 Q20 20 60 20 Z" fill="#fafafa" stroke="#555" stroke-width="2"/>';
+ const UA=new Set([301,302,303,304,313,314,315,409,410,501]),BUSY=new Set([302]);
+ let HC=0;const render=(n,mode,pick,only,av)=>{const d=SD[n],hid='hatch'+(++HC);let o=hull;
+  if(n==5)o='<path d="M60 20 H800 L985 115 L800 210 H60 Q20 210 20 170 V60 Q20 20 60 20 Z" fill="none" stroke="#ccc" stroke-dasharray="6 6"/><path d="M60 40 H790 L940 115 L790 190 H60 Q40 190 40 170 V60 Q40 40 60 40 Z" fill="#fafafa" stroke="#555" stroke-width="2"/>';
+  const y0=n==5?46:26,y1=n==5?122:124,h=n==5?62:80;
+  (d.rooms||[]).forEach(r=>{const y=r.full?y0:(r.side==='top'?y0:y1),hh=r.full?(n==5?138:178):h;const L=r.t.split('|');o+=`<rect class="rm" x="${r.x}" y="${y}" width="${r.w}" height="${hh}" rx="4"/><text x="${r.x+r.w/2}" y="${y+hh/2+6-(L.length-1)*10}" text-anchor="middle">${L.map((t,i)=>`<tspan x="${r.x+r.w/2}" dy="${i?20:0}">${t}</tspan>`).join('')}</text>`});
+  const cabs=(arr,y)=>arr.forEach((c,i)=>{const x=(d.cx||300)+i*(d.cw||60),w=(d.cw||60)-4;
+   if(mode==='pick'){let st=av?(av.busy.has(c.n)?'busy':av.free.has(c.n)?'ua':'intl'):(BUSY.has(c.n)?'busy':UA.has(c.n)?'ua':'intl');if(st==='ua'&&only&&(typeof only==='function'?!only(c.cat):c.cat!==only))st='off';const sel=Array.isArray(pick)?pick.includes(c.n):pick===c.n;
+    const lab=st==='busy'?`Каюта ${c.n} · ${C[c.cat]} · зайнята`:st==='off'?`Каюта ${c.n} · ${C[c.cat]} · інша категорія`:st==='intl'?`Каюта ${c.n} · ${C[c.cat]} · ${av?av.ol:'міжнародна група'}`:`Каюта ${c.n} · ${C[c.cat]} · вільна`;
+    o+=`<g class="pk pk-${st}${sel?' sel':''}" ${st==='ua'?`tabindex="0" role="button" aria-pressed="${sel}" data-no="${c.n}" data-cat="${c.cat}"`:''} aria-label="${lab}"><title>${lab}</title><rect class="cb dpc${c.cat}" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>${st==='intl'?`<rect class="hx" fill="url(#${hid})" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`:''}<text x="${x+w/2}" y="${y+h/2+6}" text-anchor="middle">${c.n}</text>${st==='busy'?`<line x1="${x+6}" y1="${y+6}" x2="${x+w-6}" y2="${y+h-6}" stroke="#777"/>`:''}</g>`;return}
+   o+=`<rect class="cb dpc${c.cat}" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"><title>Каюта ${c.n} · ${C[c.cat]}</title></rect><text x="${x+w/2}" y="${y+h/2+6}" text-anchor="middle">${c.n}</text>`});
+  cabs(d.top,y0);cabs(d.bot,y1);
+  (d.mk||[]).forEach(([x,y,t])=>{o+=`<g class="mk"><circle cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y+4}" text-anchor="middle">${t}</text></g>`});
+  return '<defs><pattern id="'+hid+'" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2"/></pattern></defs>'+o};
+ const draw=n=>{const d=SD[n];
+  $('#dpsvg').innerHTML=render(n);$('#dpsvg').setAttribute('aria-label',`План палуби ${n}, вигляд згори`);
+  $('#dplist').innerHTML=d.list.map(t=>`<li>${t}</li>`).join('');
+  $$('[data-sd]').forEach(b=>b.setAttribute('aria-selected',b.dataset.sd==n));$$('.dpmini i').forEach(i=>i.classList.toggle('on',i.dataset.m==n))};
+ $$('[data-sd]').forEach(b=>b.addEventListener('click',()=>draw(+b.dataset.sd)));draw(3);
+ window.renderDeck=render;window.DECKCAT=C;window.DECKUA=UA;}
+/* ---- інші експедиції ---- */
+
+/* ---- план палуб: вигадано для макета ---- */
+let pick=null,deckN=3;
+const DHINT={5:'Люкс 501 — в українській групі. Інші люкси — для міжнародної групи цього ж рейсу.',4:'Преміум 409–410 — в українській групі. Інші каюти палуби — для міжнародної групи.',3:'Стандарт 301–303, комфорт 313–314 і сімейні 304 та 315 — в українській групі.',2:'На цій палубі кают немає: роздягальня, медпункт, інфостійка, їдальня.'};
+const drawDeck=()=>{$('#deck').innerHTML=renderDeck(deckN,'pick',pick);$('#deckhint').textContent=DHINT[deckN];$$('[data-deck]').forEach(t=>t.setAttribute('aria-selected',t.dataset.deck==deckN))};
+drawDeck();
+const pickCab=b=>{pick=+b.dataset.no;pickCatN=+b.dataset.cat;const c=CATS[+b.dataset.cat-1];setCat(+b.dataset.cat-1);pick=+b.dataset.no;pickCatN=+b.dataset.cat;drawDeck();window.WANT={cat:+b.dataset.cat,cab:pick};$('#deckpick').textContent=`Обрано каюту ${pick} · ${c.n} · від ${c.p} $ за людину. Каюта перейде в бронювання — там спершу оберете рейс і кількість гостей.`;$('#deckgo').hidden=false};
+$('#deck').addEventListener('click',e=>{const b=e.target.closest('.pk-ua');if(b)pickCab(b)});$('#deck').addEventListener('keydown',e=>{const b=e.target.closest('.pk-ua');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickCab(b)}});
+$$('[data-deck]').forEach(t=>t.addEventListener('click',()=>{deckN=+t.dataset.deck;$$('[data-deck]').forEach(x=>x.setAttribute('aria-selected',x===t));drawDeck()}));
+$('#deckbtn').addEventListener('click',()=>{const h=$('#deckbox').hidden;$('#deckbox').hidden=!h;$('#deckbtn').setAttribute('aria-expanded',h);$('#deckbtn').textContent=h?'Сховати план':'Відкрити план палуб'});
+
+/* ---- маршрути до Ушуаї ---- */
+
+/* ---- калькулятор (тепер крок 4 бронювання; суми — приклад) ---- */
+const fmt=n=>Math.round(n).toLocaleString('uk-UA').replace(/,/g,' ')+' $';
+const OPTS=[['#c-kayak','Морський каяк',690],['#c-paddle','Веслування',390],['#c-snork','Снорклінг',490],['#c-camp','Ніч на березі Антарктиди',250],['#c-shoe','Ходьба на снігоступах',150]];
+let gN=2,picks=[];const famOK=()=>gN>=3,need=()=>Math.ceil(gN/2),PR=c=>+CATS[c-1].p.replace(/\s/g,''),famPicked=()=>picks.some(n=>catOf(n)===5),isFam=famPicked,odd=()=>gN%2===1,oddMode=()=>($('input[name=godd]:checked')||{value:'single'}).value;
+const famPlan=()=>gN>=3&&(($('input[name=gplan]:checked')||{}).value==='fam');const needNow=()=>famPlan()?1:need(),validPicks=()=>famPlan()?picks.length===1&&famPicked():picks.length===need()&&!famPicked();
+const alloc=()=>{if(famPicked())return [[picks[0],gN]];return picks.map((n,i)=>[n,i<picks.length-1?2:gN-2*(picks.length-1)])};
+const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?b:c;
+const calc=()=>{const g=gN,x=g>1?` × ${g}`:'',lines=picks.length?alloc().map(([n,o])=>({n,o,c:CATS[catOf(n)-1]})):[{n:0,o:g,c:CATS[0]}];
+ const exp=lines.reduce((a,l)=>a+PR(CATS.indexOf(l.c)+1)*l.o,0),one=lines.find(l=>l.o===1&&!l.c.fam),sup=one&&oddMode()==='single'?PR(CATS.indexOf(one.c)+1)*0.5:0,c=lines[0].c,opts=OPTS.filter(o=>$(o[0]).checked).map(o=>[o[1]+x,o[2]*g]);
+ const fixed=exp+sup+opts.reduce((a,o)=>a+o[1],0);
+ return {c,g,x,exp,sup,lines,opts,fixed,dep:fixed*0.2,rest:fixed*0.8}};
+const drawCalc=()=>{const r=calc();
+ const rows=[...r.lines.map(l=>[`Експедиція, ${l.n?'каюта '+l.n+' · ':''}${l.c.n}${l.o>1?' × '+l.o:''}`,fmt(PR(CATS.indexOf(l.c)+1)*l.o)]),...(r.sup?[['Одномісне розміщення, +50%',fmt(r.sup)]]:[]),...r.opts.map(o=>[o[0],fmt(o[1])])];
+ $('#calcout').innerHTML=rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')+`<div class="row total"><span>Разом</span><b>${fmt(r.fixed)}</b></div><p class="sm">Депозит 20% — ${fmt(r.dep)}. Не входять: переліт до Ушуаї і назад, страховка з медичною евакуацією — їх ви купуєте окремо.</p>`;
+ if($('#paysum'))$('#paysum').innerHTML=`<p>Експедиція й активності: <b>${fmt(r.fixed)}</b>. Сьогодні — депозит <b>${fmt(r.dep)} (20%)</b>, решта ${fmt(r.rest)} — за 3 місяці до початку експедиції.</p><p class="sm">Переліт і страховку купуєте окремо.</p>`};
+OPTS.map(o=>o[0]).forEach(s=>$(s).addEventListener('change',drawCalc));
+document.addEventListener('change',e=>{if(e.target.matches('input[name=godd]'))drawCalc()});
+drawCalc();
+
+/* ---- перевірка полів ---- */
+const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+const okTel=v=>/^\+\d[\d\s()-]{8,}$/.test(v.trim());
+const mark=(inp,ok)=>{inp.closest('.f').classList.toggle('invalid',!ok);return ok};
+$('#sendbtn').addEventListener('click',()=>{const h=$('#sendbox').hidden;$('#sendbox').hidden=!h;$('#sendbtn').setAttribute('aria-expanded',h)});
+$('#sendgo').addEventListener('click',e=>{e.preventDefault();const m=$('#s-mail');if(!mark(m,okMail(m.value)))return m.focus();$('#sendbox').hidden=true;const p=$('#sentmsg');p.hidden=false;p.textContent=`Розрахунок надіслано на ${m.value.trim()}. Каюту він не резервує — для резерву на 24 години перейдіть до бронювання.`});
+$('#askform').addEventListener('submit',e=>{e.preventDefault();const n=$('#a-name'),c=$('#a-contact');const a=mark(n,n.value.trim()!==''),b=mark(c,okMail(c.value)||okTel(c.value));if(!a)return n.focus();if(!b)return c.focus();$('#askform').hidden=true;const p=$('#askok');p.hidden=false;p.textContent=`Дякуємо, ${n.value.trim()}. Відповімо вам протягом доби.`});
+
+/* ---- if-таблиця ---- */
+const IF=[['При скасуванні поїздки','Сума повернення залежить від того, за скільки часу до початку експедиції ви її скасовуєте.',`<ul class="cxl"><li><b>Більше ніж за 6 місяців</b> — повертаємо депозит повністю.</li><li><b>Менше ніж за 6 місяців</b> — депозит не повертається.</li><li><b>Менше ніж за 3 місяці</b> (поїздку вже оплачено повністю) — сплачене не повертається, але поїздку можна перенести на інший рейс (див. нижче).</li></ul><p class="sm">Якщо поїздку скасовує хвороба чи інші непередбачені обставини, втрати може покрити страховка від скасування подорожі.</p>`],['Хочете перенести поїздку','Перенести можна один раз — у будь-який момент до початку експедиції, на рейс протягом двох наступних сезонів, якщо там є вільні місця. Без плати за перенесення.',`<ul class="cxl"><li><b>Куди:</b> в іншу українську групу з україномовним гідом або в міжнародну групу (англійською, без україномовного гіда).</li><li><b>Каюта тієї ж категорії</b> — без доплати.</li><li><b>Вищої категорії</b> — доплачуєте різницю.</li><li><b>Нижчої категорії</b> — повертаємо різницю.</li></ul><p class="sm">Різницю рахуємо за цінами нового рейсу.</p>`],['В українській групі мало людей','Група їде за будь-якої кількості учасників: україномовний гід буде з вами, навіть якщо вас двоє. Вільні місця на судні займуть гості міжнародної групи.'],['Обрана каюта стала недоступною','Пропонуємо каюту тієї ж категорії, вищої — без доплати, нижчої — лише з вашої згоди й з поверненням різниці, або повне повернення коштів за експедицію.'],['Погода скасувала висадку','План щодня складають під погоду й лід: якщо висадку скасовано, команда шукає іншу бухту або переносить висадку на інший час. За скасовані через погоду висадки вартість експедиції не повертається — так працюють усі оператори в Антарктиді. Платну активність (каяк, снорклінг, ніч на березі тощо), яку так і не вдалося провести, повертаємо повністю.'],['Ви не встигли на посадку через затримку рейсу','Одразу напишіть нам — вам допоможуть знайти інший рейс. Якщо на посадку вже не встигнути, допоможуть із житлом, дорогою додому або місцем в іншій експедиції та документами для страхової. Корабель не чекає: якщо перенесення ще не використане й на іншому рейсі є місця — переносимо поїздку, інакше діють умови скасування. Радимо страховку з покриттям пропущеного відправлення.'],['Вас не випустили на кордоні','Можете перенести поїздку за умовами перенесення. Якщо перенесення вже використане — розглянемо ситуацію окремо, інакше діють умови скасування.'],['Експедицію скасовуємо ми','Повертаємо всі сплачені кошти або переносимо на іншу дату без доплати — на ваш вибір.'],['Ваші квитки на літак','Купуєте ви, ми їх не повертаємо — радимо квитки з можливістю обміну.']];
+$('#iftable').innerHTML=IF.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}${r[2]||''}</td></tr>`).join('');
+
+/* ---- FAQ ---- */
+const FAQ=[['Кому ця поїздка не підійде?','Спортивна підготовка не потрібна, але треба бути готовими до хитавиці, холоду й змін планів. Не варто їхати, якщо вам складно самостійно спуститися трапом у човен або медичні обмеження не дозволяють довго бути далеко від лікарні.'],['Чи потрібна віза в Аргентину?','Громадянам України — ні, до 90 днів протягом 180. Перед поїздкою перевірте на сайті МЗС.'],['Як дістатися до Ушуаї з України?','Потягом або автобусом до аеропорту в Польщі — Варшави, Кракова чи Жешува. Далі переліт до Буенос-Айреса з пересадкою в Європі, орієнтовно 16–20 годин, і внутрішній рейс до Ушуаї — близько 3,5 години. Квитки купуєте самі, маршрут із запасом часу вам допоможуть підібрати. Якщо з вашого міста летять інші учасники групи, запропонують летіти разом. Правила перетину кордону перевірте ще до бронювання.','faq-road'],['Скільки часу закладати між рейсами?','Прилітайте в Буенос-Айрес щонайменше за дві ночі до посадки: одна ніч там, друга — в Ушуаї (вже входить у вартість). Міжнародні рейси прилітають в аеропорт Езейса, а більшість рейсів до Ушуаї вилітає з Аеропарке — переїзд між ними 1–1,5 години. Між рейсами залишайте 4–5 годин, не беріть останній рейс дня до Ушуаї й купуйте квитки, які можна обміняти.'],['Скільки багажу можна взяти?','На внутрішньому рейсі до Ушуаї в економ-класі — 15 кг у багажному відділенні й 8 кг ручної поклажі. Список речей для експедиції надішлють після бронювання.'],['Що робити, якщо рейс затримали чи скасували?','Одразу напишіть нам — у будь-який час. Вам допоможуть знайти найближчий рейс до Ушуаї. Якщо на посадку вже не встигнути — допоможуть із житлом, дорогою додому або місцем в іншій експедиції та з документами для страхової. Корабель не чекає, а додаткові витрати автоматично не компенсуються, тому радимо страховку з покриттям пропущеного відправлення.'],['Яка страховка потрібна?','З медичною евакуацією, покриття від 500 000 $. Вам підкажуть, які поліси підходять, і перевірять ваш. Радимо також покриття пропущеного відправлення.'],["Чи є зв'язок на борту?",'Так. Швидкий супутниковий Wi-Fi (Starlink) входить у вартість, без доплат і пакетів: месенджери, фото й відеодзвінки рідним. Біля високих гір і в протоках зв\'язок іноді зникає на кілька хвилин. Мобільного зв\'язку в Антарктиді немає.'],['Що взяти з одягу?','На борту видаємо непромокальну куртку (лишається вам) і гумові чоботи на час рейсу. Самі берете термобілизну, фліс, непромокальні штани, шапку й рукавиці. Повний список надішлемо після бронювання.'],['Чому експедиції взимку — грудень–березень?','У Південній півкулі пори року навпаки: коли в Україні зима, в Антарктиді літо. Лід відступає, дні довгі — тільки тоді туди й можна дістатися. Температура повітря на березі — зазвичай близько 0 °C.'],['Чи врахуєте особливе харчування?','Так: вегетаріанське, без глютену, без лактози чи з алергіями. Вкажіть це під час бронювання, у кроці «Контакти»: продукти для рейсу закуповують заздалегідь, до виходу з Ушуаї. Змінити побажання можна до оплати решти 80% (за 3 місяці до початку).'],['З якого віку можна їхати з дітьми?','З 12 років, разом із дорослим, який за дитину відповідає. Висадки й зодіаки — для всіх учасників, каяк — від 16 років. Для родини з 3–4 людей є сімейні каюти.'],['Чи можуть забронювати громадяни рф?','Ні. Місця на рейсах EVERNEAR не продаються громадянам рф — це наша позиція щодо війни рф проти України. Громадянство кожного гостя ми питаємо під час бронювання.','faq-policy'],['Мій партнер не говорить українською — чи може він їхати з нами?','Так. Пара чи подружжя бронює одну каюту на двох — в українській або в міжнародній групі, на ваш вибір. Робоча мова на борту — англійська (лекції, брифінги, екіпаж), а україномовний гід допоможе з перекладом.'],['Хто ще буде на борту?','Українська група формується окремо та подорожує з україномовним гідом. Водночас експедиція міжнародна, тож на борту будуть мандрівники з різних країн. Хочете знати, з яких саме країн на вашому рейсі, — напишіть нам.'],['А якщо група не набереться?','Українська група їде за будь-якої кількості учасників — україномовний гід буде з вами, навіть якщо вас двоє.'],['А якщо експедицію скасують повністю?','Повернемо все, що ви сплатили, або перенесемо на інший рейс без доплати — на ваш вибір. Усі умови — у блоці «Умови оплати й скасування».']];
+$('#faqlist').innerHTML=FAQ.map(q=>`<details${q[2]?` id="${q[2]}"`:''}><summary><span>${esc(q[0])}</span></summary><p class="day" style="padding-left:0">${esc(q[1])}</p></details>`).join('');
+
+document.addEventListener('click',e=>{const a=e.target.closest('[data-openfaq]');if(!a)return;const d=document.querySelector(a.getAttribute('href'));if(d)d.open=true});
+const askdlg=$('#askdlg');
+document.addEventListener('click',e=>{const t=e.target.closest('a[href="#ask"],[data-ask]');if(t){e.preventDefault();askdlg.showModal();$('#a-name').focus();return}if(e.target.closest('[data-askclose]')||e.target===askdlg)askdlg.close()});
+/* ---- бронювання ---- */
+const STEPS=['Виїзд','Гості','Каюта','Активності','Контакти','Оплата'];let step=1;
+const ALLC=[...Array(16)].map((_,i)=>301+i).concat([...Array(16)].map((_,i)=>401+i),[501,502,503,504]);
+const catOf=n=>[304,307,315,316].includes(n)?5:n<313?1:n<400?2:n<409?2:n<500?3:4;
+const VOY=[
+ {g:'ua',guide:'Андрій Коваль',t:'Новорічна експедиція',d:'27 грудня 2027 – 7 січня 2028',pay:'27 вересня 2027',busy:[302],ibusy:[305,401,502]},
+ {g:'ua',guide:'Марта Левчук',t:'Березнева експедиція',d:'4 – 15 березня 2028',pay:'4 грудня 2027',busy:[],ibusy:[306]},
+ {g:'in',t:'Antarctic Peninsula Expedition',d:'6 – 17 листопада 2027',pay:'6 серпня 2027',busy:[305,401]},
+ {g:'in',t:'Antarctic Peninsula Expedition',d:'18 – 29 листопада 2027',pay:'18 серпня 2027',busy:[306,402,411]},
+ {g:'in',t:'Antarctic Peninsula Expedition',d:'30 листопада – 11 грудня 2027',pay:'30 серпня 2027',busy:[305,307,401,412]},
+ {g:'in',t:'Antarctic Peninsula Expedition',d:'12 – 23 грудня 2027',pay:'12 вересня 2027',busy:[305,306,308,401,402,411,502]},
+ {g:'in',t:'Antarctic Peninsula Expedition',d:'9 – 20 січня 2028',pay:'9 жовтня 2027',busy:[307,403]},
+ {g:'in',t:'Antarctic Peninsula Expedition',d:'21 січня – 1 лютого 2028',pay:'21 жовтня 2027',busy:[305,401,411]},
+ {g:'in',t:'Antarctic Peninsula Expedition',d:'6 – 17 лютого 2028',pay:'6 листопада 2027',busy:[306,404,412,503]},
+ {g:'in',t:'Antarctic Peninsula Expedition',d:'18 – 29 лютого 2028',pay:'18 листопада 2027',busy:[401]},
+ {g:'in',t:'Antarctic Peninsula Expedition',d:'20 – 31 березня 2028',pay:'20 грудня 2027',busy:[]}
+];
+let grp='ua';const curG=()=>curV().g==='ua'?grp:'in';
+const vAv=(v,g)=>{g=g||v.g;const ua=window.DECKUA,pool=ALLC.filter(n=>g==='ua'?ua.has(n):!ua.has(n)),busy=new Set(v.sold?pool:((g===v.g?v.busy:v.ibusy)||[]));return {free:new Set(pool.filter(n=>!busy.has(n))),busy,ol:g==='ua'?'міжнародна група':'українська група'}};
+const vFree=(v,cat,g)=>[...vAv(v,g).free].filter(n=>!cat||catOf(n)===cat).length;
+const ICO={cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',pin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',ship:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2.5 5h-13z"/><path d="M6 15V9h12v6M10 9V5h4v4"/></svg>'};
+const vMeta=d=>`<p class="vm"><span>${ICO.cal}${d}</span><span>${ICO.pin}Ушуая, Аргентина</span><span>${ICO.ship}EVERNEAR Horizon</span></p>`;
+const vCard=(v,i)=>{const ua=v.g==='ua',f=vFree(v);return `<label class="vcard${v.sold?' vsold':''}"><div class="ph vph">Фото рейсу${v.sold?'<span class="vbadge">Розпродано</span>':''}</div><div class="vbody"><input type="radio" name="d" value="${i+1}" ${i===0?'checked':''} ${v.sold?'disabled':''}><span class="vtag">${ua?'Українська група · гід '+v.guide:'International group · English'}</span><h4 ${ua?'':'lang="en"'}>${v.t}</h4><p class="sm">${ua?'12 днів з Ушуаї: протока Дрейка, Антарктичний півострів, щоденні висадки.':'Той самий маршрут і судно, гіди англійською, без україномовного гіда.'}</p>${vMeta(v.d)}<div class="vfoot">${v.sold?'<span class="sm">Місць немає</span>':`<span class="vfree">Вільно ${f} ${f%10===1&&f!==11?'каюта':(f%10>=2&&f%10<=4&&(f<12||f>14))?'каюти':'кают'} ${ua?`в українській групі · ${vFree(v,0,'in')} у міжнародній`:'в міжнародній групі'}</span><span class="vsel"><span class="vchk">Обрано ✓</span><span class="vpick">Обрати</span></span>`}</div></div></label>`};
+const nextBtn='<div class="btns" style="margin:4px 0 0"><button class="btn" type="button" data-next1>Далі: обрати каюту</button></div>';
+$('#dates').innerHTML=`<p class="vsec">З українською групою й україномовним гідом</p>`+VOY.map((v,i)=>v.g==='ua'?vCard(v,i):'').join('')+`<p class="vsec" style="margin-top:36px">Міжнародні рейси — англійською, без україномовного гіда</p>`+VOY.map((v,i)=>v.g==='in'?vCard(v,i):'').join('')+'';
+$('#dates').addEventListener('click',e=>{if(e.target.closest('[data-next1]')){step=2;drawStep();window.scrollTo(0,0)}});
+const curV=()=>VOY[(+($('input[name=d]:checked')||{value:1}).value)-1];
+const drawCats=()=>{const av=vAv(curV(),curG());$('#bcats').innerHTML='<ul class="catlist">'+CATS.map((c,i)=>{const f=[...av.free].filter(n=>catOf(n)===i+1).length,nf=c.fam&&!famOK(),pf=gN>=3&&(c.fam?!famPlan():famPlan()),mine=picks.filter(n=>catOf(n)===i+1),off=!f||nf||pf;return `<li><button type="button" class="catbtn${mine.length?' sel':''}${viewCat===i+1?' act':''}" aria-pressed="${viewCat===i+1}" data-catdeck="${CATDECK[i+1]}" data-vc="${i+1}" ${off?'aria-disabled="true"':''}><span class="sw c${i+1}"></span><b>${c.n}</b>${c.fam?' · 3–4 гостей':''} · від ${c.p} $ за людину${!f?` · <span class="sm">немає вільних кают${curG()==='ua'&&curV().g==='ua'&&vFree(curV(),i+1,'in')?' — є в міжнародній групі':''}</span>`:nf?' · <span class="sm">лише для 3–4 людей</span>':pf?` · <span class="sm">${c.fam?'ви обрали дві каюти':'ви обрали сімейну каюту'}</span>`:''}${mine.length?`<span class="cpk">Обрано: ${mine.join(', ')} ✓</span>`:''}</button></li>`}).join('')+'</ul>'+(!av.free.size?`<p class="sm" style="margin-top:8px"><b>У цій групі немає вільних кают.</b> Спробуйте іншу групу чи рейс або <a href="#ask">напишіть нам</a>.</p>`:'');if(window.__bd)window.__bd()};drawCats();
+const drawGrp=()=>{$('#grpsw').hidden=curV().g!=='ua';$$('[data-grp]').forEach(t=>t.setAttribute('aria-selected',t.dataset.grp===grp))};drawGrp();
+$$('[data-grp]').forEach(t=>t.addEventListener('click',()=>{grp=t.dataset.grp;pick=null;picks=[];viewCat=0;drawGrp();drawGuests();drawCats();drawBDeck()}));
+document.addEventListener('change',e=>{if(e.target.matches('input[name=d]')){pick=null;picks=[];grp='ua';viewCat=0;drawGrp();drawCats();if(window.__dg)window.__dg()}});
+const drawGuests=()=>{$('#gnum').textContent=gN;const n=need();$('#gcab').textContent=`${gN} ${pl(gN,'людина','людини','людей')} — ${n} ${pl(n,'каюта','каюти','кают')}${odd()&&gN>1?`: ${['','одна','дві','три'][n-1]} на двох і одна для однієї людини`:''}.`;$('#gplan').hidden=gN<3;const ff=vFree(curV(),5,curG());const fr=$('input[name=gplan][value=fam]');fr.disabled=!ff;if(!ff&&fr.checked)$('input[name=gplan][value=two]').checked=true;$('#gfamnote').textContent=ff?'':' · на цьому рейсі в цій групі сімейних кают немає';if(famPlan())$('#gcab').textContent=`${gN} ${pl(gN,'людина','людини','людей')} — 1 сімейна каюта.`;$('#godd').hidden=!odd()||famPlan();$('#goddt').textContent=gN===1?'Ви їдете самі. Як вас розмістити?':`Як розмістити ${'третю'} людину?`;$$('[data-gn]').forEach(b=>b.disabled=(+b.dataset.gn<0&&gN<=1)||(+b.dataset.gn>0&&gN>=4));
+ $('#gextra').innerHTML=[...Array(gN-1)].map((_,i)=>`<h3 style="margin:20px 0 4px;font-size:17px">Гість ${i+2}</h3><div class="grid2" style="gap:0 16px"><div class="f"><label for="b-gn${i}">Ім'я та прізвище</label><input type="text" id="b-gn${i}" data-gx><div class="err">Вкажіть ім'я та прізвище — вони підуть у договір.</div></div><div class="f"><label for="b-gm${i}">Пошта (необов'язково)</label><input type="email" id="b-gm${i}"><div class="err"></div></div><div class="f"><label for="b-gc${i}">Громадянство (як у паспорті)</label><input type="text" id="b-gc${i}" list="countries" data-cz><div class="err">Вкажіть громадянство.</div></div></div>`).join('');
+ if(picks.length>n)picks=picks.slice(0,n)};
+$$('[data-gn]').forEach(b=>b.addEventListener('click',()=>{gN=Math.min(4,Math.max(1,gN+ +b.dataset.gn));drawGuests();drawCats();drawCalc()}));
+drawGuests();window.__dg=drawGuests;
+document.addEventListener('change',e=>{if(e.target.matches('input[name=gplan]')){picks=[];pick=null;viewCat=0;drawGuests();drawCalc();if(famPlan())bDeck=3;drawCats()}});
+const wantTxt=w=>w.cab?`каюта ${w.cab} · ${CATS[w.cat-1].n}`:`категорія «${CATS[w.cat-1].n}»`;
+const applyWant=()=>{const w=window.WANT,bar=$('#wantbar');bar.hidden=!w;if(!w)return;
+ bar.innerHTML=`Ви обрали на сторінці: <b>${wantTxt(w)}</b>${w.cat===5?' (для 3–4 гостей)':''}. Спершу оберіть рейс і кількість гостей — на кроці «Каюта» ми покажемо, чи вона вільна. <a href="#" data-wantx>Скасувати вибір</a>`;
+ if(step===2&&w.cat===5&&!w.g){w.g=1;if(gN<3){gN=3;drawGuests()}const fr=$('input[name=gplan][value=fam]');if(fr&&!fr.disabled){fr.checked=true;drawGuests();drawCats()}}
+ if(step===3&&!w.done){w.done=1;const av=vAv(curV(),curG()),c=w.cat,catFit=c===5?famPlan():!famPlan();let msg='';
+  if(w.cab){const n=w.cab;
+   if(!av.free.has(n))msg=`Каюта ${n} ${av.busy.has(n)?'на цьому рейсі вже зайнята':'на цьому рейсі в іншій групі'}. `;
+   else if(!catFit)msg=c===5?`Каюта ${n} — сімейна, на 3–4 гостей, а ви обрали дві каюти. `:`Каюта ${n} — не сімейна, а ви обрали одну сімейну каюту. `;
+   else{picks=[n];bDeck=Math.floor(n/100)}}
+  const cf=vFree(curV(),c,curG())>0&&catFit;
+  if(cf){viewCat=c;if(!picks.length)msg+=`На плані — вільні каюти категорії «${CATS[c-1].n}».`}
+  else if(!picks.length)msg+=`Вільних кают категорії «${CATS[c-1].n}» ${!catFit?(c===5?'для 1–2 гостей немає: сімейна — для 3–4 людей':'для обраного розміщення немає'):'в цій групі немає'} — оберіть іншу категорію нижче.`;
+  $('#wantnote').hidden=!msg;$('#wantnote').textContent=msg;bar.hidden=true;drawCats()}
+ if(step===3&&w.done)bar.hidden=true};
+document.addEventListener('click',e=>{if(e.target.closest('[data-wantx]')){e.preventDefault();window.WANT=null;$('#wantbar').hidden=true;$('#wantnote').hidden=true}});
+const drawStep=()=>{$('#steps').innerHTML=STEPS.map((s,i)=>`<li class="${i+1===step?'cur':i+1<step?'done':''}">${i+1}. ${s}</li>`).join('');
+ $$('#bf fieldset').forEach(f=>f.hidden=+f.dataset.s!==step);
+ applyWant();if(step===3){if(famPlan()&&!famPicked())bDeck=3;bDeck=picks.length?Math.floor(picks[0]/100):bDeck;drawCats()}
+ if(step===4)drawCalc();if(step===6){drawCalc();const d=curV().d,c=[...new Set(picks.map(n=>CATS[catOf(n)-1].n))].join(' і ');
+  $('#sum').innerHTML=`<b>${esc(curV().t)}, ${d}</b> · ${curG()==='ua'?'українська група':'міжнародна група'} · ${esc(c)} · ${gN} ${pl(gN,'людина','людини','людей')} · ${pl(picks.length,'каюта','каюти','каюти')} ${picks.join(', ')}${odd()&&!famPicked()?(oddMode()==='single'?' · одномісне розміщення':' · ще одну людину додасте пізніше'):''}<br><span class="sm">${esc($('#b-name').value)} ${esc($('#b-last').value)} · ${esc($('#b-mail').value)}</span>`}
+ $('#topnav').innerHTML=(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')+(step<6?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:'');$('#nav').hidden=step<6;$('#nav').innerHTML=(step<6?`<button class="btn" type="button" data-a="next">Далі</button>`:`<button class="btn" type="button" data-a="pay">Сплатити депозит ${fmt(calc().dep)}</button><button class="btn ghost" type="button" data-a="hold">Зарезервувати на 24 години без оплати</button>`)+(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')};
+const validContacts=()=>{const n=$('#b-name'),l=$('#b-last'),m=$('#b-mail'),t=$('#b-tel');const r=[mark(n,n.value.trim()!==''),mark(l,l.value.trim()!==''),mark(m,okMail(m.value)),mark(t,okTel(t.value))];
+ $$('[data-gx],[data-cz]').forEach(x=>r.push(mark(x,x.value.trim()!=='')));$$('[data-cz]').forEach(c=>{if(/^(росія|рф|russia|россия|российская федерация|russian federation)$/i.test(c.value.trim())){const e=c.closest('.f');e.classList.add('invalid');e.querySelector('.err').textContent='На жаль, ми не продаємо місця громадянам рф.';r.push(false)}});
+ const bad=$('#bf .invalid input');if(bad)bad.focus();return r.every(Boolean)};
+$('#bookview').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a||!e.target.closest('#nav,#topnav'))return;
+ if(a==='back'){step--;drawStep();return}
+ if(a==='next'){if(step===3&&!validPicks()){$('#bpickf').classList.add('invalid');$('#bdeck').scrollIntoView({block:'center'});return}if(step===5&&!validContacts())return;step++;drawStep();window.scrollTo(0,0);return}
+ const ag=$('#agree');if(!mark(ag,ag.checked))return ag.focus();
+ location.hash=a==='pay'?(demo==='payfail'?'payfail':'thanks'):'reserved'});
+
+/* ---- бронювання: каюта обов'язкова, лише в обраній категорії ---- */
+let bDeck=3;
+const curCat=()=>0;
+const drawBDeck=()=>{const fil=c=>(famPlan()?c===5:c!==5)&&(!viewCat||c===viewCat),avv=vAv(curV(),curG()),fd=d=>[...avv.free].filter(n=>Math.floor(n/100)===d&&fil(catOf(n))).length;if(!fd(bDeck)){const alt=[3,4,5].find(d=>fd(d));if(alt)bDeck=alt}$$('[data-bdeck]').forEach(t=>{const d=+t.dataset.bdeck,k=fd(d);t.disabled=!k;const vc=viewCat||(famPlan()?5:0),any=[...avv.free].some(n=>Math.floor(n/100)===d);t.textContent=`Палуба ${d}${k?'':!any?' · немає вільних':' · немає кают цієї категорії'}`});const nofam=famPlan()&&!vFree(curV(),5,curG());$('#bpickf').classList.toggle('nofam',nofam);$('#bdeck').innerHTML=renderDeck(bDeck,'pick',picks,fil,vAv(curV(),curG()));const n=need();$('#bneed').textContent=famPlan()?'Оберіть сімейну каюту на плані':n>1?`Оберіть ${n} ${pl(n,'каюту','каюти','кают')} — можна різних категорій`:'Оберіть каюту на плані';$$('[data-bdeck]').forEach(t=>t.setAttribute('aria-selected',+t.dataset.bdeck===bDeck));
+ const nn=needNow();$('#bpick').innerHTML=nofam?`<b>У цій групі на цьому рейсі сімейних кают немає.</b> Поверніться на крок «Гості» й оберіть дві каюти${curV().g==='ua'?' або перемкніть групу вгорі':''}.`:picks.length?`Обрано ${picks.length} з ${nn}: ${picks.map(x=>x+' · '+CATS[catOf(x)-1].n).join(', ')}.`:(famPlan()?'Сімейну каюту ще не обрано.':n>1?`Каюти ще не обрано — потрібно ${n}.`:'Каюту ще не обрано.')};
+let pickCatN=null;window.__bd=drawBDeck;
+const setCat=i=>{bDeck=CATDECK[+i+1]||3;if(window.__bd)window.__bd()};
+$$('[data-bdeck]').forEach(t=>t.addEventListener('click',()=>{bDeck=+t.dataset.bdeck;drawBDeck()}));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-catdeck]');if(b){if(b.getAttribute('aria-disabled')==='true')return;const v=+b.dataset.vc;viewCat=viewCat===v?0:v;bDeck=+b.dataset.catdeck;drawCats()}});
+const bPick=b=>{const no=+b.dataset.no,cat=+b.dataset.cat;if(picks.includes(no))picks=picks.filter(x=>x!==no);else if(cat===5)picks=[no];else{picks=picks.filter(x=>catOf(x)!==5);picks.push(no);if(picks.length>need())picks.shift()}$('#bpickf').classList.remove('invalid');drawCats()};
+$('#bdeck').addEventListener('click',e=>{const b=e.target.closest('.pk-ua');if(b)bPick(b)});
+$('#bdeck').addEventListener('keydown',e=>{const b=e.target.closest('.pk-ua');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();bPick(b)}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pickcat]');if(a){setCat(a.dataset.pickcat);window.WANT={cat:+a.dataset.pickcat+1,cab:null}}});
+let demo=new URLSearchParams(location.search).get('state')||'';
+
+const stMail=()=>($('#b-mail').value.trim()||'вашу пошту');
+const until=()=>{const t=new Date(Date.now()+864e5);return t.toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Kyiv'})+' за Києвом'};
+const STATES={
+ payfail:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">Оплата не пройшла</h1><p>Банк відхилив оплату, ми нічого не списали. Каюта лишається за вами ще 15 хвилин.</p><div class="btns"><a class="btn" href="#book">Спробувати ще раз</a><a class="btn ghost" href="#reserved">Зарезервувати на 24 години</a><a class="btn link" href="#ask">Написати нам</a></div>`,
+ soldout:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">У категорії «Комфорт» вільних кают не лишилось</h1><p>В українській групі ще вільно: «Стандарт» від 9 900 $ або «Комфорт» на березневому рейсі.</p><div class="btns"><a class="btn" href="#book">Обрати іншу каюту</a><a class="btn ghost" href="#ask">Написати, якщо місце звільниться</a></div>`,
+ expired:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">24 години минули, каюта повернулась у продаж</h1><p>Вона ще вільна — можна закріпити її зараз.</p><div class="btns"><a class="btn" href="#book">Сплатити депозит ${fmt(calc().dep)}</a></div>`,
+ thanks:()=>{const v=curV(),r=calc();return `<h1 style="font-size:clamp(28px,3vw,40px)">Каюта ваша. Ви їдете в Антарктиду:<br>${v.d}</h1><ol class="clean"><li>Договір і квитанція вже на ${esc(stMail())}.</li><li>Протягом тижня ми напишемо вам і допоможемо обрати маршрут до Ушуаї.</li><li>Решту ${fmt(r.rest)} сплачуєте до ${v.pay} — нагадаємо листом за два тижні.</li></ol><div class="btns"><a class="btn" href="#top">Поділитися з тим, хто їде з вами</a><a class="btn ghost" href="#book" data-again>Забронювати ще для своїх на цей рейс</a></div><p class="sm">Їде більше 4 людей? Перешліть цю кнопку друзям: рейс і група вже будуть обрані, лишиться вказати кількість людей і обрати каюти. Ця ж кнопка є в листі-підтвердженні.</p>`},
+ reserved:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">Каюту зарезервовано до ${until()}</h1><p>Посилання на оплату — у листі на ${esc(stMail())}. Не встигнете — каюта повернеться в продаж, з вас нічого не спишемо.</p><div class="btns"><a class="btn" href="#book">Сплатити депозит ${fmt(calc().dep)}</a></div>`
+};
+
+/* ---- роутинг: #book, демо-стани, #ux; на Vercel також ?ux=1&state=… ---- */
+let ux=false;try{ux=sessionStorage.getItem('ux')==='1'}catch(e){}
+const q=new URLSearchParams(location.search);if(q.get('ux')==='1')ux=true;
+const setUx=v=>{ux=v;document.body.classList.toggle('uxon',v);$('#uxt').setAttribute('aria-pressed',v);$('#uxt').textContent='UX-нотатки: '+(v?'увімк.':'вимк.');try{sessionStorage.setItem('ux',v?'1':'0')}catch(e){}};
+$('#uxt').addEventListener('click',()=>setUx(!ux));
+document.addEventListener('click',e=>{if(e.target.closest('[data-again]')){window.__again=1;picks=[];pick=null;gN=2;drawGuests();drawCats()}});
+const route=()=>{let h=location.hash.slice(1);
+ if(h==='ux'){setUx(true);h=''}
+ if(!h&&demo&&STATES[demo])h=demo;
+ const book=h==='book'||!!STATES[h],shipP=h==='sudno';
+ $('#landing').classList.toggle('on',!book&&!shipP);$('#bookview').classList.toggle('on',book);$('#shipview').classList.toggle('on',shipP);if(shipP)window.scrollTo(0,0);
+ $('#sticky').style.visibility=book?'hidden':'';
+ if(book){$('#bookform-wrap').hidden=!!STATES[h];$('#states').innerHTML=STATES[h]?`<p><a href="#top" class="sm">← На сторінку експедиції</a></p><div class="state">${STATES[h]()}</div>`:'';if(h==='book'){step=window.__again?2:1;window.__again=0;drawStep()}window.scrollTo(0,0)}
+ else if(h&&!shipP){const t=document.getElementById(h);if(t)t.scrollIntoView()}
+ document.body.classList.remove('navopen')};
+window.addEventListener('hashchange',route);
+$('#menubtn').addEventListener('click',()=>{const o=document.body.classList.toggle('navopen');$('#menubtn').setAttribute('aria-expanded',o)});
+$('#menu').addEventListener('click',()=>document.body.classList.remove('navopen'));
+setUx(ux);drawStep();route();
+}
+</script>
+<script>document.querySelectorAll('.xgrid').forEach(g=>{let down=false,x0=0,s0=0,moved=0;g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=0;x0=e.clientX;s0=g.scrollLeft;g.classList.add('drag');g.setPointerCapture(e.pointerId)});g.addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-x0;moved=Math.max(moved,Math.abs(d));g.scrollLeft=s0-d});const up=()=>{if(!down)return;down=false;g.classList.remove('drag');const c=g.firstElementChild,w=c?c.getBoundingClientRect().width+12:300;g.scrollTo({left:Math.round(g.scrollLeft/w)*w,behavior:'smooth'})};g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);g.addEventListener('click',e=>{if(moved>5){e.preventDefault();e.stopPropagation()}},true)})</script>
+</body>
+</html>
