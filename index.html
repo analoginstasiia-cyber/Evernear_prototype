@@ -175,6 +175,9 @@ body.uxon .inv{display:inline-block}
 @media(max-width:700px){#topnav [data-a=next]{display:none}#nav{position:sticky;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding:10px 0;margin-top:16px}#nav .btn{flex:1}}
 
 .prog{margin-top:8px}
+.menubtn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.menubtn .ix{display:none}body.navopen .menubtn .ib{display:none}body.navopen .menubtn .ix{display:block}
+@media(max-width:900px){header.top .menubtn{border:0;padding:0;width:44px;justify-content:center;grid-column:4;grid-row:1}header.top .hwa{grid-column:3;grid-row:1}}
+
 .dacc .pday{border-top:0;padding:4px 0 24px}.dacc summary{font-size:18px;padding:16px 0}.dacc summary .d{width:92px}
 @media(max-width:600px){.dacc summary .d{width:72px}.dacc summary{font-size:16px}}
 .ifacc .day p:last-child{margin-bottom:0}
@@ -225,7 +228,7 @@ body.uxon .inv{display:inline-block}
  <nav class="menu" id="menu" aria-label="Розділи">
   <a href="#route">Програма</a><a href="#included">Що входить</a><a href="#vessel">Судно</a><a href="#ship">Каюти</a><a href="#getthere">Як дістатися</a><a href="#money">Умови</a><a href="#about">Про нас</a>
  </nav>
- <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menu">Меню</button>
+ <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menu" aria-label="Меню"><svg class="ib" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ix" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <a class="hwa" href="https://wa.me/380670000000" aria-label="WhatsApp: +380 67 000 00 00"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>+380 67 000 00 00</span></a>
 </div></header>
 
@@ -933,7 +936,7 @@ setUx(ux);drawStep();route();
 }
 </script>
 <script>document.querySelectorAll('.xgrid').forEach(g=>{let down=false,x0=0,s0=0,moved=0;g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=0;x0=e.clientX;s0=g.scrollLeft;g.classList.add('drag');g.setPointerCapture(e.pointerId)});g.addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-x0;moved=Math.max(moved,Math.abs(d));g.scrollLeft=s0-d});const up=()=>{if(!down)return;down=false;g.classList.remove('drag');const c=g.firstElementChild,w=c?c.getBoundingClientRect().width+12:300;g.scrollTo({left:Math.round(g.scrollLeft/w)*w,behavior:'smooth'})};g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);g.addEventListener('click',e=>{if(moved>5){e.preventDefault();e.stopPropagation()}},true);const nv=document.createElement('div');nv.className='xnav';nv.innerHTML='<button type="button" aria-label="Назад">←</button><button type="button" aria-label="Далі">→</button>';const pv=g.previousElementSibling;if(pv&&pv.classList.contains('morehead')){pv.appendChild(nv)}else if(pv){pv.classList.add('hasnav');nv.classList.add('abs');pv.appendChild(nv)}else{g.before(nv)};const[bp,bn]=nv.children;const step=d=>{const c=g.firstElementChild,w=c?c.getBoundingClientRect().width+12:300;g.scrollBy({left:d*w,behavior:'smooth'})};bp.onclick=()=>step(-1);bn.onclick=()=>step(1);const upd=()=>{const over=g.scrollWidth>g.clientWidth+2;nv.style.display=over?'flex':'none';if(nv.classList.contains('abs'))nv.parentNode.classList.toggle('navon',over);bp.disabled=g.scrollLeft<4;bn.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4};g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);new MutationObserver(upd).observe(g,{childList:true});setTimeout(upd,50)})</script>
-<script>{const st=document.getElementById('sticky'),hb=document.querySelector('.herobox .btns');if(st&&hb&&'IntersectionObserver' in window){new IntersectionObserver(es=>{const e=es[0];st.classList.toggle('off',e.isIntersecting||e.boundingClientRect.top>0)}).observe(hb)}else if(st){st.classList.remove('off')}
+<script>{const st=document.getElementById('sticky'),hb=document.querySelector('.herobox .btns');if(st&&hb&&'IntersectionObserver' in window){new IntersectionObserver(es=>{const e=es[0];st.classList.toggle('off',e.isIntersecting)}).observe(hb)}else if(st){st.classList.remove('off')}
 let keep=/ux/.test(location.search+location.hash);try{if(keep)sessionStorage.setItem('uxshow','1');keep=keep||sessionStorage.getItem('uxshow')==='1'}catch(e){}if(!keep){const t=document.getElementById('uxt');if(t)t.hidden=true}}</script>
 </body>
 </html>
