@@ -229,6 +229,7 @@ body.uxon .inv{display:inline-block}
 .btns.eq .btn{flex:0 0 auto;min-width:200px;white-space:nowrap}.herobox:has(.bigh1){max-width:none;width:fit-content}.bigh1{font-size:clamp(40px,5.6vw,80px)!important}
 @media(max-width:600px){.hfacts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hfacts div:nth-child(3){grid-column:1/-1}.btns.eq .btn{flex:1 1 100%}.lead{font-size:16px}.heroph{height:34svh!important;min-height:200px!important}}
 .gcard{height:100%;box-sizing:border-box;display:flex;flex-direction:column}.gfact{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}@media(max-width:700px){.gfact{grid-template-columns:1fr;gap:2px}}.ftr-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.ftr h4{font-size:15px;margin:0 0 8px}.ftr ul{list-style:none;padding:0;margin:0}.ftr .clean li{margin:0 0 6px}.ftr-logo{font-weight:700;letter-spacing:.08em;margin:0 0 8px}.ftr-badge{width:150px;height:48px;font-size:12px;margin-top:12px}.ftr-bottom{border-top:1px solid var(--line);margin:24px 0 0;padding-top:16px}@media(max-width:900px){.ftr-g{grid-template-columns:1fr 1fr}}@media(max-width:520px){.ftr-g{grid-template-columns:1fr}}</style>
+<style>.rfacts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);margin:24px 0 20px;min-height:520px}.rfacts .fcol{grid-column:span 3;display:grid;gap:var(--g);grid-auto-rows:1fr}.rfacts .fcol:last-child{grid-column:10/13}.rfacts .rmap{grid-column:5/9;aspect-ratio:auto;height:auto;margin:0}.fact{border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end}.fact .fl{font-size:14px;color:var(--mut);margin-bottom:auto}.fact b{font-size:40px;line-height:1.05;letter-spacing:-.02em;margin-top:16px}.fact .fc{font-size:15px;color:var(--mut);margin-top:8px;line-height:1.35}.rnote{margin:0 0 8px}@media(max-width:800px){.rfacts{grid-template-columns:1fr 1fr;gap:12px;min-height:0}.rfacts .fcol{display:contents}.rfacts .rmap{grid-column:1/-1;order:-1;min-height:240px}.fact{padding:14px;min-height:150px}.fact b{font-size:24px}.fact .fl,.fact .fc{font-size:13px}}</style>
 </head>
 <body>
 <div class="banner">Навчальний прототип. Оплата не списується.</div>
@@ -263,15 +264,12 @@ body.uxon .inv{display:inline-block}
 <section class="band" id="route"><div class="wrap">
  <div class="ux"><b>3 · Програма експедиції.</b> «Що я побачу? А якщо шторм?» (A4; №2, №5). Обов'язковий блок ТЗ. Правки Анастасії 13.12: назва «Програма експедиції»; по днях, як у Kalipso — заголовок дня, 2–3 речення, 1–2 фото; спершу 4 дні, решта за кнопкою. Готель в Ушуаї до й після — входить (як у New Way: 2 ночі; Bodo: 1 ніч; Kalipso: не входить). Місця — справжні точки класичного маршруту; розклад — приклад, не рішення.</div>
  <h2>Програма експедиції</h2>
- <div class="routemap">
-  <div class="ph">Мапа маршруту: Ушуая → протока Бігль → протока Дрейка → Південні Шетландські острови → Антарктичний півострів → назад. Точки висадок — кружечками.</div>
-  <div>
-   <p class="sm" style="margin-bottom:4px">Точні місця висадок щоранку обирають капітан і керівник експедиції залежно від погоди.</p>
-   <p class="sm">У програмі — місця, де ми зазвичай буваємо, а під кожним днем — що робимо, якщо щось піде не так.</p>
-   <p class="sm" style="margin-bottom:4px">ⓘ Сезон експедицій — з грудня по березень: у Південній півкулі в цей час літо.</p>
-   <p class="sm">Сонце сідає пізно — у грудні близько 22:00. Температура повітря на березі — зазвичай близько 0 °C.</p>
-  </div>
+ <div class="rfacts">
+  <div class="fcol"><div class="fact"><span class="fl">Сезон експедицій</span><b>Грудень–березень</b><span class="fc">в Антарктиді в цей час літо</span></div><div class="fact"><span class="fl">Білі ночі</span><b>≈ 00:00</b><span class="fc">у грудні сонце сідає близько опівночі, а встає о 3:00</span></div></div>
+  <div class="ph rmap">Мапа маршруту: Ушуая → протока Бігль → протока Дрейка → Південні Шетландські острови → Антарктичний півострів → назад. Точки висадок — кружечками.</div>
+  <div class="fcol"><div class="fact"><span class="fl">Температура на березі</span><b>≈ 0 °C</b><span class="fc">звичайна для антарктичного літа</span></div><div class="fact"><span class="fl">Лід</span><b>90%</b><span class="fc">усього льоду Землі — тут</span></div></div>
  </div>
+ <p class="sm rnote">Висадки щоранку обирають капітан і керівник експедиції за погодою. Під кожним днем — план Б.</p>
  <div class="prog" id="prog"></div>
  <div class="btns"><button class="btn ghost" id="progbtn" aria-expanded="false" aria-controls="prog">Показати опис усіх днів</button></div>
 </div></section>
