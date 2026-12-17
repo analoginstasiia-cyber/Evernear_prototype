@@ -285,12 +285,12 @@ body.uxon .inv{display:inline-block}
  <div class="ux"><b>Що входить у вартість.</b> Правка кураторки №6 (17.12): іконки прибрано — їхні підписи перенесено у «Входить». Наповнення кураторка схвалила, змінено подачу: підзаголовок-відповідь «Усе, крім…»; «Входить» — широка колонка з групами Ушуая / На борту / Експедиція; «Не входить» — вузька, під кожним пунктом — чим допоможемо. Асиметрія показує, що на клієнті лише 3 речі. Ціни в блоці немає — вона на першому екрані й залежить від каюти та опцій. Перевага над Aurora: чайові й 2 ночі в готелі — у ціні (в Aurora чайові 20 $/день, готель — 1 ніч).</div>
  <h2>Що входить у вартість</h2>
  <div class="incl2">
-  <div class="iyes"><h3>Беремо на себе</h3><div class="igr">
+  <div class="iyes"><h3>Включено</h3><div class="igr">
    <div><p class="ig">Ушуая</p><ul><li>2 ночі в готелі зі сніданком — до посадки й після повернення</li><li>Трансфери: аеропорт — готель — порт — готель — аеропорт</li></ul>
    <p class="ig">На борту</p><ul><li>Каюта обраної категорії</li><li>Повний пансіон (сніданок, обід і вечеря)<br>і напої з бару</li><li>Wi-Fi без доплат і ліміту трафіку — вистачає на месенджери й відеодзвінки</li><li>Чайові команді</li></ul></div>
-   <div><p class="ig">Експедиція</p><ul><li>Україномовний гід</li><li>Лікар на борту</li><li>Висадки на берег</li><li>Прогулянки на зодіаках</li><li>Лекції науковців</li><li>Інструктажі з безпеки</li><li>Куртка — у подарунок, чоботи — на час рейсу</li><li>Портові збори й дозволи на висадки</li></ul></div>
+   <div><p class="ig">Експедиція</p><ul><li>Україномовний гід</li><li>Лікар на борту</li><li>Висадки на берег</li><li>Прогулянки на зодіаках</li><li>Лекції науковців</li><li>Інструктажі з безпеки</li><li>Куртка — у подарунок,<br>чоботи — на час рейсу</li><li>Портові збори й дозволи на висадки</li></ul></div>
   </div></div>
-  <div class="ino"><h3>Оплачуєте окремо</h3><p class="ig">&nbsp;</p><ul>
+  <div class="ino"><h3>Не включено</h3><p class="ig">&nbsp;</p><ul>
    <li><b>Переліт до Ушуаї і назад</b><span>Квитки купуєте самі. Вам підберуть маршрут із запасом часу, а якщо з вашого міста їдуть ще люди<br>з групи, запропонують летіти разом</span></li>
    <li><b>Страховка з медичною евакуацією</b><span>Обов'язкова, з покриттям евакуації від 500 000 $.<span class="inv">приклад</span> Вам підкажуть, який поліс обрати, і перевірять ваш</span></li>
    <li><b>Особисті витрати в Ушуаї</b><span>Кафе й ресторани, екскурсії та розваги на власний вибір, сувеніри</span></li>
@@ -960,6 +960,6 @@ let keep=/ux/.test(location.search+location.hash);try{if(keep)sessionStorage.set
 <style>#gridov{position:fixed;inset:0;z-index:9999;pointer-events:none;display:none;padding:0 var(--m);grid-template-columns:repeat(12,1fr);gap:var(--g)}#gridov i{background:rgba(255,0,0,.1)}body.gridon #gridov{display:grid}@media(max-width:600px){#gridov{grid-template-columns:repeat(4,1fr)}#gridov i:nth-child(n+5){display:none}}#gridbtn{position:fixed;left:8px;bottom:8px;z-index:10000;font:12px/1 system-ui;padding:6px 8px;border:1px solid #999;background:#fff;color:#333;border-radius:4px;cursor:pointer;opacity:.6}#gridbtn:hover{opacity:1}@media(max-width:600px){#gridbtn{display:none}}</style>
 <div id="gridov" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button id="gridbtn" type="button" title="Показати/сховати сітку (клавіша G)">Сітка</button>
 <script>(function(){const t=()=>document.body.classList.toggle('gridon');document.getElementById('gridbtn').onclick=t;addEventListener('keydown',e=>{if((e.key==='g'||e.key==='п')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))t()});if(/grid/.test(location.search+location.hash))t()})()</script>
-<script>/* без висячих коротких слів: нерозривний пробіл після слів з 1–2 літер */(function(){const re=/(^|[\s(«—])([А-ЯІЇЄҐа-яіїєґA-Za-z]{1,2}) /g;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,svg,.ux')?2:1});let n;while(n=w.nextNode()){const t=n.nodeValue.replace(re,'$1$2\u00a0').replace(/ —/g,'\u00a0—');if(t!==n.nodeValue)n.nodeValue=t}})();</script>
+<script>/* без висячих коротких слів: нерозривний пробіл після слів з 1–2 літер */(function(){const re=/(^|[\s(«—])([А-ЯІЇЄҐа-яіїєґA-Za-z]{1,3}) /g;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,svg,.ux')?2:1});let n;while(n=w.nextNode()){const t=n.nodeValue.replace(re,'$1$2\u00a0').replace(/ —/g,'\u00a0—');if(t!==n.nodeValue)n.nodeValue=t}})();</script>
 </body>
 </html>
