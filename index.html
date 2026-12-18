@@ -293,6 +293,10 @@ body.uxon .inv{display:inline-block}
 .bkban .bksub{font-size:18px;line-height:1.4;color:#f2f2f2;margin:0 0 24px}
 .bkban{align-items:center;justify-content:center;text-align:center}.bkban .bkin{width:auto}.bkban .btns{justify-content:center}
 #money .tst,#money .tc,#money .tc.tok{background:#fff;border:1px solid #c8c8c8}#money .tst.tdark{background:#f1f1f1;border-color:#f1f1f1}
+.gtline{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;margin-top:36px}
+.gtline .box{background:none;border:0;border-radius:0;padding:0;position:relative}
+.gtline .box b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}.gtline .box p{margin:0;color:var(--mut);font-size:15px}
+@media(min-width:961px){.gtline .box+.box::before{content:"";position:absolute;left:calc(var(--g)/-2);top:0;bottom:0;border-left:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -503,7 +507,7 @@ body.uxon .inv{display:inline-block}
   <li><b>Буенос-Айрес</b><p>Сюди прилітають міжнародні рейси.<br>Звідси до Ушуаї ≈ 3,5 год.</p></li>
   <li><b>Ушуая</b><p>Зустріч в аеропорту й ніч у готелі вже входять.<br>Наступного дня посадка.</p></li>
  </ol>
- <div class="grid3 gt3">
+ <div class="grid3 gt3 gtline">
   <div class="box"><b>Квитки купуєте самі</b><p>Маршрут із запасом часу Вам допоможуть підібрати.</p></div>
   <div class="box"><b>Судно не чекає</b><p>Прилітайте в Ушуаю щонайменше за день до посадки.</p></div>
   <div class="box"><b>Рейс зірвався</b><p>Пишіть нам у будь-який час, Вам допоможуть.</p></div>
