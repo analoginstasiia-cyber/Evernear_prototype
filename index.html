@@ -279,6 +279,7 @@ body.uxon .inv{display:inline-block}
 .ifp{background:#fff;border:1px solid #1a1a1a}
 .tst,.tc{line-height:1.35}.tst b,.tc b{line-height:1.2}.tc i{margin-bottom:4px}
 .ifp{border-radius:8px;border-width:1.5px}
+.ifo{margin-top:0}
 </style>
 </head>
 <body>
@@ -893,7 +894,7 @@ const IF=[['Хочете перенести поїздку','Перенести 
 const IFS=['1 раз, без плати','Група все одно їде','Інша каюта або повернення','Шукаємо іншу бухту','Допоможемо, але судно не чекає','Перенесення поїздки','Повертаємо 100%','Не повертаємо'];
 (()=>{const L=$('#iftable .ifl'),P=$('#iftable .ifp');
 L.innerHTML=IF.map((r,i)=>`<button type="button" class="ift" role="tab" data-i="${i}"><span class="ifn">${esc(r[0])}</span><span class="ifa" aria-hidden="true">→</span></button>`).join('');
-const show=i=>{L.querySelectorAll('.ift').forEach((b,j)=>{b.classList.toggle('on',j==i);b.setAttribute('aria-selected',j==i)});const r=IF[i];P.innerHTML=`<div class="ifk">${esc(r[0])}</div><div class="ifo">${IFS[i]}</div><p>${esc(r[1]).replace(/([.:]) (?=[А-ЯІЇЄҐ])/g,(m,a)=>a=='.'?'.<br>':m)}</p>${r[2]||''}`};
+const show=i=>{L.querySelectorAll('.ift').forEach((b,j)=>{b.classList.toggle('on',j==i);b.setAttribute('aria-selected',j==i)});const r=IF[i];P.innerHTML=`<div class="ifo">${IFS[i]}</div><p>${esc(r[1]).replace(/([.:]) (?=[А-ЯІЇЄҐ])/g,(m,a)=>a=='.'?'.<br>':m)}</p>${r[2]||''}`};
 L.querySelectorAll('.ift').forEach(b=>{const i=+b.dataset.i;b.addEventListener('mouseenter',()=>show(i));b.addEventListener('focus',()=>show(i));b.addEventListener('click',()=>show(i))});show(0)})();
 
 /* ---- FAQ ---- */
