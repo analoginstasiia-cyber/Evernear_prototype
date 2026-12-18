@@ -281,6 +281,12 @@ body.uxon .inv{display:inline-block}
 .ifp{border-radius:8px;border-width:1.5px}
 .ifo{margin-top:0}
 #money .tst.tdark{background:#f1f1f1;color:inherit}#money .tst.tdark span{color:var(--mut)}#money .tc.tok{background:#f1f1f1;border-color:#f1f1f1}
+.bkban{position:relative;border-radius:8px;overflow:hidden;background:#8f8f8f;min-height:440px;display:flex;align-items:flex-end;color:#fff}
+.bkph{position:absolute;top:16px;right:16px;font-size:12px;color:#eee;border:1px dashed #ddd;border-radius:8px;padding:6px 10px}
+.bkin{padding:48px;max-width:none;width:calc((100% - 11*var(--g))/12*6 + 5*var(--g));box-sizing:content-box}
+.bkban h2{color:#fff;margin:0 0 12px}.bkban p{color:#f2f2f2;margin:0 0 24px}
+.bkban .btn{background:#fff;color:#1a1a1a;border-color:#fff}.bkban .btn.link{background:none;color:#fff;border-color:transparent}
+@media(max-width:960px){.bkin{width:auto;padding:24px}.bkban{min-height:360px}}
 </style>
 </head>
 <body>
@@ -515,9 +521,10 @@ body.uxon .inv{display:inline-block}
 
 <section class="band" id="booking"><div class="wrap">
  <div class="ux"><b>9 · Бронювання.</b> «Скільки полів і що станеться після оплати?» (A7, B6, C6). Обов'язковий. 5 кроків, 8 полів до депозиту (Baymard); паспорт і дієта — після. Форма — окрема сторінка (#book).</div>
- <div class="bookcta">
-  <h2>Закріпити каюту за 20%</h2><p>Сьогодні Ви платите лише депозит, решту за 3 місяці до початку експедиції.</p>
-  <div class="btns"><a class="btn" href="#book">Забронювати місце</a><a class="btn link" href="#book">або зарезервувати на 24 години без оплати</a></div>
+ <div class="bkban">
+  <span class="bkph">Фото на весь банер: група на зодіаку біля льоду</span>
+  <div class="bkin"><h2>Забронювати каюту</h2><p>Сьогодні Ви платите лише депозит, решту за 3 місяці до початку експедиції.</p>
+  <div class="btns"><a class="btn" href="#book">Забронювати місце</a><a class="btn link" href="#book">або зарезервувати на 24 години без оплати</a></div></div>
  </div>
 </div></section>
 
