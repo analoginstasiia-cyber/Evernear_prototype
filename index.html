@@ -244,6 +244,13 @@ body.uxon .inv{display:inline-block}
 @media(min-width:961px){.grid3{gap:var(--g)}}
 @media(min-width:961px){.igr{grid-template-columns:repeat(7,minmax(0,1fr));column-gap:var(--g)}.igr>div:first-child{grid-column:span 4}.igr>div:last-child{grid-column:span 3}.path{column-gap:var(--g)}.vgrid{column-gap:var(--g)}}
 @media(min-width:961px){.herobox:has(.bigh1){width:calc(50% - var(--g)/2);max-width:none;box-sizing:border-box}}
+#about h2{margin-bottom:0}.ab-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);margin-top:24px}.ab-txt{grid-column:1/7}.ab-txt p{margin:0}.ab-ph{grid-column:7/13;margin:0;aspect-ratio:auto;min-height:300px;height:100%}
+.ab-chk{margin:24px 0 0;border-top:1px solid var(--line)}.ab-chk>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--g);padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}.ab-chk dt{grid-column:1/3;font-weight:600}.ab-chk dd{grid-column:3/7;margin:0;color:var(--mut)}.ab-chk a{color:var(--ink)}
+.ab-h3{font-size:22px;margin:64px 0 12px}.ab-sub{margin:0;color:var(--mut)}
+.ab-two{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);row-gap:12px;margin-top:24px}.ab-lab{grid-column:1/3;font-size:14px;color:var(--mut);padding-top:16px}.ab-lab:first-child{padding:0}.ab-labua{color:var(--ink);font-weight:600}
+.ab-mom,.ab-c{grid-column:span 2}.ab-mom{font-weight:600;font-size:15px;padding-bottom:10px;border-bottom:2px solid var(--ink);align-self:end}.ab-mom i{font-style:normal;display:block;font-size:12px;color:var(--mut);font-weight:500;margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase}
+.ab-c{border-radius:8px;padding:16px;font-size:15px;line-height:1.45;min-height:104px}.ab-int{background:#f1f1f1;color:var(--mut)}.ab-ua{border:1.5px solid var(--ink);background:var(--bg)}
+@media(max-width:960px){.ab-txt,.ab-ph{grid-column:1/-1}.ab-ph{min-height:200px;margin-top:24px}.ab-two{grid-template-columns:1fr}.ab-lab,.ab-mom,.ab-c{grid-column:auto}.ab-lab:first-child{display:none}.ab-c{min-height:0}}
 </style>
 </head>
 <body>
@@ -277,18 +284,27 @@ body.uxon .inv{display:inline-block}
 </section>
 
 <section class="band" id="about"><div class="wrap">
- <div class="ux"><b>12 · Хто ми.</b> «Чи це справжня компанія і хто ці люди?» Розширено за запитом Анастасії 08.12: історія, люди з обличчями, цифри, а вже потім реквізити. Окремий абзац історії прибрано 13.12 (рішення Анастасії): про те, чому є українські групи, вже сказано в заголовку і першому абзаці. Пункт меню «Про нас».</div>
+ <div class="ux"><b>2 · Про нас.</b> «Чи це справжня компанія і чим українська група відрізняється від міжнародної?» Перероблено 18.12 (рішення Анастасії): 1) компанія — текст + рядки «перевірити нас» (реєстрація, IAATO, офіс, судно); цифри 10/11/70 прибрано як дублі; 2) «Один рейс — дві групи»: що однакове для всіх і 5 моментів рейсу двома лініями, усе видно без кліків. Тексти — чернетка, доопрацьовуємо.</div>
  <h2>EVERNEAR: хто ми і чому збираємо українські групи</h2>
- <div class="grid2" style="margin-top:24px">
-  <div>
-   <p>Ми міжнародна експедиційна компанія з власним кораблем і офісом в Ушуаї. Ходимо в Антарктиду з 2017 року, це 10 сезонів. Частину виїздів сезону збираємо як українські групи з україномовним гідом.</p>
-   <p class="sm">Ми чесно кажемо, що залежить від погоди, і показуємо всі гроші до депозиту. Тому на цьому сайті немає «останніх місць» і таймерів.</p>
-  </div>
-  <div class="grid3">
-   <div class="stat box"><b style="font-size:28px">10</b><p class="sm">сезонів в Антарктиді</p></div>
-   <div class="stat box"><b style="font-size:28px">11</b><p class="sm">рейсів за сезон</p></div>
-   <div class="stat box"><b style="font-size:28px">70</b><p class="sm">гостей на борту, не більше</p></div>
-  </div>
+ <div class="ab-top">
+  <div class="ab-txt"><p>EVERNEAR — міжнародна експедиційна компанія з Ушуаї.<br>З 2017 року ходимо на власному судні «Horizon»: узимку в Антарктиду, влітку в Арктику.<br>Українські групи збираємо для тих, кому важливо пройти цей шлях зі своїми: рідною мовою, поруч із людьми, які поділяють Ваші цінності.</p>
+   <dl class="ab-chk">
+    <div><dt>Компанія</dt><dd>Зареєстрована в Аргентині, CUIT 30-71234567-8</dd></div>
+    <div><dt>IAATO</dt><dd>Член асоціації операторів Антарктиди — <a href="https://iaato.org" target="_blank" rel="noopener">перевірте в переліку на iaato.org</a></dd></div>
+    <div><dt>Офіс в Ушуаї</dt><dd>Av. San Martín. Тут Вас зустрінуть перед рейсом</dd></div>
+    <div><dt>Судно</dt><dd>Власне, оновлене у 2025 році, не більше 70 гостей</dd></div>
+   </dl></div>
+  <div class="ph ab-ph">Фото · офіс в Ушуаї або команда біля судна</div>
+ </div>
+ <h3 class="ab-h3">Один рейс — дві групи</h3>
+ <p class="ab-sub">На судні йдуть міжнародна й українська групи.<br>Однакові для всіх: маршрут, висадки, лікар, безпека і лекції науковців.<br>Різниця — у мові й людях поруч.</p>
+ <div class="ab-two">
+  <div class="ab-lab"></div>
+  <div class="ab-mom"><i>До поїздки</i>Підготовка</div><div class="ab-mom"><i>День 1</i>Ушуая</div><div class="ab-mom"><i>День 2</i>Інструктаж</div><div class="ab-mom"><i>Дні 4–9</i>Висадки</div><div class="ab-mom"><i>31 грудня</i>Новий рік</div>
+  <div class="ab-lab">Міжнародна група</div>
+  <div class="ab-c ab-int">Лист зі списком речей англійською</div><div class="ab-c ab-int">Трансфер з аеропорту в готель</div><div class="ab-c ab-int">Англійською, для всіх гостей</div><div class="ab-c ab-int">Зодіак із гостями з різних країн</div><div class="ab-c ab-int">Опівночі за часом судна</div>
+  <div class="ab-lab ab-labua">Українська група</div>
+  <div class="ab-c ab-ua">Гід на зв'язку українською: допоможе з перельотом і страховкою</div><div class="ab-c ab-ua">Гід зустрічає в аеропорту, увечері — вечеря групою</div><div class="ab-c ab-ua">Гід повторює українською й відповідає на питання</div><div class="ab-c ab-ua">Свій зодіак із гідом</div><div class="ab-c ab-ua"><b>Двічі.</b><br>О 19:00 на судні — опівночі в Києві, на відеодзвінку з рідними</div>
  </div>
 </div></section>
 
