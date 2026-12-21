@@ -298,7 +298,7 @@ body.uxon .inv{display:inline-block}
 .gtline .box b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}.gtline .box p{margin:0;color:var(--mut);font-size:15px}
 @media(min-width:961px){.gtline .box+.box::before{content:"";position:absolute;left:calc(var(--g)/-2);top:0;bottom:0;border-left:1px solid var(--line)}}
 .gtline .box b{font-size:15px;margin-bottom:2px}.gtline .box p{font-size:14px}.gtline{padding:16px 0}
-#cats .card p{margin:0;line-height:1.4}#cats .card h3{margin-bottom:6px}#cats .card p+p{margin-top:12px}#cats .cnote{display:block;font-size:12px;color:var(--mut);margin-top:2px}#shipview .spwow{gap:var(--g)}#shipview .spwow .card h3{margin:0 0 6px}#shipview .spwow .card p{margin:0}.vspecs dd{line-height:1.3}</style>
+#cats .card p{margin:0;line-height:1.4}#cats .card h3{margin-bottom:6px}#cats .card p+p{margin-top:12px}#cats .cnote{display:block;font-size:12px;color:var(--mut);margin-top:2px}#shipview .spwow{gap:var(--g)}#shipview .spwow .card h3{margin:0 0 6px}#shipview .spwow .card p{margin:0}.vspecs dd{line-height:1.3}#shipview .sp-gal{margin:16px 0 24px}#shipview .sp-gal .slide{aspect-ratio:21/8}</style>
 </head>
 <body>
 <div class="banner">Навчальний прототип. Оплата не списується.</div>
@@ -591,7 +591,16 @@ body.uxon .inv{display:inline-block}
  <div class="ux"><b>Окрема сторінка «Про судно».</b> Рішення Анастасії 13.12, за зразком Aurora (aurora-expeditions.com/ship/greg-mortimer: цифри → конструкція → безпека → на борту → каюти) і Antarctica21 («More About This Vessel»). Судно вигадане; цифри з позначкою «приклад» видно в режимі UX-нотаток.</div>
  <h1 class="bigh1" style="margin-top:16px">Судно «Horizon»</h1>
  <p class="sub">Власне експедиційне судно EVERNEAR. В Антарктиді щосезону з 2017 року, повністю оновлене у 2025-му.</p>
- <div class="ph sp-hero">Фото · Судно серед льоду, вид збоку</div>
+ <div class="gal sp-gal">
+  <div class="slides" id="slides" tabindex="0" aria-label="Фото судна">
+   <div class="slide ph">Фото 1 · Судно серед льоду, вид збоку</div>
+   <div class="slide ph">Фото 2 · Судно на причалі в Ушуаї</div>
+   <div class="slide ph">Фото 3 · У протоці Дрейка</div>
+   <div class="slide ph">Фото 4 · Серед льоду біля півострова</div>
+   <div class="slide ph">Фото 5 · Зодіаки біля борту</div>
+  </div>
+  <div class="galnav"><button class="tab" id="prev" aria-label="Попереднє фото">←</button><span id="galcount" class="sm">1 з 5</span><button class="tab" id="next" aria-label="Наступне фото">→</button></div>
+ </div>
  <dl class="vspecs"><div><dt>36</dt><dd>гостьових кают</dd></div><div><dt>4</dt><dd>палуби для гостей</dd></div><div><dt>82 м</dt><dd>довжина судна</dd></div><div><dt>10</dt><dd>зодіаків на судні</dd></div><div><dt>20</dt><dd>каяків на борту</dd></div><div><dt>15 вузлів</dt><dd>швидкість, Дрейк за 2 дні</dd></div></dl>
 </div></section>
 
@@ -656,18 +665,7 @@ body.uxon .inv{display:inline-block}
 
 
 
-<section class="band"><div class="wrap">
- <h2>Галерея</h2>
- <div class="gal">
-  <div class="slides" id="slides" tabindex="0" aria-label="Фото судна">
-   <div class="slide ph">Фото 1 · Судно на причалі в Ушуаї</div>
-   <div class="slide ph">Фото 2 · У протоці Дрейка</div>
-   <div class="slide ph">Фото 3 · Серед льоду біля півострова</div>
-   <div class="slide ph">Фото 4 · Зодіаки біля борту</div>
-  </div>
-  <div class="galnav"><button class="tab" id="prev" aria-label="Попереднє фото">←</button><span id="galcount" class="sm">1 з 4</span><button class="tab" id="next" aria-label="Наступне фото">→</button></div>
- </div>
-</div></section>
+
 
 <section class="band"><div class="wrap">
  <h2>Готові обрати дату?</h2>
