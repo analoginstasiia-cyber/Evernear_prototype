@@ -483,18 +483,7 @@ body.uxon .inv{display:inline-block}
  <h2>Каюти</h2>
  <p>5 категорій: від стандарту з ілюмінатором до люксу з балконом і вітальнею, а також сімейна каюта на 3–4 гостей.<br>У кожній каюті — власна ванна кімната.</p>
  <div class="xgrid" id="cats" tabindex="0" aria-label="Категорії кают"></div>
- <p style="margin-top:16px">Конкретну каюту обираєте під час бронювання. Подивитися заздалегідь, які каюти вільні в українській групі, можна на плані палуб.</p>
- <div class="btns"><button class="btn ghost" id="deckbtn" aria-expanded="false" aria-controls="deckbox">Відкрити план палуб</button></div>
- <div id="deckbox" hidden class="card" style="margin-top:16px">
-  <h3>План судна: обрати можна каюти української групи</h3>
-  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="false" data-deck="5">Палуба 5</button><button class="tab" role="tab" aria-selected="false" data-deck="4">Палуба 4</button><button class="tab" role="tab" aria-selected="true" data-deck="3">Палуба 3</button><button class="tab" role="tab" aria-selected="false" data-deck="2">Палуба 2</button></div>
-  <ul class="legend sm"><li><span class="sw c1" style="border:2px solid #222"></span>Вільна в українській групі — можна обрати (колір = категорія)</li><li><span class="sw c1 swbusy"></span>Зайнята</li><li><span class="sw swintl"></span>Міжнародна група цього ж рейсу — не обирається</li></ul><ul class="dpkey sm" style="grid-template-columns:repeat(5,auto);justify-content:start;gap:16px;margin:8px 0"><li><span class="sw c1"></span>Стандарт</li><li><span class="sw c2"></span>Комфорт</li><li><span class="sw c3"></span>Преміум</li><li><span class="sw c4"></span>Люкс</li><li><span class="sw c5"></span>Сімейна</li></ul>
-  <p class="sm">Корма ← · → ніс. Ціна каюти — як у її категорії. Зайнятість показано для новорічного рейсу; для березневого — на кроці бронювання.</p>
-  <svg class="deck" id="deck" viewBox="0 0 1000 230" role="img" aria-label="План палуби: обрати можна каюти української групи"></svg>
-  <p class="sm" id="deckhint"></p>
-  <p id="deckpick" class="sm">Каюту не обрано.</p><div class="btns" id="deckgo" hidden><a class="btn" href="#book">Забронювати цю каюту</a></div>
- </div>
- <div class="box" style="margin-top:20px"><b>Гарантія каюти.</b> Якщо обрана каюта стане недоступною, попередимо заздалегідь і запропонуємо таку саму. Немає такої — каюта вищої категорії без доплати, нижчої — тільки з Вашої згоди й з поверненням різниці, або скасування з поверненням усіх коштів за експедицію.</div>
+ <p style="margin-top:16px">Конкретну каюту обираєте під час бронювання.</p>
 </div></section>
 
 
@@ -657,24 +646,7 @@ body.uxon .inv{display:inline-block}
  </div>
 </div></section>
 
-<section class="band" id="sp-decks"><div class="wrap">
- <h2>План палуб</h2>
- <div class="dp">
-  <div class="dpside">
-   <div class="tabs" role="tablist" aria-label="Палуба"><button class="tab" role="tab" data-sd="5">Палуба 5</button><button class="tab" role="tab" data-sd="4">Палуба 4</button><button class="tab" role="tab" aria-selected="true" data-sd="3">Палуба 3</button><button class="tab" role="tab" data-sd="2">Палуба 2</button></div>
-   <div class="dpmini" aria-hidden="true"><i data-m="5"></i><i data-m="4"></i><i data-m="3"></i><i data-m="2"></i><b></b></div>
-   <ol class="dplist sm" id="dplist"></ol>
-   <ul class="dpkey sm"><li><span class="sw c1"></span>Стандарт</li><li><span class="sw c2"></span>Комфорт</li><li><span class="sw c3"></span>Преміум</li><li><span class="sw c4"></span>Люкс</li><li><span class="sw c5"></span>Сімейна</li></ul>
-  </div>
-  <div class="dpmap"><svg id="dpsvg" viewBox="0 0 1000 230" role="img" aria-label="План палуби, вигляд згори"></svg><p class="sm" style="text-align:right;margin:4px 0 0">Корма ← · → ніс · схема, не в масштабі</p></div>
- </div>
-</div></section>
 
-<section class="band"><div class="wrap">
- <h2>Каюти</h2>
- <p>5 категорій: від стандарту з ілюмінатором до люксу з балконом і вітальнею, а також сімейна каюта на 3–4 гостей.<br>У кожній каюті — власна ванна кімната. Конкретну каюту можна обрати на плані палуб під час бронювання.</p>
- <div class="xgrid" id="cats2" tabindex="0" aria-label="Категорії кают"></div>
-</div></section>
 
 <section class="band"><div class="wrap">
  <h2>Галерея</h2>
@@ -830,7 +802,7 @@ $('#rbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 /* ---- категорії ---- */
 var viewCat=0,CATDECK={1:3,2:3,3:4,4:5,5:3};const CATS=[{n:'Стандарт',a:'14 м²',w:'ілюмінатор',d:'палуба 3',k:10,p:'9 900',f:3},{n:'Комфорт',a:'17 м²',w:'панорамне вікно',d:'палуби 3–4',k:10,p:'11 900',f:2},{n:'Преміум',a:'21 м²',w:'власний балкон',d:'палуба 4',k:8,p:'14 500',f:2},{n:'Люкс',a:'32 м²',w:'балкон і окрема вітальня',d:'палуба 5',k:4,p:'19 900',f:1},{n:'Сімейна',a:'24 м²',w:'ілюмінатор або панорамне вікно',d:'палуба 3',k:4,p:'8 900',f:2,fam:1}];
 $('#cats').innerHTML=CATS.map((c,i)=>`<div class="card"><div class="ph" style="aspect-ratio:16/10;margin-bottom:12px">План каюти</div><h3>${c.n}</h3><p class="sm">${c.a} · ${c.w} · ${c.d} · ${c.k} ${c.k<5?'каюти':'кают'}</p><p><b>від ${c.p} $ за людину</b><br><span class="sm">${c.fam?'для 3–4 гостей · діти від 16 років':'одномісне розміщення +50%'} · в українській групі — ${c.f} ${c.f===1?'каюта':c.f<5?'каюти':'кают'}</span></p><a href="#book" data-pickcat="${i}">Обрати цю категорію</a></div>`).join('');
-$('#cats2').innerHTML=CATS.map(c=>`<div class="card"><div class="ph" style="aspect-ratio:16/10;margin-bottom:12px">Фото каюти</div><h3>${c.n}</h3><p class="sm">${c.a} · ${c.w} · ${c.d} · ${c.k} ${c.k<5?'каюти':'кают'}</p><p class="sm">${c.fam?'Двоспальне ліжко й двоярусне ліжко, власна ванна кімната, для 3–4 гостей.':'Власна ванна кімната, для 2 гостей.'}</p><p><b>від ${c.p} $</b> <span class="sm">за людину</span></p></div>`).join('');
+if($('#cats2'))$('#cats2').innerHTML=CATS.map(c=>`<div class="card"><div class="ph" style="aspect-ratio:16/10;margin-bottom:12px">Фото каюти</div><h3>${c.n}</h3><p class="sm">${c.a} · ${c.w} · ${c.d} · ${c.k} ${c.k<5?'каюти':'кают'}</p><p class="sm">${c.fam?'Двоспальне ліжко й двоярусне ліжко, власна ванна кімната, для 3–4 гостей.':'Власна ванна кімната, для 2 гостей.'}</p><p><b>від ${c.p} $</b> <span class="sm">за людину</span></p></div>`).join('');
 
 /* ---- галерея судна ---- */
 const sl=$('#slides'),nS=sl.children.length;
@@ -868,19 +840,13 @@ sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')goS(curS()+1);if(e.key
   $('#dpsvg').innerHTML=render(n);$('#dpsvg').setAttribute('aria-label',`План палуби ${n}, вигляд згори`);
   $('#dplist').innerHTML=d.list.map(t=>`<li>${t}</li>`).join('');
   $$('[data-sd]').forEach(b=>b.setAttribute('aria-selected',b.dataset.sd==n));$$('.dpmini i').forEach(i=>i.classList.toggle('on',i.dataset.m==n))};
- $$('[data-sd]').forEach(b=>b.addEventListener('click',()=>draw(+b.dataset.sd)));draw(3);
+ if($('#dpsvg')){$$('[data-sd]').forEach(b=>b.addEventListener('click',()=>draw(+b.dataset.sd)));draw(3);}
  window.renderDeck=render;window.DECKCAT=C;window.DECKUA=UA;}
 /* ---- інші експедиції ---- */
 
 /* ---- план палуб: вигадано для макета ---- */
 let pick=null,deckN=3;
-const DHINT={5:'Люкс 501 — в українській групі. Інші люкси — для міжнародної групи цього ж рейсу.',4:'Преміум 409–410 — в українській групі. Інші каюти палуби — для міжнародної групи.',3:'Стандарт 301–303, комфорт 313–314 і сімейні 304 та 315 — в українській групі.',2:'На цій палубі кают немає: роздягальня, медпункт, інфостійка, їдальня.'};
-const drawDeck=()=>{$('#deck').innerHTML=renderDeck(deckN,'pick',pick);$('#deckhint').textContent=DHINT[deckN];$$('[data-deck]').forEach(t=>t.setAttribute('aria-selected',t.dataset.deck==deckN))};
-drawDeck();
-const pickCab=b=>{pick=+b.dataset.no;pickCatN=+b.dataset.cat;const c=CATS[+b.dataset.cat-1];setCat(+b.dataset.cat-1);pick=+b.dataset.no;pickCatN=+b.dataset.cat;drawDeck();window.WANT={cat:+b.dataset.cat,cab:pick};$('#deckpick').textContent=`Обрано каюту ${pick} · ${c.n} · від ${c.p} $ за людину. Каюта перейде в бронювання — там спершу оберете рейс і кількість гостей.`;$('#deckgo').hidden=false};
-$('#deck').addEventListener('click',e=>{const b=e.target.closest('.pk-ua');if(b)pickCab(b)});$('#deck').addEventListener('keydown',e=>{const b=e.target.closest('.pk-ua');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickCab(b)}});
-$$('[data-deck]').forEach(t=>t.addEventListener('click',()=>{deckN=+t.dataset.deck;$$('[data-deck]').forEach(x=>x.setAttribute('aria-selected',x===t));drawDeck()}));
-$('#deckbtn').addEventListener('click',()=>{const h=$('#deckbox').hidden;$('#deckbox').hidden=!h;$('#deckbtn').setAttribute('aria-expanded',h);$('#deckbtn').textContent=h?'Сховати план':'Відкрити план палуб'});
+
 
 /* ---- маршрути до Ушуаї ---- */
 
