@@ -303,14 +303,14 @@ body.uxon .inv{display:inline-block}
 #obw .obd{display:flex;align-items:stretch;gap:4px;border:1px solid var(--line);border-bottom:0;background:var(--box2);padding:4px 4px 4px 0;font-size:13px;min-height:56px;box-sizing:border-box}
 #obw .obd>b{width:28px;flex:none;display:flex;align-items:center;justify-content:center}
 #obw .obz{overflow-wrap:break-word;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:4px;padding:6px 8px;line-height:1.25;display:flex;align-items:center;min-width:0}
-#obw .oblift{flex:0 0 32px;justify-content:center;padding:0;font-size:16px}#obw .obz.key{border:2px solid #111;font-weight:600}
+#obw .oblift{flex:0 0 32px;justify-content:center;padding:0;font-size:14px;color:#999;background:transparent;border-style:dashed}#obw .obz.key{border:2px solid #111;font-weight:600}
 #obw .obz.hi{background:#111;color:#fff;border-color:#111}
 #obw .obh{width:100%;border-bottom:1px solid var(--line);background:var(--box);clip-path:polygon(0 0,100% 0,91% 100%,0 100%);border-radius:0 0 0 8px;min-height:68px}
 #obw .obbow{flex:0 0 9%}#obw .obh{border-top:1px solid var(--line)}#obw .obh:not(.obcrew){border-bottom:0;border-radius:0}#obw .obcrew{clip-path:polygon(0 0,91% 0,84% 100%,0 100%);border-radius:0 0 0 8px;border-bottom:1px solid var(--line);min-height:52px}#obw .obcrew .obz{background:transparent;border-style:dashed;color:#777}
 #obw .obc{margin-top:8px;align-self:flex-start}
-#obw .obl{grid-column:9/13;display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
-#obw .obl li{display:block;align-items:flex-start;font-size:15px;line-height:1.4;cursor:default}
-#obw .obl .sm{color:#777;margin-left:6px}#obw .obl li.hi b{text-decoration:underline}
+#obw .obl{grid-column:9/13;font-size:15px;line-height:1.4}#obw .obr{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}#obw .obr:first-child{border-top:0;padding-top:0}#obw .obdn{font-size:13px;color:#777;padding-top:2px}#obw .obi+.obi{margin-top:10px}#obw .obi.hi b{text-decoration:underline}#obw .obdn .oblift{display:inline-flex;width:28px;height:28px;font-style:normal;color:#111}
+
+
 </style>
 </head>
 <body>
@@ -653,17 +653,14 @@ body.uxon .inv{display:inline-block}
    <div class="obd obh obcrew"><b>1</b><div class="obz" style="flex:1">Каюти екіпажу · машинне відділення (лише для команди)</div><div class="obbow" style="flex:0 0 16%"></div></div>
    <p class="sm obc">Схема судна</p>
   </div>
-  <ol class="clean obl">
-   <li data-n="1"><div><b>Зала з панорамними вікнами</b> <span class="sm">палуба 5</span><br>Бар, вечірні зустрічі з гідом.</div></li>
-   <li data-n="2"><div><b>Бібліотека</b> <span class="sm">палуба 5</span><br>Книжки й мапи про Антарктиду.</div></li>
-   <li data-n="3"><div><b>Лекційна зала</b> <span class="sm">палуба 3</span><br>Лекції науковців і план на завтра.</div></li>
-   <li data-n="4"><div><b>Їдальня</b> <span class="sm">палуба 2</span><br>Сніданок, обід і вечеря, усі за одним розкладом.</div></li>
-   <li data-n="5" class="key"><div><b>Медпункт і лікар</b> <span class="sm">палуба 2</span><br>Працює весь рейс.</div></li>
-   <li data-n="6"><div><b>Роздягальня для висадок</b> <span class="sm">палуба 2</span><br>Тут перевдягаєтесь і сідаєте в зодіаки.</div></li>
-   <li data-n="8"><div><b>Капітанський місток</b> <span class="sm">палуба 6</span><br>Звідси керують судном. Відкритий для гостей.</div></li>
-   <li data-n="9"><div><b>↕ Ліфт і сходи</b><br>Зʼєднують усі палуби для гостей.</div></li>
-   <li data-n="7" class="key"><div><b>Каюта гіда</b> <span class="sm">палуба 4</span><br>Далі по судну гід скерує.</div></li>
-  </ol>
+  <div class="obl">
+   <div class="obr"><span class="obdn">Палуба 6</span><div><div class="obi" data-n="8"><b>Капітанський місток</b><br>Звідси керують судном. Відкритий для гостей.</div></div></div>
+   <div class="obr"><span class="obdn">Палуба 5</span><div><div class="obi" data-n="1"><b>Зала з панорамними вікнами</b><br>Бар, вечірні зустрічі з гідом.</div><div class="obi" data-n="2"><b>Бібліотека</b><br>Книжки й мапи про Антарктиду.</div></div></div>
+   <div class="obr"><span class="obdn">Палуба 4</span><div><div class="obi" data-n="7"><b>Каюта гіда</b><br>Далі по судну гід скерує.</div></div></div>
+   <div class="obr"><span class="obdn">Палуба 3</span><div><div class="obi" data-n="3"><b>Лекційна зала</b><br>Лекції науковців і план на завтра.</div></div></div>
+   <div class="obr"><span class="obdn">Палуба 2</span><div><div class="obi" data-n="4"><b>Їдальня</b><br>Сніданок, обід і вечеря, усі за одним розкладом.</div><div class="obi" data-n="5"><b>Медпункт і лікар</b><br>Працює весь рейс.</div><div class="obi" data-n="6"><b>Роздягальня для висадок</b><br>Тут перевдягаєтесь і сідаєте в зодіаки.</div></div></div>
+   <div class="obr"><span class="obdn"><i class="obz oblift">↕</i></span><div><div class="obi" data-n="9"><b>Ліфт і сходи</b><br>Зʼєднують усі палуби для гостей.</div></div></div>
+  </div>
  </div>
 </div></section>
 
