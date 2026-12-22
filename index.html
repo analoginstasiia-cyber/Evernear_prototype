@@ -339,6 +339,7 @@ body.uxon .inv{display:inline-block}
 #bf fieldset[data-s="5"] textarea{min-height:84px;overflow:hidden;resize:none;line-height:1.4;font-size:15px;padding:8px 12px;resize:vertical}
 #bf fieldset[data-s="6"] .summary{margin-bottom:8px}#bf fieldset[data-s="6"] #paysum p{margin:0 0 8px}
 .state:has(h1[style*="nowrap"]){max-width:none}
+#bf .telh{font-size:12px;margin:4px 0 0;line-height:1.35}#bf .f.invalid .telh{display:none}
 </style>
 </head>
 <body>
@@ -790,7 +791,7 @@ body.uxon .inv{display:inline-block}
    </div>
    <div class="grid2" style="gap:0 16px">
    <div class="f"><label for="b-mail">Електронна пошта</label><input type="email" id="b-mail" autocomplete="email"><div class="err">Схоже, в адресі помилка. Приклад: name@gmail.com</div></div>
-   <div class="f"><label for="b-tel">Телефон (для зв'язку)</label><input type="tel" id="b-tel" autocomplete="tel" placeholder="067 123 45 67"><div class="err">Перевірте номер. Приклад: 067 123 45 67 або +48 512 345 678</div></div></div>
+   <div class="f"><label for="b-tel">Телефон з WhatsApp</label><input type="tel" id="b-tel" autocomplete="tel" placeholder="+380 67 123 45 67"><div class="err">Вкажіть номер повністю, з кодом країни через +</div><p class="sm telh">Зв'язуємося у WhatsApp, тому вкажіть номер, на якому він встановлений</p></div></div>
    <div class="f"><label for="b-cit">Громадянство (як у паспорті)</label><input type="text" id="b-cit" data-cz placeholder="Наприклад, Україна"><div class="err">Вкажіть громадянство — воно потрібне для списку пасажирів.</div></div>
    </div><div id="gmore"></div>
    <p class="sm rfn" style="margin:-6px 0 8px">Місця на рейсах EVERNEAR не продаються громадянам рф. <a href="#faq-policy" data-openfaq>Чому</a><br>Якщо серед гостей буде громадянин рф, бронь скасуємо. Якщо депозит уже сплачено, повернемо його повністю.</p>
@@ -912,16 +913,19 @@ const syncQ=()=>OPTS.forEach(o=>{const cb=$(o[0]),lab=cb.closest('.opt');let q=l
 const drawCalc=()=>{syncQ();const r=calc();
  const rows=[...r.lines.map(l=>[`Експедиція, ${l.n?'каюта '+l.n+' · ':''}${l.c.n}${l.o>1?' × '+l.o:''}`,fmt(PR(CATS.indexOf(l.c)+1)*l.o)]),...(r.sup?[['Одномісне розміщення, +50%',fmt(r.sup)]]:[]),...r.opts.map(o=>[o[0],fmt(o[1])])];
  $('#calcout').innerHTML=rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')+`<div class="row total"><span>Разом</span><b>${fmt(r.fixed)}</b></div><p class="sm">Депозит 20% — ${fmt(r.dep)}. Не входять: переліт до Ушуаї і назад, страховка з медичною евакуацією — їх Ви купуєте окремо.</p>`;
- if($('#paysum'))$('#paysum').innerHTML=`<p>Загальна вартість експедиції: <b>${fmt(r.fixed)}</b></p><p>Депозит (20%): <b>${fmt(r.dep)}</b><br>Оплатіть його протягом 72 годин, і каюта та умови поїздки закріпляться за Вами. Ми допоможемо з оплатою.</p><p>Решта (80%): ${fmt(r.rest)}<br>Оплачуєте за 3 місяці до початку експедиції.</p><p class="sm">Переліт і страховку купуєте окремо.</p>`};
+ if($('#paysum'))$('#paysum').innerHTML=`<p>Загальна вартість експедиції: <b>${fmt(r.fixed)}</b></p><p><b>Депозит (20%): ${fmt(r.dep)}</b><br>Оплатіть його протягом 72 годин, і каюта та умови поїздки закріпляться за Вами. Ми допоможемо з оплатою.</p><p><b>Решта (80%): ${fmt(r.rest)}</b><br>Оплачуєте за 3 місяці до початку експедиції.</p><p class="sm">Переліт і страховку купуєте окремо.</p>`};
 OPTS.map(o=>o[0]).forEach(s=>$(s).addEventListener('change',drawCalc));
 document.addEventListener('change',e=>{if(e.target.matches('input[name=godd]'))drawCalc()});
 drawCalc();
 
 /* ---- перевірка полів ---- */
 const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
-const normTel=v=>{const t=v.trim(),d=t.replace(/\D/g,'');let u=null;if(!t.startsWith('+')||d.startsWith('380')){if(d.length===12&&d.startsWith('380'))u=d.slice(3);else if(d.length===10&&d[0]==='0')u=d.slice(1);else if(d.length===9&&!t.startsWith('+'))u=d}if(u)return `+380 ${u.slice(0,2)} ${u.slice(2,5)} ${u.slice(5,7)} ${u.slice(7)}`;return t};
-const okTel=v=>{const n=normTel(v),k=n.replace(/\D/g,'').length;return n.startsWith('+')&&k>=10&&k<=15};
-document.addEventListener('focusout',e=>{if(e.target.type==='tel'&&e.target.value.trim())e.target.value=normTel(e.target.value)});
+const CC=new Set('1 7 20 27 30 31 32 33 34 36 39 40 41 43 44 45 46 47 48 49 51 52 53 54 55 56 57 58 60 61 62 63 64 65 66 81 82 84 86 90 91 92 93 94 95 98 211 212 213 216 218 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 248 249 250 251 252 253 254 255 256 257 258 260 261 262 263 264 265 266 267 268 269 290 291 297 298 299 350 351 352 353 354 355 356 357 358 359 370 371 372 373 374 375 376 377 378 380 381 382 383 385 386 387 389 420 421 423 500 501 502 503 504 505 506 507 508 509 590 591 592 593 594 595 596 597 598 599 670 672 673 674 675 676 677 678 679 680 681 682 683 685 686 687 688 689 690 691 692 850 852 853 855 856 880 886 960 961 962 963 964 965 966 967 968 970 971 972 973 974 975 976 977 992 993 994 995 996 998'.split(' '));
+const normTel=v=>{const t=v.trim(),d=t.replace(/\D/g,'');if(t.startsWith('+')&&d.startsWith('380')&&d.length===12){const u=d.slice(3);return `+380 ${u.slice(0,2)} ${u.slice(2,5)} ${u.slice(5,7)} ${u.slice(7)}`}return t};
+const telErr=v=>{const t=v.trim(),d=t.replace(/\D/g,'');if(!t)return 'Вкажіть номер телефону з кодом країни, наприклад +380 67 123 45 67';if(!t.startsWith('+')||/[^\d\s()+-]/.test(t))return 'Вкажіть номер повністю, з кодом країни через +. Наприклад, +380 67 123 45 67';const cc=[1,2,3].map(n=>d.slice(0,n)).find(c=>CC.has(c));if(!cc)return 'Такого коду країни не існує. Перевірте цифри після +';if(cc==='380'&&d.length!==12)return 'Український номер має 12 цифр: +380 і ще 9. Наприклад, +380 67 123 45 67';if(d.length<10||d.length>15)return 'Схоже, номер неповний. Перевірте кількість цифр';return ''};
+const okTel=v=>!telErr(v);
+document.addEventListener('focusin',e=>{if(e.target.type==='tel'&&!e.target.value)e.target.value='+'});
+document.addEventListener('focusout',e=>{const i=e.target;if(i.type!=='tel')return;if(i.value.trim()==='+'){i.value='';return}if(!i.value.trim())return;i.value=normTel(i.value);const m=telErr(i.value),f=i.closest('.f');if(f){f.classList.toggle('invalid',!!m);if(m)f.querySelector('.err').textContent=m}});
 const mark=(inp,ok)=>{inp.closest('.f').classList.toggle('invalid',!ok);return ok};
 $('#sendbtn').addEventListener('click',()=>{const h=$('#sendbox').hidden;$('#sendbox').hidden=!h;$('#sendbtn').setAttribute('aria-expanded',h)});
 $('#sendgo').addEventListener('click',e=>{e.preventDefault();const m=$('#s-mail');if(!mark(m,okMail(m.value)))return m.focus();$('#sendbox').hidden=true;const p=$('#sentmsg');p.hidden=false;p.textContent=`Розрахунок надіслано на ${m.value.trim()}. Каюту він не резервує — для резерву на 72 години перейдіть до бронювання.`});
@@ -992,7 +996,7 @@ const drawStep=()=>{$('#steps').innerHTML=STEPS.map((s,i)=>`<li class="${i+1===s
  window.__gN=()=>gN;if(step===5&&window.__gp)__gp();if(step>=4){drawCalc();const d=curV().d,c=picks.length?[...new Set(picks.map(n=>CATS[catOf(n)-1].n))].join(' і '):viewCat?CATS[viewCat-1].n:'';
   $('#sum').innerHTML=`<b>${esc(curV().t)}, ${d}</b>${curV().g==='ua'?' · українська група':' · міжнародна група'} <br>${picks.length?picks.map(n=>`Каюта ${CATS[catOf(n)-1].n} № ${n}`).join(', '):'Каюта '+esc(c)} · ${gN} ${pl(gN,'особа','особи','осіб')}${odd()&&!famPicked()?(oddMode()==='single'?' · окрема каюта для однієї людини':oddMode()==='share'?' · з гостем групи тієї ж статі':' · ще одну людину додасте пізніше'):''}`}
  $('#topnav').innerHTML=(step>1&&step<5?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')+(step<5?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:'');$('#nav').hidden=step<5&&!matchMedia('(max-width:700px)').matches;$('#nav').innerHTML=(step<5?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:`<button class="btn" type="button" data-a="book">Забронювати каюту</button>`)+(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')};
-const validContacts=()=>{const n=$('#b-name'),l=$('#b-last'),m=$('#b-mail'),t=$('#b-tel');const r=[mark(n,n.value.trim()!==''),mark(l,l.value.trim()!==''),mark(m,okMail(m.value)),mark(t,okTel(t.value))];
+const validContacts=()=>{const n=$('#b-name'),l=$('#b-last'),m=$('#b-mail'),t=$('#b-tel');const r=[mark(n,n.value.trim()!==''),mark(l,l.value.trim()!==''),mark(m,okMail(m.value)),(()=>{const m=telErr(t.value);if(m)t.closest('.f').querySelector('.err').textContent=m;return mark(t,!m)})()];
  $$('[data-gx],[data-cz]').forEach(x=>r.push(mark(x,x.value.trim()!=='')));$$('[data-cz],[data-cz2]').forEach(c=>{if(/^(росія|рф|russia|россия|российская федерация|russian federation)$/i.test(c.value.trim())){const e=c.closest('.f');e.classList.add('invalid');e.querySelector('.err').textContent='На жаль, ми не продаємо місця громадянам рф.';r.push(false)}});
  const bad=$('#bf .invalid input');if(bad)bad.focus();return r.every(Boolean)};
 $('#bookview').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a||!e.target.closest('#nav,#topnav'))return;
