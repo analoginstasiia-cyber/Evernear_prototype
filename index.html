@@ -319,6 +319,7 @@ body.uxon .inv{display:inline-block}
 .pk-busy rect{opacity:.4}.bskip{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:24px 0 8px}.bskip .btn{flex:none}
 .dleg{display:flex;flex-wrap:wrap;gap:6px 20px;margin:8px 0 0}.dleg span{display:inline-flex;align-items:center;gap:6px}.lg{display:inline-block;width:22px;height:16px;border-radius:3px;background:#f7f7f7;border:1px solid #777;position:relative}.lg.lfree{border:3px solid #222}.lg.lsel{background:#222;border-color:#222}.lg.lbusy{opacity:.5}.lg.lbusy::after{content:'';position:absolute;left:2px;right:2px;top:50%;border-top:1px solid #333;transform:rotate(35deg)}.lg.loff{opacity:.35}
 .err{color:#c62828}.invalid input,.invalid textarea{border-color:#c62828}#bpickf.invalid~*,#bf fieldset[data-s="3"]:has(#bpickf.invalid) #bdeck{outline:2px solid #c62828;outline-offset:4px;border-radius:8px}
+.deck .rmkey{stroke:#111;stroke-width:3}.deck .boat{fill:#fff;stroke:#555;stroke-width:1.5}.deck .boatt{font-size:12px;fill:#555}
 </style>
 </head>
 <body>
@@ -654,7 +655,7 @@ body.uxon .inv{display:inline-block}
  <div id="obw">
   <div class="obs" aria-label="Схема судна збоку: 4 палуби для гостей, ніс праворуч">
    <div class="obd obtop" style="width:24%;margin-left:48%"><b>6</b><div class="obz" style="flex:1" data-n="8">Капітанський місток</div></div>
-   <div class="obd" style="width:72%"><b>5</b><div class="obz oblift" data-n="9" title="Ліфт і сходи">↕</div><div class="obz" style="flex:1.1">Зодіаки й кран</div><div class="obz" style="flex:1.1">Рятувальні шлюпки</div><div class="obz" style="flex:1">4 каюти Люкс</div><div class="obz" style="flex:1" data-n="2">Бібліотека</div><div class="obz" style="flex:2" data-n="1">Зала з панорамними вікнами і бар</div></div>
+   <div class="obd" style="width:72%"><b>5</b><div class="obz oblift" data-n="9" title="Ліфт і сходи">↕</div><div class="obz" style="flex:1.1">Зодіаки й кран</div><div class="obz" style="flex:1.1">Рятувальні шлюпки</div><div class="obz" style="flex:1">4 каюти Люкс</div><div class="obz" style="flex:1" data-n="2">Бібліотека</div><div class="obz" style="flex:2" data-n="1">Зал з панорамними вікнами і бар</div></div>
    <div class="obd" style="width:83%"><b>4</b><div class="obz oblift" data-n="9" title="Ліфт і сходи">↕</div><div class="obz" style="flex:1">Відкрита палуба</div><div class="obz" style="flex:1.5">8 кают Комфорт</div><div class="obz" style="flex:1.5">8 кают Преміум</div><div class="obz key" style="flex:0.5" data-n="7">Каюта гіда</div></div>
    <div class="obd" style="width:92%"><b>3</b><div class="obz oblift" data-n="9" title="Ліфт і сходи">↕</div><div class="obz" style="flex:1.1" data-n="3">Лекційна зала</div><div class="obz" style="flex:1.5">10 кают Стандарт</div><div class="obz" style="flex:1">2 каюти Комфорт</div><div class="obz" style="flex:1.2">4 каюти Сімейні</div></div>
    <div class="obd obh"><b>2</b><div class="obz oblift" data-n="9" title="Ліфт і сходи">↕</div><div class="obz" style="flex:1.6" data-n="6">Роздягальня і посадка в зодіаки</div><div class="obz" style="flex:0.9">Інфостійка</div><div class="obz key" style="flex:1" data-n="5">Медпункт і лікар</div><div class="obz" style="flex:1.4" data-n="4">Їдальня</div><div class="obbow"></div></div>
@@ -663,7 +664,7 @@ body.uxon .inv{display:inline-block}
   </div>
   <div class="obl">
    <div class="obr"><span class="obdn">Палуба 6</span><div><div class="obi" data-n="8"><b>Капітанський місток</b><br>Звідси керують судном. Відкритий для гостей.</div></div></div>
-   <div class="obr"><span class="obdn">Палуба 5</span><div><div class="obi" data-n="1"><b>Зала з панорамними вікнами</b><br>Бар, вечірні зустрічі з гідом.</div><div class="obi" data-n="2"><b>Бібліотека</b><br>Книжки й мапи про Антарктиду.</div></div></div>
+   <div class="obr"><span class="obdn">Палуба 5</span><div><div class="obi" data-n="1"><b>Зал з панорамними вікнами</b><br>Бар, вечірні зустрічі з гідом.</div><div class="obi" data-n="2"><b>Бібліотека</b><br>Книжки й мапи про Антарктиду.</div></div></div>
    <div class="obr"><span class="obdn">Палуба 4</span><div><div class="obi" data-n="7"><b>Каюта гіда</b><br>Далі по судну гід скерує.</div></div></div>
    <div class="obr"><span class="obdn">Палуба 3</span><div><div class="obi" data-n="3"><b>Лекційна зала</b><br>Лекції науковців і план на завтра.</div></div></div>
    <div class="obr"><span class="obdn">Палуба 2</span><div><div class="obi" data-n="4"><b>Їдальня</b><br>Сніданок, обід і вечеря, усі за одним розкладом.</div><div class="obi" data-n="5"><b>Медпункт і лікар</b><br>Працює весь рейс.</div><div class="obi" data-n="6"><b>Роздягальня для висадок</b><br>Тут перевдягаєтесь і сідаєте в зодіаки.</div></div></div>
@@ -838,8 +839,8 @@ sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')goS(curS()+1);if(e.key
  const cab=(n,cat)=>({n,cat});
  const row=(from,cnt,cat)=>Array.from({length:cnt},(_,i)=>cab(from+i,typeof cat==='function'?cat(from+i):cat));
  const SD={
-  5:{x0:150,top:[...row(501,2,4)],bot:[...row(503,2,4)],cw:70,cx:170,rooms:[{t:'Стоянка|зодіаків|і кран',x:60,w:100,full:1},{t:'Бібліо-|тека',x:320,w:100,full:1},{t:'Салон з панорамними|вікнами і бар',x:430,w:350,full:1}],list:['Люкси 501–504 з балконом і вітальнею','Бібліотека','Салон з панорамними вікнами і бар','Корма: тут зодіаки стоять між висадками. Кран опускає їх на воду, а сідаєте Ви в човен з палуби 2']},
-  4:{top:row(401,8,2),bot:row(409,8,3),cw:60,cx:300,rooms:[{t:'Відкрита|палуба',x:60,w:220,full:1}],list:['Комфорт 401–408 з панорамним вікном','Преміум 409–416 з балконом','Відкрита палуба на кормі']},
+  5:{x0:150,top:[...row(501,2,4)],bot:[...row(503,2,4)],cw:70,cx:170,rooms:[{t:'Зодіаки|і кран',x:60,w:100,full:1},{t:'Бібліо-|тека',x:320,w:100,full:1},{t:'Зал з панорамними|вікнами і бар',x:430,w:350,full:1}],boats:[470,600],list:['Люкси 501–504 з балконом і вітальнею','Бібліотека','Зал з панорамними вікнами і бар','Рятувальні шлюпки: уздовж обох бортів','Корма: тут зодіаки стоять між висадками. Кран опускає їх на воду, а сідаєте Ви в човен з палуби 2']},
+  4:{top:row(401,8,2),bot:row(409,8,3),cw:60,cx:300,rooms:[{t:'Відкрита|палуба',x:60,w:140,full:1},{t:'Каюта|гіда',x:210,w:80,side:'top',key:1},{t:'Ліфт і|сходи',x:210,w:80,side:'bot'}],list:['Каюта гіда','Комфорт 401–408 з панорамним вікном','Преміум 409–416 з балконом','Відкрита палуба на кормі']},
   3:{top:row(301,8,n=>n===304||n===307?5:1),bot:row(309,8,n=>n>314?5:n>312?2:1),cw:60,cx:300,rooms:[{t:'Лекційна зала',x:60,w:220,full:1}],list:['Стандарт 301–303, 305–306, 308–312 з ілюмінатором','Комфорт 313–314 з панорамним вікном','Сімейні 304, 307, 315, 316 для 3–4 гостей','Лекційна зала']},
   2:{top:[],bot:[],rooms:[{t:'Роздягальня|для висадок',x:60,w:180,full:1},{t:'Медпункт',x:260,w:130,side:'top'},{t:'Інфостійка',x:260,w:130,side:'bot'},{t:'Їдальня',x:410,w:370,full:1}],mk:[[150,14,'1'],[150,216,'1'],[30,110,'2']],list:['① Посадка в зодіаки — з обох бортів (самі човни зберігаються на палубі 5)','Роздягальня для висадок: тут перед виходом одягають куртку, рятувальний жилет і чоботи, а після — сушать їх','② Платформа на кормі: звідси стартують каяки й снорклінг','Медпункт і лікар','Інфостійка: розклад дня, питання до команди','Їдальня']}
  };
@@ -847,8 +848,9 @@ sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')goS(curS()+1);if(e.key
  const UA=new Set([301,302,303,304,313,314,315,409,410,501]),BUSY=new Set([302]);
  let HC=0;const render=(n,mode,pick,only,av)=>{const d=SD[n],hid='hatch'+(++HC);let o=hull;
   if(n==5)o='<path d="M60 20 H800 L985 115 L800 210 H60 Q20 210 20 170 V60 Q20 20 60 20 Z" fill="none" stroke="#ccc" stroke-dasharray="6 6"/><path d="M60 40 H790 L940 115 L790 190 H60 Q40 190 40 170 V60 Q40 40 60 40 Z" fill="#fafafa" stroke="#555" stroke-width="2"/>';
+  (d.boats||[]).forEach(x=>{[22,190].forEach(y=>{o+=`<rect class="boat" x="${x}" y="${y}" width="110" height="18" rx="9"/><text class="boatt" x="${x+55}" y="${y+13}" text-anchor="middle">шлюпка</text>`})});
   const y0=n==5?46:26,y1=n==5?122:124,h=n==5?62:80;
-  (d.rooms||[]).forEach(r=>{const y=r.full?y0:(r.side==='top'?y0:y1),hh=r.full?(n==5?138:178):h;const L=r.t.split('|');o+=`<rect class="rm" x="${r.x}" y="${y}" width="${r.w}" height="${hh}" rx="4"/><text x="${r.x+r.w/2}" y="${y+hh/2+6-(L.length-1)*10}" text-anchor="middle">${L.map((t,i)=>`<tspan x="${r.x+r.w/2}" dy="${i?20:0}">${t}</tspan>`).join('')}</text>`});
+  (d.rooms||[]).forEach(r=>{const y=r.full?y0:(r.side==='top'?y0:y1),hh=r.full?(n==5?138:178):h;const L=r.t.split('|');o+=`<rect class="rm${r.key?' rmkey':''}" x="${r.x}" y="${y}" width="${r.w}" height="${hh}" rx="4"/><text x="${r.x+r.w/2}" y="${y+hh/2+6-(L.length-1)*10}" text-anchor="middle">${L.map((t,i)=>`<tspan x="${r.x+r.w/2}" dy="${i?20:0}">${t}</tspan>`).join('')}</text>`});
   const cabs=(arr,y)=>arr.forEach((c,i)=>{const x=(d.cx||300)+i*(d.cw||60),w=(d.cw||60)-4;
    if(mode==='pick'){let st=av?(av.busy.has(c.n)?'busy':av.free.has(c.n)?'ua':'intl'):(BUSY.has(c.n)?'busy':UA.has(c.n)?'ua':'intl');if(st==='ua'&&only&&(typeof only==='function'?!only(c.cat):c.cat!==only))st='off';const sel=Array.isArray(pick)?pick.includes(c.n):pick===c.n;
     const lab=st==='busy'?`Каюта ${c.n} · ${C[c.cat]} · зайнята`:st==='off'?`Каюта ${c.n} · ${C[c.cat]} · інша категорія`:st==='intl'?`Каюта ${c.n} · ${C[c.cat]} · ${av?av.ol:'міжнародна група'}`:`Каюта ${c.n} · ${C[c.cat]} · вільна`;
