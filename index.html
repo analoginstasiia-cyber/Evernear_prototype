@@ -702,6 +702,9 @@ body.uxon .inv{display:inline-block}
  </div>
  <form class="form" id="bf" novalidate>
   <p id="wantbar" class="box sm" hidden style="margin:0 0 16px"></p>
+  <fieldset data-s="1" style="border:0;padding:0;margin:0">
+   <div id="dates"></div>
+  </fieldset>
   <fieldset data-s="2" style="border:0;padding:0;margin:0" hidden>
    <p style="margin:0 0 8px"><b>Скільки людей їде?</b></p>
    <div class="gstep"><button type="button" data-gn="-1" aria-label="Менше">−</button><output id="gnum" aria-live="polite">2</output><button type="button" data-gn="1" aria-label="Більше">+</button></div>
@@ -718,9 +721,6 @@ body.uxon .inv{display:inline-block}
      <label class="opt"><input type="radio" name="godd" value="later"> Додам ще одного гостя в цю каюту пізніше — до другого платежу, за 3 місяці до початку експедиції. Якщо не додам — доплата 50%</label>
    </div>
    <p class="sm" style="margin-top:16px">Пара, родина чи компанія друзів — кожні двоє займають одну каюту. Їде більше 4 людей — оформіть ще одне бронювання після цього або <a href="#ask">напишіть нам</a>, і ми підберемо каюти поруч для всіх.</p>
-  </fieldset>
-  <fieldset data-s="1" style="border:0;padding:0;margin:0">
-   <div id="dates"></div>
   </fieldset>
   <fieldset data-s="3" style="border:0;padding:0;margin:0" hidden>
    <div id="grpsw"><p class="sm" style="margin:0 0 6px">Група на цьому рейсі</p><div class="tabs" role="tablist"><button type="button" class="tab" data-grp="ua" aria-selected="true">Українська група</button><button type="button" class="tab" data-grp="in" aria-selected="false">Міжнародна група (англійською)</button></div><p class="sm" style="margin:6px 0 16px">Пара чи подружжя бронює одну каюту на двох у будь-якій групі — навіть якщо партнер не говорить українською.</p></div>
@@ -897,7 +897,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-openfaq]')
 const askdlg=$('#askdlg');
 document.addEventListener('click',e=>{const t=e.target.closest('a[href="#ask"],[data-ask]');if(t){e.preventDefault();askdlg.showModal();$('#a-name').focus();return}if(e.target.closest('[data-askclose]')||e.target===askdlg)askdlg.close()});
 /* ---- бронювання ---- */
-const STEPS=['Рейс і гості','Каюта','Контакти й підтвердження'];const SMAP={1:[1,2],2:[3],3:[5,4,6]};let step=1;
+const STEPS=['Рейс','Гості','Каюта','Контакти й підтвердження'];const SMAP={1:[1],2:[2],3:[3],4:[5,4,6]};let step=1;
 const ALLC=[...Array(16)].map((_,i)=>301+i).concat([...Array(16)].map((_,i)=>401+i),[501,502,503,504]);
 const catOf=n=>[304,307,315,316].includes(n)?5:n<313?1:n<400?2:n<409?2:n<500?3:4;
 const VOY=[
@@ -936,8 +936,8 @@ document.addEventListener('change',e=>{if(e.target.matches('input[name=gplan]'))
 const wantTxt=w=>w.cab?`каюта ${w.cab} · ${CATS[w.cat-1].n}`:`категорія «${CATS[w.cat-1].n}»`;
 const applyWant=()=>{const w=window.WANT,bar=$('#wantbar');bar.hidden=!w;if(!w)return;
  bar.innerHTML=`Ви обрали на сторінці: <b>${wantTxt(w)}</b>${w.cat===5?' (для 3–4 гостей)':''}. Спершу оберіть рейс і кількість гостей — на кроці «Каюта» ми покажемо, чи вона вільна. <a href="#" data-wantx>Скасувати вибір</a>`;
- if(step===1&&w.cat===5&&!w.g){w.g=1;if(gN<3){gN=3;drawGuests()}const fr=$('input[name=gplan][value=fam]');if(fr&&!fr.disabled){fr.checked=true;drawGuests();drawCats()}}
- if(step===2&&!w.done){w.done=1;const av=vAv(curV(),curG()),c=w.cat,catFit=c===5?famPlan():!famPlan();let msg='';
+ if(step===2&&w.cat===5&&!w.g){w.g=1;if(gN<3){gN=3;drawGuests()}const fr=$('input[name=gplan][value=fam]');if(fr&&!fr.disabled){fr.checked=true;drawGuests();drawCats()}}
+ if(step===3&&!w.done){w.done=1;const av=vAv(curV(),curG()),c=w.cat,catFit=c===5?famPlan():!famPlan();let msg='';
   if(w.cab){const n=w.cab;
    if(!av.free.has(n))msg=`Каюта ${n} ${av.busy.has(n)?'на цьому рейсі вже зайнята':'на цьому рейсі в іншій групі'}. `;
    else if(!catFit)msg=c===5?`Каюта ${n} — сімейна, на 3–4 гостей, а Ви обрали дві каюти. `:`Каюта ${n} — не сімейна, а Ви обрали одну сімейну каюту. `;
@@ -946,20 +946,20 @@ const applyWant=()=>{const w=window.WANT,bar=$('#wantbar');bar.hidden=!w;if(!w)r
   if(cf){viewCat=c;if(!picks.length)msg+=`На плані — вільні каюти категорії «${CATS[c-1].n}».`}
   else if(!picks.length)msg+=`Вільних кают категорії «${CATS[c-1].n}» ${!catFit?(c===5?'для 1–2 гостей немає: сімейна — для 3–4 людей':'для обраного розміщення немає'):'в цій групі немає'} — оберіть іншу категорію нижче.`;
   $('#wantnote').hidden=!msg;$('#wantnote').textContent=msg;bar.hidden=true;drawCats()}
- if(step===2&&w.done)bar.hidden=true};
+ if(step===3&&w.done)bar.hidden=true};
 document.addEventListener('click',e=>{if(e.target.closest('[data-wantx]')){e.preventDefault();window.WANT=null;$('#wantbar').hidden=true;$('#wantnote').hidden=true}});
 const drawStep=()=>{$('#steps').innerHTML=STEPS.map((s,i)=>`<li class="${i+1===step?'cur':i+1<step?'done':''}">${i+1}. ${s}</li>`).join('');
  $$('#bf fieldset').forEach(f=>f.hidden=!SMAP[step].includes(+f.dataset.s));
- applyWant();if(step===2){if(famPlan()&&!famPicked())bDeck=3;bDeck=picks.length?Math.floor(picks[0]/100):bDeck;drawCats()}
- if(step===3){drawCalc();const d=curV().d,c=picks.length?[...new Set(picks.map(n=>CATS[catOf(n)-1].n))].join(' і '):viewCat?CATS[viewCat-1].n:'';
+ applyWant();if(step===3){if(famPlan()&&!famPicked())bDeck=3;bDeck=picks.length?Math.floor(picks[0]/100):bDeck;drawCats()}
+ if(step===4){drawCalc();const d=curV().d,c=picks.length?[...new Set(picks.map(n=>CATS[catOf(n)-1].n))].join(' і '):viewCat?CATS[viewCat-1].n:'';
   $('#sum').innerHTML=`<b>${esc(curV().t)}, ${d}</b>${curV().g==='ua'?' · українська група':' · міжнародна група'} · ${esc(c)} · ${gN} ${pl(gN,'людина','людини','людей')} · ${picks.length?pl(picks.length,'каюта','каюти','каюти')+' '+picks.join(', '):'номер каюти призначимо ми'}${odd()&&!famPicked()?(oddMode()==='single'?' · окрема каюта для однієї людини':oddMode()==='share'?' · з гостем групи тієї ж статі':' · ще одну людину додасте пізніше'):''}<br><span class="sm">${esc($('#b-name').value)} ${esc($('#b-last').value)} · ${esc($('#b-mail').value)}</span>`}
- $('#topnav').innerHTML=(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')+(step<3?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:'');$('#nav').hidden=step<3&&!matchMedia('(max-width:700px)').matches;$('#nav').innerHTML=(step<3?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:`<button class="btn" type="button" data-a="book">Забронювати каюту</button>`)+(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')};
+ $('#topnav').innerHTML=(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')+(step<4?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:'');$('#nav').hidden=step<4&&!matchMedia('(max-width:700px)').matches;$('#nav').innerHTML=(step<4?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:`<button class="btn" type="button" data-a="book">Забронювати каюту</button>`)+(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')};
 const validContacts=()=>{const n=$('#b-name'),l=$('#b-last'),m=$('#b-mail'),t=$('#b-tel');const r=[mark(n,n.value.trim()!==''),mark(l,l.value.trim()!==''),mark(m,okMail(m.value)),mark(t,okTel(t.value))];
  $$('[data-gx],[data-cz]').forEach(x=>r.push(mark(x,x.value.trim()!=='')));$$('[data-cz]').forEach(c=>{if(/^(росія|рф|russia|россия|российская федерация|russian federation)$/i.test(c.value.trim())){const e=c.closest('.f');e.classList.add('invalid');e.querySelector('.err').textContent='На жаль, ми не продаємо місця громадянам рф.';r.push(false)}});
  const bad=$('#bf .invalid input');if(bad)bad.focus();return r.every(Boolean)};
 $('#bookview').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a||!e.target.closest('#nav,#topnav'))return;
  if(a==='back'){step--;drawStep();return}
- if(a==='next'){if(step===2&&!validPicks()){$('#bpickf').classList.add('invalid');$('#bdeck').scrollIntoView({block:'center'});return}step++;drawStep();window.scrollTo(0,0);return}
+ if(a==='next'){if(step===3&&!validPicks()){$('#bpickf').classList.add('invalid');$('#bdeck').scrollIntoView({block:'center'});return}step++;drawStep();window.scrollTo(0,0);return}
  if(!validContacts())return;const ag=$('#agree');if(!mark(ag,ag.checked))return ag.focus();
  location.hash='reserved'});
 
