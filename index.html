@@ -694,17 +694,14 @@ body.uxon .inv{display:inline-block}
  <div class="bhead">
   <div>
    <p style="margin:0 0 4px"><a href="#top" class="sm">← На сторінку експедиції</a></p>
-   <h1 style="font-size:clamp(28px,3vw,40px);margin:0 0 6px">Закріпити каюту за 20%</h1>
-   <p style="margin:0 0 12px">Сьогодні Ви платите лише депозит. Не готові платити — зарезервуйте каюту на 72 години без оплати.</p>
+   <h1 style="font-size:clamp(28px,3vw,40px);margin:0 0 6px">Забронювати каюту</h1>
+   <p style="margin:0 0 12px">Бронь діє 72 години і нічого не коштує.<br>Посилання на оплату депозиту 20% надішлемо в листі.</p>
    <ol class="steps" id="steps" style="margin:0"></ol>
   </div>
   <div class="btns" id="topnav" style="margin:0"></div>
  </div>
  <form class="form" id="bf" novalidate>
   <p id="wantbar" class="box sm" hidden style="margin:0 0 16px"></p>
-  <fieldset data-s="1" style="border:0;padding:0;margin:0">
-   <div id="dates"></div>
-  </fieldset>
   <fieldset data-s="2" style="border:0;padding:0;margin:0" hidden>
    <p style="margin:0 0 8px"><b>Скільки людей їде?</b></p>
    <div class="gstep"><button type="button" data-gn="-1" aria-label="Менше">−</button><output id="gnum" aria-live="polite">2</output><button type="button" data-gn="1" aria-label="Більше">+</button></div>
@@ -717,23 +714,40 @@ body.uxon .inv{display:inline-block}
    <div id="godd" hidden>
     <p class="sm" style="margin:16px 0 4px" id="goddt">Одна людина буде в каюті сама:</p>
     <label class="opt"><input type="radio" name="godd" value="single" checked> Окрема каюта для однієї людини — доплата 50% до ціни місця</label>
-    <label class="opt"><input type="radio" name="godd" value="later"> Додам ще одного гостя в цю каюту пізніше — до другого платежу, за 3 місяці до початку експедиції. Якщо не додам — доплата 50%</label>
+    <label class="opt"><input type="radio" name="godd" value="share"> Поселіть мене з гостем моєї групи тієї ж статі, без доплати</label>
+     <label class="opt"><input type="radio" name="godd" value="later"> Додам ще одного гостя в цю каюту пізніше — до другого платежу, за 3 місяці до початку експедиції. Якщо не додам — доплата 50%</label>
    </div>
    <p class="sm" style="margin-top:16px">Пара, родина чи компанія друзів — кожні двоє займають одну каюту. Їде більше 4 людей — оформіть ще одне бронювання після цього або <a href="#ask">напишіть нам</a>, і ми підберемо каюти поруч для всіх.</p>
   </fieldset>
+  <fieldset data-s="1" style="border:0;padding:0;margin:0">
+   <div id="dates"></div>
+  </fieldset>
   <fieldset data-s="3" style="border:0;padding:0;margin:0" hidden>
    <div id="grpsw"><p class="sm" style="margin:0 0 6px">Група на цьому рейсі</p><div class="tabs" role="tablist"><button type="button" class="tab" data-grp="ua" aria-selected="true">Українська група</button><button type="button" class="tab" data-grp="in" aria-selected="false">Міжнародна група (англійською)</button></div><p class="sm" style="margin:6px 0 16px">Пара чи подружжя бронює одну каюту на двох у будь-якій групі — навіть якщо партнер не говорить українською.</p></div>
-   <p id="wantnote" class="box sm" hidden style="margin:0 0 12px"></p><div id="bcats"></div>
-   <p style="margin:16px 0 4px"><b id="bneed">Оберіть каюту на плані</b> · натисніть категорію, і на плані лишаться тільки її каюти</p>
+   <p id="wantnote" class="box sm" hidden style="margin:0 0 12px"></p><p style="margin:0 0 8px"><b>Оберіть категорію</b></p><div id="bcats"></div>
+   <p style="margin:16px 0 4px"><b id="bneed">Каюта на плані</b> · за бажанням. Не оберете, номер призначимо ми.</p>
    <div class="tabs" role="tablist"><button type="button" class="tab" data-bdeck="5">Палуба 5</button><button type="button" class="tab" data-bdeck="4">Палуба 4</button><button type="button" class="tab" data-bdeck="3" aria-selected="true">Палуба 3</button></div>
    <svg class="deck" id="bdeck" viewBox="0 0 1000 230" role="img" aria-label="План палуби для вибору каюти"></svg>
    <div class="f" id="bpickf"><p class="sm" id="bpick">Каюту ще не обрано.</p><div class="err">Оберіть каюту на плані — без цього бронювання не продовжиться.</div></div>
   </fieldset>
+  <fieldset data-s="5" style="border:0;padding:0;margin:0" hidden>
+   <div class="grid2" style="gap:0 16px">
+    <div class="f"><label for="b-name">Ім'я</label><input type="text" id="b-name" autocomplete="given-name"><div class="err">Вкажіть ім'я, так до Вас звертатимемося.</div></div>
+    <div class="f"><label for="b-last">Прізвище</label><input type="text" id="b-last" autocomplete="family-name"><div class="err">Вкажіть прізвище — воно піде в договір.</div></div>
+   </div>
+   <div class="f"><label for="b-mail">Електронна пошта</label><input type="email" id="b-mail" autocomplete="email"><div class="err">Схоже, в адресі помилка. Приклад: name@gmail.com</div></div>
+   <div class="f"><label for="b-tel">Телефон (для зв'язку)</label><input type="tel" id="b-tel" autocomplete="tel" placeholder="+380 67 123 45 67"><div class="err">Вкажіть номер з кодом країни, наприклад +380 67 123 45 67</div></div>
+   <div class="f"><label for="b-cit">Громадянство (як у паспорті)</label><input type="text" id="b-cit" list="countries" data-cz><div class="err">Вкажіть громадянство — воно потрібне для списку пасажирів.</div></div>
+   <p class="sm" style="margin:-4px 0 12px">Місця на рейсах EVERNEAR не продаються громадянам рф. <a href="#faq-policy" data-openfaq>Чому</a></p>
+   <datalist id="countries"><option>Україна</option><option>Польща</option><option>Німеччина</option><option>Чехія</option><option>Італія</option><option>Іспанія</option><option>Велика Британія</option><option>США</option><option>Канада</option><option>Аргентина</option><option>Грузія</option></datalist>
+   <div id="gextra"></div>
+   <p class="sm" style="margin:16px 0 0">Дані інших гостей і побажання щодо харчування попросимо пізніше, у листі.</p>
+  </fieldset>
   <fieldset data-s="4" style="border:0;padding:0;margin:0" hidden>
-   <p class="sm">Ціна експедиції й активностей фіксована. Переліт до Ушуаї і страховку Ви купуєте окремо — у цю суму вони не входять.</p>
+   <h3 style="margin:32px 0 8px;font-size:20px">Ваш розрахунок</h3><p class="sm">Ціна експедиції й активностей фіксована. Переліт до Ушуаї і страховку Ви купуєте окремо, у цю суму вони не входять.</p>
    <div class="grid2">
     <div>
-     <p style="margin:0 0 4px"><b>Активності</b> · <a href="#extras" class="sm">що це</a></p>
+     <p style="margin:0 0 4px"><b>Активності</b> · <a href="#extras" class="sm">що це</a></p><p class="sm" style="margin:0 0 8px">Необов'язково зараз: можна додати пізніше, до другого платежу.</p>
      <label class="opt"><input type="checkbox" id="c-kayak"> Каякінг — 690 $ <span class="sm">· від 16 років</span></label>
      <label class="opt"><input type="checkbox" id="c-snork"> Снорклінг — 490 $</label>
      <label class="opt"><input type="checkbox" id="c-camp"> Ніч на березі Антарктиди — 250 $</label>
@@ -750,19 +764,6 @@ body.uxon .inv{display:inline-block}
      <p id="sentmsg" hidden class="box" style="margin-top:12px"></p>
     </div>
    </div>
-  </fieldset>
-  <fieldset data-s="5" style="border:0;padding:0;margin:0" hidden>
-   <div class="grid2" style="gap:0 16px">
-    <div class="f"><label for="b-name">Ім'я</label><input type="text" id="b-name" autocomplete="given-name"><div class="err">Вкажіть ім'я, так до Вас звертатимемося.</div></div>
-    <div class="f"><label for="b-last">Прізвище</label><input type="text" id="b-last" autocomplete="family-name"><div class="err">Вкажіть прізвище — воно піде в договір.</div></div>
-   </div>
-   <div class="f"><label for="b-mail">Електронна пошта</label><input type="email" id="b-mail" autocomplete="email"><div class="err">Схоже, в адресі помилка. Приклад: name@gmail.com</div></div>
-   <div class="f"><label for="b-tel">Телефон (для зв'язку)</label><input type="tel" id="b-tel" autocomplete="tel" placeholder="+380 67 123 45 67"><div class="err">Вкажіть номер з кодом країни, наприклад +380 67 123 45 67</div></div>
-   <div class="f"><label for="b-cit">Громадянство (як у паспорті)</label><input type="text" id="b-cit" list="countries" data-cz><div class="err">Вкажіть громадянство — воно потрібне для списку пасажирів.</div></div>
-   <p class="sm" style="margin:-4px 0 12px">Місця на рейсах EVERNEAR не продаються громадянам рф. <a href="#faq-policy" data-openfaq>Чому</a></p>
-   <datalist id="countries"><option>Україна</option><option>Польща</option><option>Німеччина</option><option>Чехія</option><option>Італія</option><option>Іспанія</option><option>Велика Британія</option><option>США</option><option>Канада</option><option>Аргентина</option><option>Грузія</option></datalist>
-   <div id="gextra"></div>
-   <div class="f" style="margin-top:20px"><label for="b-diet">Особливе харчування або алергії (необов'язково)</label><textarea id="b-diet" rows="2" placeholder="Наприклад: Олена — вегетаріанка, Андрій — алергія на горіхи"></textarea><p class="sm" style="margin:6px 0 0">Кухня судна закуповує продукти до виходу з Ушуаї, тому скажіть зараз. Змінити можна до оплати решти 80% (за 3 місяці до початку).</p></div>
   </fieldset>
   <fieldset data-s="6" style="border:0;padding:0;margin:0" hidden>
    <div class="summary" id="sum"></div>
@@ -864,18 +865,18 @@ let pick=null,deckN=3;
 /* ---- калькулятор (тепер крок 4 бронювання; суми — приклад) ---- */
 const fmt=n=>Math.round(n).toLocaleString('uk-UA').replace(/,/g,' ')+' $';
 const OPTS=[['#c-kayak','Каякінг',690],['#c-snork','Снорклінг',490],['#c-camp','Ніч на березі Антарктиди',250],['#c-shoe','Ходьба на снігоступах',150]];
-let gN=2,picks=[];const famOK=()=>gN>=3,need=()=>Math.ceil(gN/2),PR=c=>+CATS[c-1].p.replace(/\s/g,''),famPicked=()=>picks.some(n=>catOf(n)===5),isFam=famPicked,odd=()=>gN%2===1,oddMode=()=>($('input[name=godd]:checked')||{value:'single'}).value;
-const famPlan=()=>gN>=3&&(($('input[name=gplan]:checked')||{}).value==='fam');const needNow=()=>famPlan()?1:need(),validPicks=()=>famPlan()?picks.length===1&&famPicked():picks.length===need()&&!famPicked();
+let gN=2,picks=[];const famOK=()=>gN>=3,need=()=>Math.ceil(gN/2),PR=c=>{let k=1;try{k=curV().k||1}catch(e){}return Math.round(+CATS[c-1].p.replace(/\s/g,'')*k/100)*100},famPicked=()=>picks.some(n=>catOf(n)===5),isFam=famPicked,odd=()=>gN%2===1,oddMode=()=>($('input[name=godd]:checked')||{value:'single'}).value;
+const famPlan=()=>gN>=3&&(($('input[name=gplan]:checked')||{}).value==='fam');const needNow=()=>famPlan()?1:need(),validPicks=()=>(famPlan()?picks.length===1&&famPicked():picks.length===need()&&!famPicked())||(!picks.length&&viewCat&&(famPlan()?viewCat===5:viewCat!==5)&&vFree(curV(),viewCat)>=needNow());
 const alloc=()=>{if(famPicked())return [[picks[0],gN]];return picks.map((n,i)=>[n,i<picks.length-1?2:gN-2*(picks.length-1)])};
 const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?b:c;
-const calc=()=>{const g=gN,x=g>1?` × ${g}`:'',lines=picks.length?alloc().map(([n,o])=>({n,o,c:CATS[catOf(n)-1]})):[{n:0,o:g,c:CATS[0]}];
+const calc=()=>{const g=gN,x=g>1?` × ${g}`:'',lines=picks.length?alloc().map(([n,o])=>({n,o,c:CATS[catOf(n)-1]})):viewCat?(famPlan()?[{n:0,o:g,c:CATS[4]}]:[...Array(need())].map((_,i)=>({n:0,o:i<need()-1?2:g-2*(need()-1),c:CATS[viewCat-1]}))):[{n:0,o:g,c:CATS[0]}];
  const exp=lines.reduce((a,l)=>a+PR(CATS.indexOf(l.c)+1)*l.o,0),one=lines.find(l=>l.o===1&&!l.c.fam),sup=one&&oddMode()==='single'?PR(CATS.indexOf(one.c)+1)*0.5:0,c=lines[0].c,opts=OPTS.filter(o=>$(o[0]).checked).map(o=>[o[1]+x,o[2]*g]);
  const fixed=exp+sup+opts.reduce((a,o)=>a+o[1],0);
  return {c,g,x,exp,sup,lines,opts,fixed,dep:fixed*0.2,rest:fixed*0.8}};
 const drawCalc=()=>{const r=calc();
  const rows=[...r.lines.map(l=>[`Експедиція, ${l.n?'каюта '+l.n+' · ':''}${l.c.n}${l.o>1?' × '+l.o:''}`,fmt(PR(CATS.indexOf(l.c)+1)*l.o)]),...(r.sup?[['Одномісне розміщення, +50%',fmt(r.sup)]]:[]),...r.opts.map(o=>[o[0],fmt(o[1])])];
  $('#calcout').innerHTML=rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')+`<div class="row total"><span>Разом</span><b>${fmt(r.fixed)}</b></div><p class="sm">Депозит 20% — ${fmt(r.dep)}. Не входять: переліт до Ушуаї і назад, страховка з медичною евакуацією — їх Ви купуєте окремо.</p>`;
- if($('#paysum'))$('#paysum').innerHTML=`<p>Експедиція й активності: <b>${fmt(r.fixed)}</b>. Сьогодні — депозит <b>${fmt(r.dep)} (20%)</b>, решта ${fmt(r.rest)} — за 3 місяці до початку експедиції.</p><p class="sm">Переліт і страховку купуєте окремо.</p>`};
+ if($('#paysum'))$('#paysum').innerHTML=`<p>Експедиція й активності: <b>${fmt(r.fixed)}</b>. <br>Депозит <b>${fmt(r.dep)} (20%)</b> оплатите за посиланням з листа протягом 72 годин.<br>Решта ${fmt(r.rest)}: за 3 місяці до початку експедиції.</p><p class="sm">Переліт і страховку купуєте окремо.</p>`};
 OPTS.map(o=>o[0]).forEach(s=>$(s).addEventListener('change',drawCalc));
 document.addEventListener('change',e=>{if(e.target.matches('input[name=godd]'))drawCalc()});
 drawCalc();
@@ -896,38 +897,38 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-openfaq]')
 const askdlg=$('#askdlg');
 document.addEventListener('click',e=>{const t=e.target.closest('a[href="#ask"],[data-ask]');if(t){e.preventDefault();askdlg.showModal();$('#a-name').focus();return}if(e.target.closest('[data-askclose]')||e.target===askdlg)askdlg.close()});
 /* ---- бронювання ---- */
-const STEPS=['Виїзд','Гості','Каюта','Активності','Контакти','Оплата'];let step=1;
+const STEPS=['Рейс і гості','Каюта','Контакти й підтвердження'];const SMAP={1:[1,2],2:[3],3:[5,4,6]};let step=1;
 const ALLC=[...Array(16)].map((_,i)=>301+i).concat([...Array(16)].map((_,i)=>401+i),[501,502,503,504]);
 const catOf=n=>[304,307,315,316].includes(n)?5:n<313?1:n<400?2:n<409?2:n<500?3:4;
 const VOY=[
- {g:'ua',guide:'Андрій Коваль',t:'Новорічна експедиція',d:'27 грудня 2027 – 7 січня 2028',pay:'27 вересня 2027',busy:[302],ibusy:[305,401,502]},
- {g:'ua',guide:'Марта Левчук',t:'Березнева експедиція',d:'4 – 15 березня 2028',pay:'4 грудня 2027',busy:[],ibusy:[306]},
- {g:'in',t:'Antarctic Peninsula Expedition',d:'6 – 17 листопада 2027',pay:'6 серпня 2027',busy:[305,401]},
- {g:'in',t:'Antarctic Peninsula Expedition',d:'18 – 29 листопада 2027',pay:'18 серпня 2027',busy:[306,402,411]},
- {g:'in',t:'Antarctic Peninsula Expedition',d:'30 листопада – 11 грудня 2027',pay:'30 серпня 2027',busy:[305,307,401,412]},
- {g:'in',t:'Antarctic Peninsula Expedition',d:'12 – 23 грудня 2027',pay:'12 вересня 2027',busy:[305,306,308,401,402,411,502]},
- {g:'in',t:'Antarctic Peninsula Expedition',d:'9 – 20 січня 2028',pay:'9 жовтня 2027',busy:[307,403]},
- {g:'in',t:'Antarctic Peninsula Expedition',d:'21 січня – 1 лютого 2028',pay:'21 жовтня 2027',busy:[305,401,411]},
- {g:'in',t:'Antarctic Peninsula Expedition',d:'6 – 17 лютого 2028',pay:'6 листопада 2027',busy:[306,404,412,503]},
- {g:'in',t:'Antarctic Peninsula Expedition',d:'18 – 29 лютого 2028',pay:'18 листопада 2027',busy:[401]},
- {g:'in',t:'Antarctic Peninsula Expedition',d:'20 – 31 березня 2028',pay:'20 грудня 2027',busy:[]}
+ {g:'ua',k:1.15,guide:'Андрій Коваль',t:'Новорічна експедиція',d:'27 грудня 2027 – 7 січня 2028',pay:'27 вересня 2027',busy:[302],ibusy:[305,401,502]},
+ {g:'ua',k:1,guide:'Марта Левчук',t:'Березнева експедиція',d:'4 – 15 березня 2028',pay:'4 грудня 2027',busy:[],ibusy:[306]},
+ {g:'in',k:1,t:'Antarctic Peninsula Expedition',d:'6 – 17 листопада 2027',pay:'6 серпня 2027',busy:[305,401]},
+ {g:'in',k:1,t:'Antarctic Peninsula Expedition',d:'18 – 29 листопада 2027',pay:'18 серпня 2027',busy:[306,402,411]},
+ {g:'in',k:1.05,t:'Antarctic Peninsula Expedition',d:'30 листопада – 11 грудня 2027',pay:'30 серпня 2027',busy:[305,307,401,412]},
+ {g:'in',k:1.1,t:'Antarctic Peninsula Expedition',d:'12 – 23 грудня 2027',pay:'12 вересня 2027',busy:[305,306,308,401,402,411,502]},
+ {g:'in',k:1.15,t:'Antarctic Peninsula Expedition',d:'9 – 20 січня 2028',pay:'9 жовтня 2027',busy:[307,403]},
+ {g:'in',k:1.1,t:'Antarctic Peninsula Expedition',d:'21 січня – 1 лютого 2028',pay:'21 жовтня 2027',busy:[305,401,411]},
+ {g:'in',k:1.05,t:'Antarctic Peninsula Expedition',d:'6 – 17 лютого 2028',pay:'6 листопада 2027',busy:[306,404,412,503]},
+ {g:'in',k:1,t:'Antarctic Peninsula Expedition',d:'18 – 29 лютого 2028',pay:'18 листопада 2027',busy:[401]},
+ {g:'in',k:0.95,t:'Antarctic Peninsula Expedition',d:'20 – 31 березня 2028',pay:'20 грудня 2027',busy:[]}
 ];
 let grp='ua';const curG=()=>curV().g==='ua'?grp:'in';
-const vAv=(v,g)=>{g=g||v.g;const ua=window.DECKUA,pool=ALLC.filter(n=>g==='ua'?ua.has(n):!ua.has(n)),busy=new Set(v.sold?pool:((g===v.g?v.busy:v.ibusy)||[]));return {free:new Set(pool.filter(n=>!busy.has(n))),busy,ol:g==='ua'?'міжнародна група':'українська група'}};
+const vAv=(v,g)=>{const pool=ALLC,busy=new Set(v.sold?pool:[...(v.busy||[]),...(v.ibusy||[])]);return {free:new Set(pool.filter(n=>!busy.has(n))),busy,ol:g==='ua'?'міжнародна група':'українська група'}};
 const vFree=(v,cat,g)=>[...vAv(v,g).free].filter(n=>!cat||catOf(n)===cat).length;
 const ICO={cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',pin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',ship:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2.5 5h-13z"/><path d="M6 15V9h12v6M10 9V5h4v4"/></svg>'};
 const vMeta=d=>`<p class="vm"><span>${ICO.cal}${d}</span><span>${ICO.pin}Ушуая, Аргентина</span><span>${ICO.ship}Судно «Horizon»</span></p>`;
-const vCard=(v,i)=>{const ua=v.g==='ua',f=vFree(v);return `<label class="vcard${v.sold?' vsold':''}"><div class="ph vph">Фото рейсу${v.sold?'<span class="vbadge">Розпродано</span>':''}</div><div class="vbody"><input type="radio" name="d" value="${i+1}" ${i===0?'checked':''} ${v.sold?'disabled':''}><span class="vtag">${ua?'Українська група · гід '+v.guide:'International group · English'}</span><h4 ${ua?'':'lang="en"'}>${v.t}</h4><p class="sm">${ua?'12 днів з Ушуаї: протока Дрейка, Антарктичний півострів, щоденні висадки.':'Той самий маршрут і судно, гіди англійською, без україномовного гіда.'}</p>${vMeta(v.d)}<div class="vfoot">${v.sold?'<span class="sm">Місць немає</span>':`<span class="vfree">Вільно ${f} ${f%10===1&&f!==11?'каюта':(f%10>=2&&f%10<=4&&(f<12||f>14))?'каюти':'кают'} ${ua?`в українській групі · ${vFree(v,0,'in')} у міжнародній`:'в міжнародній групі'}</span><span class="vsel"><span class="vchk">Обрано ✓</span><span class="vpick">Обрати</span></span>`}</div></div></label>`};
+const vCard=(v,i)=>{const ua=v.g==='ua',f=vFree(v);return `<label class="vcard${v.sold?' vsold':''}"><div class="ph vph">Фото рейсу${v.sold?'<span class="vbadge">Розпродано</span>':''}</div><div class="vbody"><input type="radio" name="d" value="${i+1}" ${i===0?'checked':''} ${v.sold?'disabled':''}><span class="vtag">${ua?'Українська група · гід '+v.guide:'International group · English'}</span><h4 ${ua?'':'lang="en"'}>${v.t}</h4><p class="sm">${ua?'12 днів з Ушуаї: протока Дрейка, Антарктичний півострів, щоденні висадки.':'Той самий маршрут і судно, гіди англійською, без україномовного гіда.'}</p>${vMeta(v.d)}<div class="vfoot">${v.sold?'<span class="sm">Місць немає</span>':`<span class="vfree">від ${(Math.round(8900*(v.k||1)/100)*100).toLocaleString('uk-UA').replace(/,/g,' ')} $ за людину · вільно ${f} ${f%10===1&&f!==11?'каюта':(f%10>=2&&f%10<=4&&(f<12||f>14))?'каюти':'кают'} на судні</span><span class="vsel"><span class="vchk">Обрано ✓</span><span class="vpick">Обрати</span></span>`}</div></div></label>`};
 const nextBtn='<div class="btns" style="margin:4px 0 0"><button class="btn" type="button" data-next1>Далі: обрати каюту</button></div>';
 $('#dates').innerHTML=`<p class="vsec">З українською групою й україномовним гідом</p>`+VOY.map((v,i)=>v.g==='ua'?vCard(v,i):'').join('')+`<p class="vsec" style="margin-top:36px">Міжнародні рейси — англійською, без україномовного гіда</p>`+VOY.map((v,i)=>v.g==='in'?vCard(v,i):'').join('')+'';
 $('#dates').addEventListener('click',e=>{if(e.target.closest('[data-next1]')){step=2;drawStep();window.scrollTo(0,0)}});
 const curV=()=>VOY[(+($('input[name=d]:checked')||{value:1}).value)-1];
 const drawCats=()=>{const av=vAv(curV(),curG());$('#bcats').innerHTML='<ul class="catlist">'+CATS.map((c,i)=>{const f=[...av.free].filter(n=>catOf(n)===i+1).length,nf=c.fam&&!famOK(),pf=gN>=3&&(c.fam?!famPlan():famPlan()),mine=picks.filter(n=>catOf(n)===i+1),off=!f||nf||pf;return `<li><button type="button" class="catbtn${mine.length?' sel':''}${viewCat===i+1?' act':''}" aria-pressed="${viewCat===i+1}" data-catdeck="${CATDECK[i+1]}" data-vc="${i+1}" ${off?'aria-disabled="true"':''}><span class="sw c${i+1}"></span><b>${c.n}</b>${c.fam?' · 3–4 гостей':''} · від ${c.p} $ за людину${!f?` · <span class="sm">немає вільних кают${curG()==='ua'&&curV().g==='ua'&&vFree(curV(),i+1,'in')?' — є в міжнародній групі':''}</span>`:nf?' · <span class="sm">лише для 3–4 людей</span>':pf?` · <span class="sm">${c.fam?'ви обрали дві каюти':'ви обрали сімейну каюту'}</span>`:''}${mine.length?`<span class="cpk">Обрано: ${mine.join(', ')} ✓</span>`:''}</button></li>`}).join('')+'</ul>'+(!av.free.size?`<p class="sm" style="margin-top:8px"><b>У цій групі немає вільних кают.</b> Спробуйте іншу групу чи рейс або <a href="#ask">напишіть нам</a>.</p>`:'');if(window.__bd)window.__bd()};drawCats();
-const drawGrp=()=>{$('#grpsw').hidden=curV().g!=='ua';$$('[data-grp]').forEach(t=>t.setAttribute('aria-selected',t.dataset.grp===grp))};drawGrp();
+const drawGrp=()=>{$('#grpsw').hidden=true;$$('[data-grp]').forEach(t=>t.setAttribute('aria-selected',t.dataset.grp===grp))};drawGrp();
 $$('[data-grp]').forEach(t=>t.addEventListener('click',()=>{grp=t.dataset.grp;pick=null;picks=[];viewCat=0;drawGrp();drawGuests();drawCats();drawBDeck()}));
 document.addEventListener('change',e=>{if(e.target.matches('input[name=d]')){pick=null;picks=[];grp='ua';viewCat=0;drawGrp();drawCats();if(window.__dg)window.__dg()}});
 const drawGuests=()=>{$('#gnum').textContent=gN;const n=need();$('#gcab').textContent=`${gN} ${pl(gN,'людина','людини','людей')} — ${n} ${pl(n,'каюта','каюти','кают')}${odd()&&gN>1?`: ${['','одна','дві','три'][n-1]} на двох і одна для однієї людини`:''}.`;$('#gplan').hidden=gN<3;const ff=vFree(curV(),5,curG());const fr=$('input[name=gplan][value=fam]');fr.disabled=!ff;if(!ff&&fr.checked)$('input[name=gplan][value=two]').checked=true;$('#gfamnote').textContent=ff?'':' · на цьому рейсі в цій групі сімейних кают немає';if(famPlan())$('#gcab').textContent=`${gN} ${pl(gN,'людина','людини','людей')} — 1 сімейна каюта.`;$('#godd').hidden=!odd()||famPlan();$('#goddt').textContent=gN===1?'Ви їдете самі. Як Вас розмістити?':`Як розмістити ${'третю'} людину?`;$$('[data-gn]').forEach(b=>b.disabled=(+b.dataset.gn<0&&gN<=1)||(+b.dataset.gn>0&&gN>=4));
- $('#gextra').innerHTML=[...Array(gN-1)].map((_,i)=>`<h3 style="margin:20px 0 4px;font-size:17px">Гість ${i+2}</h3><div class="grid2" style="gap:0 16px"><div class="f"><label for="b-gn${i}">Ім'я та прізвище</label><input type="text" id="b-gn${i}" data-gx><div class="err">Вкажіть ім'я та прізвище — вони підуть у договір.</div></div><div class="f"><label for="b-gm${i}">Пошта (необов'язково)</label><input type="email" id="b-gm${i}"><div class="err"></div></div><div class="f"><label for="b-gc${i}">Громадянство (як у паспорті)</label><input type="text" id="b-gc${i}" list="countries" data-cz><div class="err">Вкажіть громадянство.</div></div></div>`).join('');
+ $('#gextra').innerHTML='';[...Array(0)].map((_,i)=>`<h3 style="margin:20px 0 4px;font-size:17px">Гість ${i+2}</h3><div class="grid2" style="gap:0 16px"><div class="f"><label for="b-gn${i}">Ім'я та прізвище</label><input type="text" id="b-gn${i}" data-gx><div class="err">Вкажіть ім'я та прізвище — вони підуть у договір.</div></div><div class="f"><label for="b-gm${i}">Пошта (необов'язково)</label><input type="email" id="b-gm${i}"><div class="err"></div></div><div class="f"><label for="b-gc${i}">Громадянство (як у паспорті)</label><input type="text" id="b-gc${i}" list="countries" data-cz><div class="err">Вкажіть громадянство.</div></div></div>`).join('');
  if(picks.length>n)picks=picks.slice(0,n)};
 $$('[data-gn]').forEach(b=>b.addEventListener('click',()=>{gN=Math.min(4,Math.max(1,gN+ +b.dataset.gn));drawGuests();drawCats();drawCalc()}));
 drawGuests();window.__dg=drawGuests;
@@ -935,8 +936,8 @@ document.addEventListener('change',e=>{if(e.target.matches('input[name=gplan]'))
 const wantTxt=w=>w.cab?`каюта ${w.cab} · ${CATS[w.cat-1].n}`:`категорія «${CATS[w.cat-1].n}»`;
 const applyWant=()=>{const w=window.WANT,bar=$('#wantbar');bar.hidden=!w;if(!w)return;
  bar.innerHTML=`Ви обрали на сторінці: <b>${wantTxt(w)}</b>${w.cat===5?' (для 3–4 гостей)':''}. Спершу оберіть рейс і кількість гостей — на кроці «Каюта» ми покажемо, чи вона вільна. <a href="#" data-wantx>Скасувати вибір</a>`;
- if(step===2&&w.cat===5&&!w.g){w.g=1;if(gN<3){gN=3;drawGuests()}const fr=$('input[name=gplan][value=fam]');if(fr&&!fr.disabled){fr.checked=true;drawGuests();drawCats()}}
- if(step===3&&!w.done){w.done=1;const av=vAv(curV(),curG()),c=w.cat,catFit=c===5?famPlan():!famPlan();let msg='';
+ if(step===1&&w.cat===5&&!w.g){w.g=1;if(gN<3){gN=3;drawGuests()}const fr=$('input[name=gplan][value=fam]');if(fr&&!fr.disabled){fr.checked=true;drawGuests();drawCats()}}
+ if(step===2&&!w.done){w.done=1;const av=vAv(curV(),curG()),c=w.cat,catFit=c===5?famPlan():!famPlan();let msg='';
   if(w.cab){const n=w.cab;
    if(!av.free.has(n))msg=`Каюта ${n} ${av.busy.has(n)?'на цьому рейсі вже зайнята':'на цьому рейсі в іншій групі'}. `;
    else if(!catFit)msg=c===5?`Каюта ${n} — сімейна, на 3–4 гостей, а Ви обрали дві каюти. `:`Каюта ${n} — не сімейна, а Ви обрали одну сімейну каюту. `;
@@ -945,28 +946,28 @@ const applyWant=()=>{const w=window.WANT,bar=$('#wantbar');bar.hidden=!w;if(!w)r
   if(cf){viewCat=c;if(!picks.length)msg+=`На плані — вільні каюти категорії «${CATS[c-1].n}».`}
   else if(!picks.length)msg+=`Вільних кают категорії «${CATS[c-1].n}» ${!catFit?(c===5?'для 1–2 гостей немає: сімейна — для 3–4 людей':'для обраного розміщення немає'):'в цій групі немає'} — оберіть іншу категорію нижче.`;
   $('#wantnote').hidden=!msg;$('#wantnote').textContent=msg;bar.hidden=true;drawCats()}
- if(step===3&&w.done)bar.hidden=true};
+ if(step===2&&w.done)bar.hidden=true};
 document.addEventListener('click',e=>{if(e.target.closest('[data-wantx]')){e.preventDefault();window.WANT=null;$('#wantbar').hidden=true;$('#wantnote').hidden=true}});
 const drawStep=()=>{$('#steps').innerHTML=STEPS.map((s,i)=>`<li class="${i+1===step?'cur':i+1<step?'done':''}">${i+1}. ${s}</li>`).join('');
- $$('#bf fieldset').forEach(f=>f.hidden=+f.dataset.s!==step);
- applyWant();if(step===3){if(famPlan()&&!famPicked())bDeck=3;bDeck=picks.length?Math.floor(picks[0]/100):bDeck;drawCats()}
- if(step===4)drawCalc();if(step===6){drawCalc();const d=curV().d,c=[...new Set(picks.map(n=>CATS[catOf(n)-1].n))].join(' і ');
-  $('#sum').innerHTML=`<b>${esc(curV().t)}, ${d}</b> · ${curG()==='ua'?'українська група':'міжнародна група'} · ${esc(c)} · ${gN} ${pl(gN,'людина','людини','людей')} · ${pl(picks.length,'каюта','каюти','каюти')} ${picks.join(', ')}${odd()&&!famPicked()?(oddMode()==='single'?' · одномісне розміщення':' · ще одну людину додасте пізніше'):''}<br><span class="sm">${esc($('#b-name').value)} ${esc($('#b-last').value)} · ${esc($('#b-mail').value)}</span>`}
- $('#topnav').innerHTML=(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')+(step<6?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:'');$('#nav').hidden=step<6&&!matchMedia('(max-width:700px)').matches;$('#nav').innerHTML=(step<6?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:`<button class="btn" type="button" data-a="pay">Сплатити депозит ${fmt(calc().dep)}</button><button class="btn ghost" type="button" data-a="hold">Зарезервувати на 72 години без оплати</button>`)+(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')};
+ $$('#bf fieldset').forEach(f=>f.hidden=!SMAP[step].includes(+f.dataset.s));
+ applyWant();if(step===2){if(famPlan()&&!famPicked())bDeck=3;bDeck=picks.length?Math.floor(picks[0]/100):bDeck;drawCats()}
+ if(step===3){drawCalc();const d=curV().d,c=picks.length?[...new Set(picks.map(n=>CATS[catOf(n)-1].n))].join(' і '):viewCat?CATS[viewCat-1].n:'';
+  $('#sum').innerHTML=`<b>${esc(curV().t)}, ${d}</b>${curV().g==='ua'?' · українська група':' · міжнародна група'} · ${esc(c)} · ${gN} ${pl(gN,'людина','людини','людей')} · ${picks.length?pl(picks.length,'каюта','каюти','каюти')+' '+picks.join(', '):'номер каюти призначимо ми'}${odd()&&!famPicked()?(oddMode()==='single'?' · окрема каюта для однієї людини':oddMode()==='share'?' · з гостем групи тієї ж статі':' · ще одну людину додасте пізніше'):''}<br><span class="sm">${esc($('#b-name').value)} ${esc($('#b-last').value)} · ${esc($('#b-mail').value)}</span>`}
+ $('#topnav').innerHTML=(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')+(step<3?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:'');$('#nav').hidden=step<3&&!matchMedia('(max-width:700px)').matches;$('#nav').innerHTML=(step<3?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:`<button class="btn" type="button" data-a="book">Забронювати каюту</button>`)+(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')};
 const validContacts=()=>{const n=$('#b-name'),l=$('#b-last'),m=$('#b-mail'),t=$('#b-tel');const r=[mark(n,n.value.trim()!==''),mark(l,l.value.trim()!==''),mark(m,okMail(m.value)),mark(t,okTel(t.value))];
  $$('[data-gx],[data-cz]').forEach(x=>r.push(mark(x,x.value.trim()!=='')));$$('[data-cz]').forEach(c=>{if(/^(росія|рф|russia|россия|российская федерация|russian federation)$/i.test(c.value.trim())){const e=c.closest('.f');e.classList.add('invalid');e.querySelector('.err').textContent='На жаль, ми не продаємо місця громадянам рф.';r.push(false)}});
  const bad=$('#bf .invalid input');if(bad)bad.focus();return r.every(Boolean)};
 $('#bookview').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a||!e.target.closest('#nav,#topnav'))return;
  if(a==='back'){step--;drawStep();return}
- if(a==='next'){if(step===3&&!validPicks()){$('#bpickf').classList.add('invalid');$('#bdeck').scrollIntoView({block:'center'});return}if(step===5&&!validContacts())return;step++;drawStep();window.scrollTo(0,0);return}
- const ag=$('#agree');if(!mark(ag,ag.checked))return ag.focus();
- location.hash=a==='pay'?(demo==='payfail'?'payfail':'thanks'):'reserved'});
+ if(a==='next'){if(step===2&&!validPicks()){$('#bpickf').classList.add('invalid');$('#bdeck').scrollIntoView({block:'center'});return}step++;drawStep();window.scrollTo(0,0);return}
+ if(!validContacts())return;const ag=$('#agree');if(!mark(ag,ag.checked))return ag.focus();
+ location.hash='reserved'});
 
 /* ---- бронювання: каюта обов'язкова, лише в обраній категорії ---- */
 let bDeck=3;
 const curCat=()=>0;
-const drawBDeck=()=>{const fil=c=>(famPlan()?c===5:c!==5)&&(!viewCat||c===viewCat),avv=vAv(curV(),curG()),fd=d=>[...avv.free].filter(n=>Math.floor(n/100)===d&&fil(catOf(n))).length;if(!fd(bDeck)){const alt=[3,4,5].find(d=>fd(d));if(alt)bDeck=alt}$$('[data-bdeck]').forEach(t=>{const d=+t.dataset.bdeck,k=fd(d);t.disabled=!k;const vc=viewCat||(famPlan()?5:0),any=[...avv.free].some(n=>Math.floor(n/100)===d);t.textContent=`Палуба ${d}${k?'':!any?' · немає вільних':' · немає кают цієї категорії'}`});const nofam=famPlan()&&!vFree(curV(),5,curG());$('#bpickf').classList.toggle('nofam',nofam);$('#bdeck').innerHTML=renderDeck(bDeck,'pick',picks,fil,vAv(curV(),curG()));const n=need();$('#bneed').textContent=famPlan()?'Оберіть сімейну каюту на плані':n>1?`Оберіть ${n} ${pl(n,'каюту','каюти','кают')} — можна різних категорій`:'Оберіть каюту на плані';$$('[data-bdeck]').forEach(t=>t.setAttribute('aria-selected',+t.dataset.bdeck===bDeck));
- const nn=needNow();$('#bpick').innerHTML=nofam?`<b>У цій групі на цьому рейсі сімейних кают немає.</b> Поверніться на крок «Гості» й оберіть дві каюти${curV().g==='ua'?' або перемкніть групу вгорі':''}.`:picks.length?`Обрано ${picks.length} з ${nn}: ${picks.map(x=>x+' · '+CATS[catOf(x)-1].n).join(', ')}.`:(famPlan()?'Сімейну каюту ще не обрано.':n>1?`Каюти ще не обрано — потрібно ${n}.`:'Каюту ще не обрано.')};
+const drawBDeck=()=>{const fil=c=>(famPlan()?c===5:c!==5)&&(!viewCat||c===viewCat),avv=vAv(curV(),curG()),fd=d=>[...avv.free].filter(n=>Math.floor(n/100)===d&&fil(catOf(n))).length;if(!fd(bDeck)){const alt=[3,4,5].find(d=>fd(d));if(alt)bDeck=alt}$$('[data-bdeck]').forEach(t=>{const d=+t.dataset.bdeck,k=fd(d);t.disabled=!k;const vc=viewCat||(famPlan()?5:0),any=[...avv.free].some(n=>Math.floor(n/100)===d);t.textContent=`Палуба ${d}${k?'':!any?' · немає вільних':' · немає кают цієї категорії'}`});const nofam=famPlan()&&!vFree(curV(),5,curG());$('#bpickf').classList.toggle('nofam',nofam);$('#bdeck').innerHTML=renderDeck(bDeck,'pick',picks,fil,vAv(curV(),curG()));const n=need();$('#bneed').textContent=need()>1&&!famPlan()?'Каюти на плані':'Каюта на плані';$$('[data-bdeck]').forEach(t=>t.setAttribute('aria-selected',+t.dataset.bdeck===bDeck));
+ const nn=needNow();$('#bpick').innerHTML=nofam?`<b>У цій групі на цьому рейсі сімейних кают немає.</b> Поверніться на крок «Гості» й оберіть дві каюти${curV().g==='ua'?' або перемкніть групу вгорі':''}.`:picks.length?`Обрано ${picks.length} з ${nn}: ${picks.map(x=>x+' · '+CATS[catOf(x)-1].n).join(', ')}.`:(viewCat?`Категорія «${CATS[viewCat-1].n}». Номер каюти призначимо ми або оберіть на плані.`:'Оберіть категорію.')};
 let pickCatN=null;window.__bd=drawBDeck;
 const setCat=i=>{bDeck=CATDECK[+i+1]||3;if(window.__bd)window.__bd()};
 $$('[data-bdeck]').forEach(t=>t.addEventListener('click',()=>{bDeck=+t.dataset.bdeck;drawBDeck()}));
@@ -984,7 +985,7 @@ const STATES={
  soldout:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">У категорії «Комфорт» вільних кают не лишилось</h1><p>В українській групі ще вільно: «Стандарт» від 9 900 $ або «Комфорт» на березневому рейсі.</p><div class="btns"><a class="btn" href="#book">Обрати іншу каюту</a><a class="btn ghost" href="#ask">Написати, якщо місце звільниться</a></div>`,
  expired:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">72 години минули, каюта повернулась у продаж</h1><p>Вона ще вільна — можна закріпити її зараз.</p><div class="btns"><a class="btn" href="#book">Сплатити депозит ${fmt(calc().dep)}</a></div>`,
  thanks:()=>{const v=curV(),r=calc();return `<h1 style="font-size:clamp(28px,3vw,40px)">Каюта Ваша. Ви їдете в Антарктиду:<br>${v.d}</h1><ol class="clean"><li>Договір і квитанція вже на ${esc(stMail())}.</li><li>Протягом тижня ми напишемо Вам і допоможемо обрати маршрут до Ушуаї.</li><li>Решту ${fmt(r.rest)} сплачуєте до ${v.pay} — нагадаємо листом за два тижні.</li></ol><div class="btns"><a class="btn" href="#top">Поділитися з тим, хто їде з Вами</a><a class="btn ghost" href="#book" data-again>Забронювати ще для своїх на цей рейс</a></div><p class="sm">Їде більше 4 людей? Перешліть цю кнопку друзям: рейс і група вже будуть обрані, лишиться вказати кількість людей і обрати каюти. Ця ж кнопка є в листі-підтвердженні.</p>`},
- reserved:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">Каюту зарезервовано до ${until()}</h1><p>Посилання на оплату — у листі на ${esc(stMail())}. Не встигнете — каюта повернеться в продаж, з Вас нічого не спишемо.</p><div class="btns"><a class="btn" href="#book">Сплатити депозит ${fmt(calc().dep)}</a></div>`
+ reserved:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">Каюту заброньовано до ${until()}</h1><p>Посилання на оплату — у листі на ${esc(stMail())}. Не встигнете — каюта повернеться в продаж, з Вас нічого не спишемо.</p>`
 };
 
 /* ---- роутинг: #book, демо-стани, #ux; на Vercel також ?ux=1&state=… ---- */
