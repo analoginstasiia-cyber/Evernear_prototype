@@ -320,6 +320,10 @@ body.uxon .inv{display:inline-block}
 .dleg{display:flex;flex-wrap:wrap;gap:6px 20px;margin:8px 0 0}.dleg span{display:inline-flex;align-items:center;gap:6px}.lg{display:inline-block;width:22px;height:16px;border-radius:3px;background:#f7f7f7;border:1px solid #777;position:relative}.lg.lfree{border:3px solid #222}.lg.lsel{background:#222;border-color:#222}.lg.lbusy{opacity:.5}.lg.lbusy::after{content:'';position:absolute;left:2px;right:2px;top:50%;border-top:1px solid #333;transform:rotate(35deg)}.lg.loff{opacity:.35}
 .err{color:#c62828}.invalid input,.invalid textarea{border-color:#c62828}#bpickf.invalid~*,#bf fieldset[data-s="3"]:has(#bpickf.invalid) #bdeck{outline:2px solid #c62828;outline-offset:4px;border-radius:8px}
 .deck .rmkey{stroke:#111;stroke-width:3}.deck .boat{fill:#fff;stroke:#555;stroke-width:1.5}.deck .boatt{font-size:12px;fill:#555}
+#bf:has(fieldset[data-s="3"]:not([hidden])){max-width:none}
+#bf .cwrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;max-width:none!important;align-items:start}#bf .cwrap .cl{grid-column:1/5}#bf .cwrap .cr{grid-column:5/13}
+#bf .cwrap .catlist{margin:0;gap:6px}#bf .cwrap .catbtn{padding:8px 12px;font-size:14px;line-height:1.3;flex-wrap:wrap;gap:4px 8px}#bf .cwrap .bskip{margin:0 0 8px}#bf .cwrap .cr .tabs{margin-top:0}
+.bhead p{line-height:1.35}
 </style>
 </head>
 <body>
@@ -733,11 +737,11 @@ body.uxon .inv{display:inline-block}
   </fieldset>
   <fieldset data-s="3" style="border:0;padding:0;margin:0" hidden>
    <div id="grpsw"><p class="sm" style="margin:0 0 6px">Група на цьому рейсі</p><div class="tabs" role="tablist"><button type="button" class="tab" data-grp="ua" aria-selected="true">Українська група</button><button type="button" class="tab" data-grp="in" aria-selected="false">Міжнародна група (англійською)</button></div><p class="sm" style="margin:6px 0 16px">Пара чи подружжя бронює одну каюту на двох у будь-якій групі — навіть якщо партнер не говорить українською.</p></div>
-   <p id="wantnote" class="box sm" hidden style="margin:0 0 12px"></p><p style="margin:0 0 8px"><b>Оберіть категорію</b></p><div id="bcats"></div>
+   <p id="wantnote" class="box sm" hidden style="margin:0 0 12px"></p><div class="cwrap"><div class="cl"><p style="margin:0 0 8px"><b>Оберіть категорію</b></p><div id="bcats"></div></div><div class="cr">
    <div class="bskip"><p style="margin:0"><b id="bneed">Оберіть каюту на плані</b></p></div>
    <div class="tabs" role="tablist"><button type="button" class="tab" data-bdeck="5">Палуба 5</button><button type="button" class="tab" data-bdeck="4">Палуба 4</button><button type="button" class="tab" data-bdeck="3" aria-selected="true">Палуба 3</button></div>
    <svg class="deck" id="bdeck" viewBox="0 0 1000 230" role="img" aria-label="План палуби для вибору каюти"></svg>
-   <p class="dleg sm"><span><i class="lg lfree"></i>вільна</span><span><i class="lg lsel"></i>обрана</span><span><i class="lg lbusy"></i>зайнята</span><span><i class="lg loff"></i>інша категорія</span></p><div class="f" id="bpickf"><p class="sm" id="bpick">Каюту ще не обрано.</p><div class="err">Оберіть каюту на плані, щоб перейти далі.</div></div>
+   <p class="dleg sm"><span><i class="lg lfree"></i>вільна</span><span><i class="lg lsel"></i>обрана</span><span><i class="lg lbusy"></i>зайнята</span><span><i class="lg loff"></i>інша категорія</span></p><div class="f" id="bpickf"><p class="sm" id="bpick">Каюту ще не обрано.</p><div class="err">Оберіть каюту на плані, щоб перейти далі.</div></div></div></div>
   </fieldset>
   <fieldset data-s="5" style="border:0;padding:0;margin:0" hidden>
    <div class="grid2" style="gap:0 16px">
