@@ -311,6 +311,7 @@ body.uxon .inv{display:inline-block}
 #obw .obl{grid-column:9/13;font-size:14px;line-height:1.35}#obw .obr{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line)}#obw .obr:first-child{border-top:0;padding-top:0}#obw .obdn{font-size:13px;color:#777;padding-top:2px}#obw .obi+.obi{margin-top:6px}#obw .obi.hi b{text-decoration:underline}#obw .obdn .oblift{display:inline-flex;width:22px;height:22px;font-style:normal;color:#111}
 
 
+.rsvb{display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--box2);border-radius:8px;padding:32px}.rsvb h2{font-size:28px;margin:0}.rsvb p{margin:12px 0 0}.rsvb .btns{margin:0;flex:none}
 </style>
 </head>
 <body>
@@ -669,8 +670,10 @@ body.uxon .inv{display:inline-block}
 
 
 <section class="band"><div class="wrap">
- <h2>Готові обрати дату?</h2>
- <div class="btns"><a class="btn" href="#book">Забронювати місце</a></div>
+ <div class="rsvb">
+  <div><h2>Не готові вирішити зараз?</h2><p>Зарезервуйте каюту на 72 години без оплати.<br>Заброньованою вона стане після оплати депозиту.</p></div>
+  <div class="btns"><a class="btn ghost" href="#book">Зарезервувати на 72 години</a><a class="btn" href="#book">Забронювати каюту</a></div>
+ </div>
 </div></section>
 <footer class="band ftr"><div class="wrap">
  <div class="ftr-g">
@@ -692,7 +695,7 @@ body.uxon .inv{display:inline-block}
   <div>
    <p style="margin:0 0 4px"><a href="#top" class="sm">← На сторінку експедиції</a></p>
    <h1 style="font-size:clamp(28px,3vw,40px);margin:0 0 6px">Закріпити каюту за 20%</h1>
-   <p style="margin:0 0 12px">Сьогодні Ви платите лише депозит. Не готові платити — зарезервуйте каюту на 24 години без оплати.</p>
+   <p style="margin:0 0 12px">Сьогодні Ви платите лише депозит. Не готові платити — зарезервуйте каюту на 72 години без оплати.</p>
    <ol class="steps" id="steps" style="margin:0"></ol>
   </div>
   <div class="btns" id="topnav" style="margin:0"></div>
@@ -882,7 +885,7 @@ const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 const okTel=v=>/^\+\d[\d\s()-]{8,}$/.test(v.trim());
 const mark=(inp,ok)=>{inp.closest('.f').classList.toggle('invalid',!ok);return ok};
 $('#sendbtn').addEventListener('click',()=>{const h=$('#sendbox').hidden;$('#sendbox').hidden=!h;$('#sendbtn').setAttribute('aria-expanded',h)});
-$('#sendgo').addEventListener('click',e=>{e.preventDefault();const m=$('#s-mail');if(!mark(m,okMail(m.value)))return m.focus();$('#sendbox').hidden=true;const p=$('#sentmsg');p.hidden=false;p.textContent=`Розрахунок надіслано на ${m.value.trim()}. Каюту він не резервує — для резерву на 24 години перейдіть до бронювання.`});
+$('#sendgo').addEventListener('click',e=>{e.preventDefault();const m=$('#s-mail');if(!mark(m,okMail(m.value)))return m.focus();$('#sendbox').hidden=true;const p=$('#sentmsg');p.hidden=false;p.textContent=`Розрахунок надіслано на ${m.value.trim()}. Каюту він не резервує — для резерву на 72 години перейдіть до бронювання.`});
 $('#askform').addEventListener('submit',e=>{e.preventDefault();const n=$('#a-name'),c=$('#a-contact');const a=mark(n,n.value.trim()!==''),b=mark(c,okMail(c.value)||okTel(c.value));if(!a)return n.focus();if(!b)return c.focus();$('#askform').hidden=true;const p=$('#askok');p.hidden=false;p.textContent=`Дякуємо, ${n.value.trim()}. Відповімо Вам протягом доби.`});
 
 /* ---- FAQ ---- */
@@ -949,7 +952,7 @@ const drawStep=()=>{$('#steps').innerHTML=STEPS.map((s,i)=>`<li class="${i+1===s
  applyWant();if(step===3){if(famPlan()&&!famPicked())bDeck=3;bDeck=picks.length?Math.floor(picks[0]/100):bDeck;drawCats()}
  if(step===4)drawCalc();if(step===6){drawCalc();const d=curV().d,c=[...new Set(picks.map(n=>CATS[catOf(n)-1].n))].join(' і ');
   $('#sum').innerHTML=`<b>${esc(curV().t)}, ${d}</b> · ${curG()==='ua'?'українська група':'міжнародна група'} · ${esc(c)} · ${gN} ${pl(gN,'людина','людини','людей')} · ${pl(picks.length,'каюта','каюти','каюти')} ${picks.join(', ')}${odd()&&!famPicked()?(oddMode()==='single'?' · одномісне розміщення':' · ще одну людину додасте пізніше'):''}<br><span class="sm">${esc($('#b-name').value)} ${esc($('#b-last').value)} · ${esc($('#b-mail').value)}</span>`}
- $('#topnav').innerHTML=(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')+(step<6?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:'');$('#nav').hidden=step<6&&!matchMedia('(max-width:700px)').matches;$('#nav').innerHTML=(step<6?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:`<button class="btn" type="button" data-a="pay">Сплатити депозит ${fmt(calc().dep)}</button><button class="btn ghost" type="button" data-a="hold">Зарезервувати на 24 години без оплати</button>`)+(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')};
+ $('#topnav').innerHTML=(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')+(step<6?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:'');$('#nav').hidden=step<6&&!matchMedia('(max-width:700px)').matches;$('#nav').innerHTML=(step<6?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:`<button class="btn" type="button" data-a="pay">Сплатити депозит ${fmt(calc().dep)}</button><button class="btn ghost" type="button" data-a="hold">Зарезервувати на 72 години без оплати</button>`)+(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')};
 const validContacts=()=>{const n=$('#b-name'),l=$('#b-last'),m=$('#b-mail'),t=$('#b-tel');const r=[mark(n,n.value.trim()!==''),mark(l,l.value.trim()!==''),mark(m,okMail(m.value)),mark(t,okTel(t.value))];
  $$('[data-gx],[data-cz]').forEach(x=>r.push(mark(x,x.value.trim()!=='')));$$('[data-cz]').forEach(c=>{if(/^(росія|рф|russia|россия|российская федерация|russian federation)$/i.test(c.value.trim())){const e=c.closest('.f');e.classList.add('invalid');e.querySelector('.err').textContent='На жаль, ми не продаємо місця громадянам рф.';r.push(false)}});
  const bad=$('#bf .invalid input');if(bad)bad.focus();return r.every(Boolean)};
@@ -975,11 +978,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-pickcat]')
 let demo=new URLSearchParams(location.search).get('state')||'';
 
 const stMail=()=>($('#b-mail').value.trim()||'вашу пошту');
-const until=()=>{const t=new Date(Date.now()+864e5);return t.toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Kyiv'})+' за Києвом'};
+const until=()=>{const t=new Date(Date.now()+3*864e5);return t.toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Kyiv'})+' за Києвом'};
 const STATES={
- payfail:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">Оплата не пройшла</h1><p>Банк відхилив оплату, ми нічого не списали. Каюта лишається за Вами ще 15 хвилин.</p><div class="btns"><a class="btn" href="#book">Спробувати ще раз</a><a class="btn ghost" href="#reserved">Зарезервувати на 24 години</a><a class="btn link" href="#ask">Написати нам</a></div>`,
+ payfail:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">Оплата не пройшла</h1><p>Банк відхилив оплату, ми нічого не списали. Каюта лишається за Вами ще 15 хвилин.</p><div class="btns"><a class="btn" href="#book">Спробувати ще раз</a><a class="btn ghost" href="#reserved">Зарезервувати на 72 години</a><a class="btn link" href="#ask">Написати нам</a></div>`,
  soldout:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">У категорії «Комфорт» вільних кают не лишилось</h1><p>В українській групі ще вільно: «Стандарт» від 9 900 $ або «Комфорт» на березневому рейсі.</p><div class="btns"><a class="btn" href="#book">Обрати іншу каюту</a><a class="btn ghost" href="#ask">Написати, якщо місце звільниться</a></div>`,
- expired:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">24 години минули, каюта повернулась у продаж</h1><p>Вона ще вільна — можна закріпити її зараз.</p><div class="btns"><a class="btn" href="#book">Сплатити депозит ${fmt(calc().dep)}</a></div>`,
+ expired:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">72 години минули, каюта повернулась у продаж</h1><p>Вона ще вільна — можна закріпити її зараз.</p><div class="btns"><a class="btn" href="#book">Сплатити депозит ${fmt(calc().dep)}</a></div>`,
  thanks:()=>{const v=curV(),r=calc();return `<h1 style="font-size:clamp(28px,3vw,40px)">Каюта Ваша. Ви їдете в Антарктиду:<br>${v.d}</h1><ol class="clean"><li>Договір і квитанція вже на ${esc(stMail())}.</li><li>Протягом тижня ми напишемо Вам і допоможемо обрати маршрут до Ушуаї.</li><li>Решту ${fmt(r.rest)} сплачуєте до ${v.pay} — нагадаємо листом за два тижні.</li></ol><div class="btns"><a class="btn" href="#top">Поділитися з тим, хто їде з Вами</a><a class="btn ghost" href="#book" data-again>Забронювати ще для своїх на цей рейс</a></div><p class="sm">Їде більше 4 людей? Перешліть цю кнопку друзям: рейс і група вже будуть обрані, лишиться вказати кількість людей і обрати каюти. Ця ж кнопка є в листі-підтвердженні.</p>`},
  reserved:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">Каюту зарезервовано до ${until()}</h1><p>Посилання на оплату — у листі на ${esc(stMail())}. Не встигнете — каюта повернеться в продаж, з Вас нічого не спишемо.</p><div class="btns"><a class="btn" href="#book">Сплатити депозит ${fmt(calc().dep)}</a></div>`
 };
