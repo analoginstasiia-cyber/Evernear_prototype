@@ -332,7 +332,7 @@ body.uxon .inv{display:inline-block}
 #bf:has(fieldset[data-s="5"]:not([hidden])){max-width:none;display:grid;grid-template-rows:auto auto 1fr;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;align-items:start}
 #bf:has(fieldset[data-s="5"]:not([hidden]))>#wantbar{grid-column:1/-1}
 #bf fieldset[data-s="5"]{grid-column:1/7;grid-row:2/span 2}#bf fieldset[data-s="6"]{grid-column:8/13;grid-row:2}#bf:has(fieldset[data-s="5"]:not([hidden]))>#nav{grid-column:8/13;grid-row:3;margin-top:0}
-#bf fieldset[data-s="5"] input{min-height:42px;padding:8px 12px}#bf fieldset[data-s="5"] label{font-size:14px;margin:0 0 4px}#bf fieldset[data-s="5"] .f{margin-bottom:8px}#bf fieldset[data-s="5"] .rfn{line-height:1.4}#bf fieldset[data-s="5"] .gsw{min-height:36px}
+#bf fieldset[data-s="5"] input{min-height:42px;padding:8px 12px}#bf fieldset[data-s="5"] label{font-size:14px;margin:0 0 4px}#bf fieldset[data-s="5"] .f{margin-bottom:8px}#bf fieldset[data-s="5"] .rfn{line-height:1.35}#bf fieldset[data-s="5"] .gsw{min-height:0}#bf .gnav button{width:32px;height:32px;font-size:18px}#bf fieldset[data-s="5"] select{min-height:42px;padding:8px 12px}#bf .czo{margin-top:6px}
 #bf fieldset[data-s="6"]{font-size:15px}#bf fieldset[data-s="6"] .summary{margin-top:0;padding:12px 16px}#bf fieldset[data-s="6"] p{margin:8px 0}#bf fieldset[data-s="6"] .opt{padding:8px 12px;margin:8px 0}
 #bf .gsw{display:flex;align-items:center;justify-content:space-between;margin:0 0 2px}#bf .gsw b{font-size:17px}
 #bf .gnav{display:flex;gap:8px}#bf .gnav button{width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:20px;line-height:1;cursor:pointer}#bf .gnav button:disabled{opacity:.35;cursor:default}
@@ -781,7 +781,7 @@ body.uxon .inv{display:inline-block}
   </fieldset>
   <fieldset data-s="5" style="border:0;padding:0;margin:0" hidden>
    <div class="gsw"><b id="gtitle">Гість 1</b><span class="gnav" id="gnav"><button type="button" data-gp="-1" aria-label="Попередній гість">‹</button><button type="button" data-gp="1" aria-label="Наступний гість">›</button></span></div>
-   <p class="sm" id="gnote" style="margin:0 0 6px">З цією людиною ми зв'язуємося щодо броні.</p>
+   <p class="sm" id="gnote" style="margin:-4px 0 6px">З цією людиною ми зв'язуємося щодо броні.</p>
    <div class="gpan" data-gi="1">
    <div class="grid2" style="gap:0 16px">
     <div class="f"><label for="b-name">Ім'я</label><input type="text" id="b-name" autocomplete="given-name"><div class="err">Вкажіть ім'я, так до Вас звертатимемося.</div></div>
@@ -790,9 +790,9 @@ body.uxon .inv{display:inline-block}
    <div class="grid2" style="gap:0 16px">
    <div class="f"><label for="b-mail">Електронна пошта</label><input type="email" id="b-mail" autocomplete="email"><div class="err">Схоже, в адресі помилка. Приклад: name@gmail.com</div></div>
    <div class="f"><label for="b-tel">Телефон (для зв'язку)</label><input type="tel" id="b-tel" autocomplete="tel" placeholder="+380 67 123 45 67"><div class="err">Вкажіть номер з кодом країни, наприклад +380 67 123 45 67</div></div></div>
-   <div class="f"><label for="b-cit">Громадянство (як у паспорті)</label><input type="text" id="b-cit" list="countries" data-cz><div class="err">Вкажіть громадянство — воно потрібне для списку пасажирів.</div></div>
+   <div class="f"><label for="b-cit">Громадянство (як у паспорті)</label><select id="b-cit" data-cz class="czsel"><option value="">Оберіть країну</option><option>Україна</option><option>Польща</option><option>Німеччина</option><option>Чехія</option><option>Італія</option><option>Іспанія</option><option>Велика Британія</option><option>США</option><option>Канада</option><option>Аргентина</option><option>Грузія</option><option value="other">Інша країна</option></select><input type="text" id="b-cit-o" class="czo" placeholder="Вкажіть країну" data-cz2 hidden><div class="err">Вкажіть громадянство — воно потрібне для списку пасажирів.</div></div>
    </div><div id="gmore"></div>
-   <p class="sm rfn" style="margin:-4px 0 6px">Місця на рейсах EVERNEAR не продаються громадянам рф. <a href="#faq-policy" data-openfaq>Чому</a><br>Якщо серед гостей буде громадянин рф, бронь скасуємо. Якщо депозит уже сплачено, повернемо його повністю.</p>
+   <p class="sm rfn" style="margin:-6px 0 8px">Місця на рейсах EVERNEAR не продаються громадянам рф. <a href="#faq-policy" data-openfaq>Чому</a><br>Якщо серед гостей буде громадянин рф, бронь скасуємо. Якщо депозит уже сплачено, повернемо його повністю.</p>
    <div class="f"><label for="b-note">Побажання для всієї броні (необов'язково)</label><textarea id="b-note" rows="1" placeholder="Харчування й алергії, здоров'я, день народження чи річниця в поїздці, інше"></textarea></div>
    <datalist id="countries"><option>Україна</option><option>Польща</option><option>Німеччина</option><option>Чехія</option><option>Італія</option><option>Іспанія</option><option>Велика Британія</option><option>США</option><option>Канада</option><option>Аргентина</option><option>Грузія</option></datalist>
    <div id="gextra"></div>
@@ -990,7 +990,7 @@ const drawStep=()=>{$('#steps').innerHTML=STEPS.map((s,i)=>`<li class="${i+1===s
   $('#sum').innerHTML=`<b>${esc(curV().t)}, ${d}</b>${curV().g==='ua'?' · українська група':' · міжнародна група'} <br>${picks.length?picks.map(n=>`Каюта ${CATS[catOf(n)-1].n} № ${n}`).join(', '):'Каюта '+esc(c)} · ${gN} ${pl(gN,'гість','гості','гостей')}${odd()&&!famPicked()?(oddMode()==='single'?' · окрема каюта для однієї людини':oddMode()==='share'?' · з гостем групи тієї ж статі':' · ще одну людину додасте пізніше'):''}`}
  $('#topnav').innerHTML=(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')+(step<5?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:'');$('#nav').hidden=step<5&&!matchMedia('(max-width:700px)').matches;$('#nav').innerHTML=(step<5?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:`<button class="btn" type="button" data-a="book">Забронювати каюту</button>`)+(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')};
 const validContacts=()=>{const n=$('#b-name'),l=$('#b-last'),m=$('#b-mail'),t=$('#b-tel');const r=[mark(n,n.value.trim()!==''),mark(l,l.value.trim()!==''),mark(m,okMail(m.value)),mark(t,okTel(t.value))];
- $$('[data-gx],[data-cz]').forEach(x=>r.push(mark(x,x.value.trim()!=='')));$$('[data-cz],[data-cz2]').forEach(c=>{if(/^(росія|рф|russia|россия|российская федерация|russian federation)$/i.test(c.value.trim())){const e=c.closest('.f');e.classList.add('invalid');e.querySelector('.err').textContent='На жаль, ми не продаємо місця громадянам рф.';r.push(false)}});
+ $$('[data-gx],[data-cz]').forEach(x=>r.push(mark(x,x.value.trim()!==''&&!(x.value==='other'&&!x.nextElementSibling.value.trim()))));$$('[data-cz],[data-cz2]').forEach(c=>{if(/^(росія|рф|russia|россия|российская федерация|russian federation)$/i.test(c.value.trim())){const e=c.closest('.f');e.classList.add('invalid');e.querySelector('.err').textContent='На жаль, ми не продаємо місця громадянам рф.';r.push(false)}});
  const bad=$('#bf .invalid input');if(bad)bad.focus();return r.every(Boolean)};
 $('#bookview').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a||!e.target.closest('#nav,#topnav'))return;
  if(a==='back'){step--;drawStep();return}
@@ -1061,9 +1061,12 @@ const show=()=>{const n=__gN();if(gi>n)gi=n;document.querySelectorAll('#bf .gpan
  document.getElementById('gtitle').textContent=n>1?`Гість ${gi} з ${n}${gi===1?' · контактна особа':''}`:'Ваші контакти';
  document.getElementById('gnote').innerHTML=gi===1?"З цією людиною ми зв'язуємося щодо броні.":"Можна заповнити зараз або пізніше, коли ми зв'яжемося з Вами.";
  const nav=document.getElementById('gnav');nav.hidden=n<2;nav.children[0].disabled=gi<=1;nav.children[1].disabled=gi>=n};
-window.__gp=()=>{const n=__gN();for(let i=2;i<=4;i++){let p=gm.querySelector(`[data-gi="${i}"]`);if(i<=n&&!p){p=document.createElement('div');p.className='gpan';p.dataset.gi=i;p.innerHTML=`<div class="grid2" style="gap:0 16px"><div class="f"><label for="g${i}-n">Ім'я</label><input type="text" id="g${i}-n"></div><div class="f"><label for="g${i}-l">Прізвище</label><input type="text" id="g${i}-l"></div></div><div class="f"><label for="g${i}-c">Громадянство (як у паспорті)</label><input type="text" id="g${i}-c" list="countries" data-cz2><div class="err"></div></div>`;gm.appendChild(p)}if(i>n&&p)gm.removeChild(p)}show()};
+window.__gp=()=>{const n=__gN();for(let i=2;i<=4;i++){let p=gm.querySelector(`[data-gi="${i}"]`);if(i<=n&&!p){p=document.createElement('div');p.className='gpan';p.dataset.gi=i;p.innerHTML=`<div class="grid2" style="gap:0 16px"><div class="f"><label for="g${i}-n">Ім'я</label><input type="text" id="g${i}-n"></div><div class="f"><label for="g${i}-l">Прізвище</label><input type="text" id="g${i}-l"></div></div><div class="f"><label for="g${i}-c">Громадянство (як у паспорті)</label><select id="g${i}-c" class="czsel"><option value="">Оберіть країну</option><option>Україна</option><option>Польща</option><option>Німеччина</option><option>Чехія</option><option>Італія</option><option>Іспанія</option><option>Велика Британія</option><option>США</option><option>Канада</option><option>Аргентина</option><option>Грузія</option><option value="other">Інша країна</option></select><input type="text" id="g${i}-c-o" class="czo" placeholder="Вкажіть країну" data-cz2 hidden><div class="err"></div></div>`;gm.appendChild(p)}if(i>n&&p)gm.removeChild(p)}show()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gp]');if(!b)return;gi=Math.max(1,Math.min(__gN(),gi+ +b.dataset.gp));show()});
 document.addEventListener('click',e=>{if(e.target.closest('#nav [data-a=book]')){setTimeout(()=>{const bad=document.querySelector('#bf .gpan .invalid');if(bad){gi=+bad.closest('.gpan').dataset.gi;show()}},0)}});}
+</script>
+<script>
+document.addEventListener('change',e=>{if(e.target.matches('.czsel')){const o=e.target.nextElementSibling;o.hidden=e.target.value!=='other';if(!o.hidden)o.focus()}});
 </script>
 </body>
 </html>
