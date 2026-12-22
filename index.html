@@ -332,11 +332,11 @@ body.uxon .inv{display:inline-block}
 #bf:has(fieldset[data-s="5"]:not([hidden])){max-width:none;display:grid;grid-template-rows:auto auto 1fr;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;align-items:start}
 #bf:has(fieldset[data-s="5"]:not([hidden]))>#wantbar{grid-column:1/-1}
 #bf fieldset[data-s="5"]{grid-column:1/7;grid-row:2/span 2}#bf fieldset[data-s="6"]{grid-column:8/13;grid-row:2}#bf:has(fieldset[data-s="5"]:not([hidden]))>#nav{grid-column:8/13;grid-row:3;margin-top:0}
-#bf fieldset[data-s="5"] input{min-height:42px;padding:8px 12px}#bf fieldset[data-s="5"] label{font-size:14px;margin-bottom:4px}#bf fieldset[data-s="5"] .f{margin-bottom:8px}
+#bf fieldset[data-s="5"] input{min-height:42px;padding:8px 12px}#bf fieldset[data-s="5"] label{font-size:14px;margin:0 0 4px}#bf fieldset[data-s="5"] .f{margin-bottom:8px}#bf fieldset[data-s="5"] .rfn{line-height:1.4}#bf fieldset[data-s="5"] .gsw{min-height:36px}
 #bf fieldset[data-s="6"]{font-size:15px}#bf fieldset[data-s="6"] .summary{margin-top:0;padding:12px 16px}#bf fieldset[data-s="6"] p{margin:8px 0}#bf fieldset[data-s="6"] .opt{padding:8px 12px;margin:8px 0}
 #bf .gsw{display:flex;align-items:center;justify-content:space-between;margin:0 0 2px}#bf .gsw b{font-size:17px}
 #bf .gnav{display:flex;gap:8px}#bf .gnav button{width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:20px;line-height:1;cursor:pointer}#bf .gnav button:disabled{opacity:.35;cursor:default}
-#bf fieldset[data-s="5"] textarea{min-height:0;font-size:15px;padding:8px 12px;resize:vertical}
+#bf fieldset[data-s="5"] textarea{min-height:42px;height:42px;font-size:15px;padding:8px 12px;resize:vertical}
 #bf fieldset[data-s="6"] .summary{margin-bottom:8px}#bf fieldset[data-s="6"] #paysum p{margin:0 0 8px}
 </style>
 </head>
@@ -781,7 +781,7 @@ body.uxon .inv{display:inline-block}
   </fieldset>
   <fieldset data-s="5" style="border:0;padding:0;margin:0" hidden>
    <div class="gsw"><b id="gtitle">Гість 1</b><span class="gnav" id="gnav"><button type="button" data-gp="-1" aria-label="Попередній гість">‹</button><button type="button" data-gp="1" aria-label="Наступний гість">›</button></span></div>
-   <p class="sm" id="gnote" style="margin:0 0 10px">З цією людиною ми зв'язуємося щодо броні.</p>
+   <p class="sm" id="gnote" style="margin:0 0 6px">З цією людиною ми зв'язуємося щодо броні.</p>
    <div class="gpan" data-gi="1">
    <div class="grid2" style="gap:0 16px">
     <div class="f"><label for="b-name">Ім'я</label><input type="text" id="b-name" autocomplete="given-name"><div class="err">Вкажіть ім'я, так до Вас звертатимемося.</div></div>
@@ -792,8 +792,8 @@ body.uxon .inv{display:inline-block}
    <div class="f"><label for="b-tel">Телефон (для зв'язку)</label><input type="tel" id="b-tel" autocomplete="tel" placeholder="+380 67 123 45 67"><div class="err">Вкажіть номер з кодом країни, наприклад +380 67 123 45 67</div></div></div>
    <div class="f"><label for="b-cit">Громадянство (як у паспорті)</label><input type="text" id="b-cit" list="countries" data-cz><div class="err">Вкажіть громадянство — воно потрібне для списку пасажирів.</div></div>
    </div><div id="gmore"></div>
-   <p class="sm" style="margin:-2px 0 12px">Місця на рейсах EVERNEAR не продаються громадянам рф. <a href="#faq-policy" data-openfaq>Чому</a><br>Якщо серед гостей буде громадянин рф, бронь скасуємо. Якщо депозит уже сплачено, повернемо його повністю.</p>
-   <div class="f"><label for="b-note">Побажання для всієї броні (необов'язково)</label><textarea id="b-note" rows="2" placeholder="Харчування й алергії, здоров'я, день народження чи річниця в поїздці, інше"></textarea></div>
+   <p class="sm rfn" style="margin:-4px 0 6px">Місця на рейсах EVERNEAR не продаються громадянам рф. <a href="#faq-policy" data-openfaq>Чому</a><br>Якщо серед гостей буде громадянин рф, бронь скасуємо. Якщо депозит уже сплачено, повернемо його повністю.</p>
+   <div class="f"><label for="b-note">Побажання для всієї броні (необов'язково)</label><textarea id="b-note" rows="1" placeholder="Харчування й алергії, здоров'я, день народження чи річниця в поїздці, інше"></textarea></div>
    <datalist id="countries"><option>Україна</option><option>Польща</option><option>Німеччина</option><option>Чехія</option><option>Італія</option><option>Іспанія</option><option>Велика Британія</option><option>США</option><option>Канада</option><option>Аргентина</option><option>Грузія</option></datalist>
    <div id="gextra"></div>
   </fieldset>
