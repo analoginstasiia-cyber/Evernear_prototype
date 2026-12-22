@@ -336,7 +336,7 @@ body.uxon .inv{display:inline-block}
 #bf fieldset[data-s="6"]{font-size:15px}#bf fieldset[data-s="6"] .summary{margin-top:0;padding:12px 16px}#bf fieldset[data-s="6"] p{margin:8px 0}#bf fieldset[data-s="6"] .opt{padding:8px 12px;margin:8px 0}
 #bf .gsw{display:flex;align-items:center;justify-content:space-between;margin:0 0 2px}#bf .gsw b{font-size:17px}
 #bf .gnav{display:flex;gap:8px}#bf .gnav button{width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:20px;line-height:1;cursor:pointer}#bf .gnav button:disabled{opacity:.35;cursor:default}
-#bf fieldset[data-s="5"] textarea{min-height:42px;height:42px;font-size:15px;padding:8px 12px;resize:vertical}
+#bf fieldset[data-s="5"] textarea{min-height:84px;overflow:hidden;resize:none;line-height:1.4;font-size:15px;padding:8px 12px;resize:vertical}
 #bf fieldset[data-s="6"] .summary{margin-bottom:8px}#bf fieldset[data-s="6"] #paysum p{margin:0 0 8px}
 </style>
 </head>
@@ -793,7 +793,7 @@ body.uxon .inv{display:inline-block}
    <div class="f"><label for="b-cit">Громадянство (як у паспорті)</label><input type="text" id="b-cit" data-cz placeholder="Наприклад, Україна"><div class="err">Вкажіть громадянство — воно потрібне для списку пасажирів.</div></div>
    </div><div id="gmore"></div>
    <p class="sm rfn" style="margin:-6px 0 8px">Місця на рейсах EVERNEAR не продаються громадянам рф. <a href="#faq-policy" data-openfaq>Чому</a><br>Якщо серед гостей буде громадянин рф, бронь скасуємо. Якщо депозит уже сплачено, повернемо його повністю.</p>
-   <div class="f"><label for="b-note">Коментарі (побажання для всієї броні)</label><textarea id="b-note" rows="1" placeholder="Харчування й алергії, здоров'я, день народження чи річниця в поїздці, інше"></textarea></div>
+   <div class="f"><label for="b-note">Коментарі (побажання для всієї броні)</label><textarea id="b-note" rows="3" placeholder="Харчування й алергії, здоров'я, день народження чи річниця в поїздці, інше"></textarea></div>
    <datalist id="countries"><option>Україна</option><option>Польща</option><option>Німеччина</option><option>Чехія</option><option>Італія</option><option>Іспанія</option><option>Велика Британія</option><option>США</option><option>Канада</option><option>Аргентина</option><option>Грузія</option></datalist>
    <div id="gextra"></div>
   </fieldset>
@@ -1064,6 +1064,9 @@ const show=()=>{const n=__gN();if(gi>n)gi=n;document.querySelectorAll('#bf .gpan
 window.__gp=()=>{const n=__gN();for(let i=2;i<=4;i++){let p=gm.querySelector(`[data-gi="${i}"]`);if(i<=n&&!p){p=document.createElement('div');p.className='gpan';p.dataset.gi=i;p.innerHTML=`<div class="grid2" style="gap:0 16px"><div class="f"><label for="g${i}-n">Ім'я</label><input type="text" id="g${i}-n"></div><div class="f"><label for="g${i}-l">Прізвище</label><input type="text" id="g${i}-l"></div></div><div class="f"><label for="g${i}-c">Громадянство (як у паспорті)</label><input type="text" id="g${i}-c" data-cz2 placeholder="Наприклад, Україна"><div class="err"></div></div>`;gm.appendChild(p)}if(i>n&&p)gm.removeChild(p)}show()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gp]');if(!b)return;gi=Math.max(1,Math.min(__gN(),gi+ +b.dataset.gp));show()});
 document.addEventListener('click',e=>{if(e.target.closest('#nav [data-a=book]')){setTimeout(()=>{const bad=document.querySelector('#bf .gpan .invalid');if(bad){gi=+bad.closest('.gpan').dataset.gi;show()}},0)}});}
+</script>
+<script>
+{const t=document.getElementById('b-note');const fit=()=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};t.addEventListener('input',fit);}
 </script>
 </body>
 </html>
