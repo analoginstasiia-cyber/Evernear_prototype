@@ -334,6 +334,10 @@ body.uxon .inv{display:inline-block}
 #bf fieldset[data-s="5"]{grid-column:1/7;grid-row:2/span 2}#bf fieldset[data-s="6"]{grid-column:8/13;grid-row:2}#bf:has(fieldset[data-s="5"]:not([hidden]))>#nav{grid-column:8/13;grid-row:3;margin-top:0}
 #bf fieldset[data-s="5"] input{min-height:42px;padding:8px 12px}#bf fieldset[data-s="5"] label{font-size:14px;margin-bottom:4px}#bf fieldset[data-s="5"] .f{margin-bottom:8px}
 #bf fieldset[data-s="6"]{font-size:15px}#bf fieldset[data-s="6"] .summary{margin-top:0;padding:12px 16px}#bf fieldset[data-s="6"] p{margin:8px 0}#bf fieldset[data-s="6"] .opt{padding:8px 12px;margin:8px 0}
+#bf .gsw{display:flex;align-items:center;justify-content:space-between;margin:0 0 2px}#bf .gsw b{font-size:17px}
+#bf .gnav{display:flex;gap:8px}#bf .gnav button{width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:20px;line-height:1;cursor:pointer}#bf .gnav button:disabled{opacity:.35;cursor:default}
+#bf fieldset[data-s="5"] textarea{min-height:0;font-size:15px;padding:8px 12px;resize:vertical}
+#bf fieldset[data-s="6"] .summary{margin-bottom:8px}#bf fieldset[data-s="6"] #paysum p{margin:0 0 8px}
 </style>
 </head>
 <body>
@@ -776,7 +780,9 @@ body.uxon .inv{display:inline-block}
    </div>
   </fieldset>
   <fieldset data-s="5" style="border:0;padding:0;margin:0" hidden>
-   <p style="margin:0 0 4px"><b>Ваші контакти</b></p><p class="sm" style="margin:0 0 12px">Заповнює одна людина, яка бронює.<br>Дані інших гостей і побажання щодо харчування попросимо пізніше, у листі.</p>
+   <div class="gsw"><b id="gtitle">Гість 1</b><span class="gnav" id="gnav"><button type="button" data-gp="-1" aria-label="Попередній гість">‹</button><button type="button" data-gp="1" aria-label="Наступний гість">›</button></span></div>
+   <p class="sm" id="gnote" style="margin:0 0 10px">З цією людиною ми зв'язуємося щодо броні.</p>
+   <div class="gpan" data-gi="1">
    <div class="grid2" style="gap:0 16px">
     <div class="f"><label for="b-name">Ім'я</label><input type="text" id="b-name" autocomplete="given-name"><div class="err">Вкажіть ім'я, так до Вас звертатимемося.</div></div>
     <div class="f"><label for="b-last">Прізвище</label><input type="text" id="b-last" autocomplete="family-name"><div class="err">Вкажіть прізвище — воно піде в договір.</div></div>
@@ -785,7 +791,9 @@ body.uxon .inv{display:inline-block}
    <div class="f"><label for="b-mail">Електронна пошта</label><input type="email" id="b-mail" autocomplete="email"><div class="err">Схоже, в адресі помилка. Приклад: name@gmail.com</div></div>
    <div class="f"><label for="b-tel">Телефон (для зв'язку)</label><input type="tel" id="b-tel" autocomplete="tel" placeholder="+380 67 123 45 67"><div class="err">Вкажіть номер з кодом країни, наприклад +380 67 123 45 67</div></div></div>
    <div class="f"><label for="b-cit">Громадянство (як у паспорті)</label><input type="text" id="b-cit" list="countries" data-cz><div class="err">Вкажіть громадянство — воно потрібне для списку пасажирів.</div></div>
-   <p class="sm" style="margin:-4px 0 12px">Місця на рейсах EVERNEAR не продаються громадянам рф. <a href="#faq-policy" data-openfaq>Чому</a></p>
+   </div><div id="gmore"></div>
+   <p class="sm" style="margin:-2px 0 12px">Місця на рейсах EVERNEAR не продаються громадянам рф. <a href="#faq-policy" data-openfaq>Чому</a><br>Якщо серед гостей буде громадянин рф, бронь скасуємо. Якщо депозит уже сплачено, повернемо його повністю.</p>
+   <div class="f"><label for="b-note">Побажання для всієї броні (необов'язково)</label><textarea id="b-note" rows="2" placeholder="Харчування й алергії, здоров'я, день народження чи річниця в поїздці, інше"></textarea></div>
    <datalist id="countries"><option>Україна</option><option>Польща</option><option>Німеччина</option><option>Чехія</option><option>Італія</option><option>Іспанія</option><option>Велика Британія</option><option>США</option><option>Канада</option><option>Аргентина</option><option>Грузія</option></datalist>
    <div id="gextra"></div>
   </fieldset>
@@ -903,7 +911,7 @@ const syncQ=()=>OPTS.forEach(o=>{const cb=$(o[0]),lab=cb.closest('.opt');let q=l
 const drawCalc=()=>{syncQ();const r=calc();
  const rows=[...r.lines.map(l=>[`Експедиція, ${l.n?'каюта '+l.n+' · ':''}${l.c.n}${l.o>1?' × '+l.o:''}`,fmt(PR(CATS.indexOf(l.c)+1)*l.o)]),...(r.sup?[['Одномісне розміщення, +50%',fmt(r.sup)]]:[]),...r.opts.map(o=>[o[0],fmt(o[1])])];
  $('#calcout').innerHTML=rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')+`<div class="row total"><span>Разом</span><b>${fmt(r.fixed)}</b></div><p class="sm">Депозит 20% — ${fmt(r.dep)}. Не входять: переліт до Ушуаї і назад, страховка з медичною евакуацією — їх Ви купуєте окремо.</p>`;
- if($('#paysum'))$('#paysum').innerHTML=`<p>Експедиція й активності: <b>${fmt(r.fixed)}</b>. <br>Депозит <b>${fmt(r.dep)} (20%)</b> оплатите протягом 72 годин, ми допоможемо.<br>Решта ${fmt(r.rest)}: за 3 місяці до початку експедиції.</p><p class="sm">Переліт і страховку купуєте окремо.</p>`};
+ if($('#paysum'))$('#paysum').innerHTML=`<p>Загальна вартість експедиції: <b>${fmt(r.fixed)}</b></p><p>Депозит (20%): <b>${fmt(r.dep)}</b><br>Оплатіть його протягом 72 годин, і каюта та умови поїздки закріпляться за Вами. Ми допоможемо з оплатою.</p><p>Решта (80%): ${fmt(r.rest)}<br>Оплачуєте за 3 місяці до початку експедиції.</p><p class="sm">Переліт і страховку купуєте окремо.</p>`};
 OPTS.map(o=>o[0]).forEach(s=>$(s).addEventListener('change',drawCalc));
 document.addEventListener('change',e=>{if(e.target.matches('input[name=godd]'))drawCalc()});
 drawCalc();
@@ -978,11 +986,11 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-wantx]')){e.pre
 const drawStep=()=>{$('#steps').innerHTML=STEPS.map((s,i)=>`<li class="${i+1===step?'cur':i+1<step?'done':''}">${i+1}. ${s}</li>`).join('');
  $$('#bf fieldset').forEach(f=>f.hidden=!SMAP[step].includes(+f.dataset.s));
  applyWant();if(step===3){if(famPlan()&&!famPicked())bDeck=3;bDeck=picks.length?Math.floor(picks[0]/100):bDeck;drawCats()}
- if(step>=4){drawCalc();const d=curV().d,c=picks.length?[...new Set(picks.map(n=>CATS[catOf(n)-1].n))].join(' і '):viewCat?CATS[viewCat-1].n:'';
-  $('#sum').innerHTML=`<b>${esc(curV().t)}, ${d}</b>${curV().g==='ua'?' · українська група':' · міжнародна група'} · ${esc(c)} · ${gN} ${pl(gN,'людина','людини','людей')} · ${picks.length?pl(picks.length,'каюта','каюти','каюти')+' '+picks.join(', '):'номер каюти призначимо ми'}${odd()&&!famPicked()?(oddMode()==='single'?' · окрема каюта для однієї людини':oddMode()==='share'?' · з гостем групи тієї ж статі':' · ще одну людину додасте пізніше'):''}`}
+ window.__gN=()=>gN;if(step===5&&window.__gp)__gp();if(step>=4){drawCalc();const d=curV().d,c=picks.length?[...new Set(picks.map(n=>CATS[catOf(n)-1].n))].join(' і '):viewCat?CATS[viewCat-1].n:'';
+  $('#sum').innerHTML=`<b>${esc(curV().t)}, ${d}</b>${curV().g==='ua'?' · українська група':' · міжнародна група'} <br>${picks.length?picks.map(n=>`Каюта ${CATS[catOf(n)-1].n} № ${n}`).join(', '):'Каюта '+esc(c)} · ${gN} ${pl(gN,'гість','гості','гостей')}${odd()&&!famPicked()?(oddMode()==='single'?' · окрема каюта для однієї людини':oddMode()==='share'?' · з гостем групи тієї ж статі':' · ще одну людину додасте пізніше'):''}`}
  $('#topnav').innerHTML=(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')+(step<5?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:'');$('#nav').hidden=step<5&&!matchMedia('(max-width:700px)').matches;$('#nav').innerHTML=(step<5?`<button class="btn" type="button" data-a="next">Далі: ${STEPS[step].toLowerCase()}</button>`:`<button class="btn" type="button" data-a="book">Забронювати каюту</button>`)+(step>1?`<button class="btn link" type="button" data-a="back">Назад</button>`:'')};
 const validContacts=()=>{const n=$('#b-name'),l=$('#b-last'),m=$('#b-mail'),t=$('#b-tel');const r=[mark(n,n.value.trim()!==''),mark(l,l.value.trim()!==''),mark(m,okMail(m.value)),mark(t,okTel(t.value))];
- $$('[data-gx],[data-cz]').forEach(x=>r.push(mark(x,x.value.trim()!=='')));$$('[data-cz]').forEach(c=>{if(/^(росія|рф|russia|россия|российская федерация|russian federation)$/i.test(c.value.trim())){const e=c.closest('.f');e.classList.add('invalid');e.querySelector('.err').textContent='На жаль, ми не продаємо місця громадянам рф.';r.push(false)}});
+ $$('[data-gx],[data-cz]').forEach(x=>r.push(mark(x,x.value.trim()!=='')));$$('[data-cz],[data-cz2]').forEach(c=>{if(/^(росія|рф|russia|россия|российская федерация|russian federation)$/i.test(c.value.trim())){const e=c.closest('.f');e.classList.add('invalid');e.querySelector('.err').textContent='На жаль, ми не продаємо місця громадянам рф.';r.push(false)}});
  const bad=$('#bf .invalid input');if(bad)bad.focus();return r.every(Boolean)};
 $('#bookview').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a||!e.target.closest('#nav,#topnav'))return;
  if(a==='back'){step--;drawStep();return}
@@ -1047,5 +1055,15 @@ let keep=/ux/.test(location.search+location.hash);try{if(keep)sessionStorage.set
 <script>(()=>{const w=document.getElementById('xpan');if(!w)return;const ps=[...w.children];const on=p=>ps.forEach(x=>x.classList.toggle('on',x===p));ps.forEach(p=>{p.addEventListener('mouseenter',()=>on(p));p.addEventListener('focus',()=>on(p));p.addEventListener('click',()=>on(p))})})()</script><script>(()=>{const w=document.getElementById('ckw');if(!w)return;const rs=[...w.querySelectorAll('.ckr')],c=document.getElementById('ckc');const upd=()=>{const n=rs.filter(r=>r.classList.contains('ok')).length;c.textContent=n===rs.length?'Перевірено 4 з 4 · готово до відплиття':'Перевірено '+n+' з '+rs.length;c.classList.toggle('done',n===rs.length)};rs.forEach(r=>{const f=()=>{r.classList.add('ok');upd()};r.addEventListener('mouseenter',f);r.addEventListener('click',f)})})()</script><script>(()=>{const w=document.getElementById('tmw');if(!w)return;const gs=[...w.querySelectorAll('.tmg')],ds=[...w.querySelectorAll('.tmd')];const on=g=>{gs.forEach(x=>x.classList.toggle('on',x.dataset.g===g));ds.forEach(x=>x.classList.toggle('on',x.dataset.g===g))};[...gs,...ds].forEach(x=>{x.addEventListener('click',()=>{if(String(getSelection()).length)return;on(x.dataset.g)})})})()</script><script>(function(){var w=document.getElementById('obw');if(!w)return;function h(n,v){w.querySelectorAll('[data-n="'+n+'"]').forEach(function(e){e.classList.toggle('hi',v)})}
 w.querySelectorAll('[data-n]').forEach(function(e){e.addEventListener('mouseenter',function(){h(e.dataset.n,true)});e.addEventListener('mouseleave',function(){h(e.dataset.n,false)})})})();</script>
 
+<script>
+{let gi=1;const gm=document.getElementById('gmore');
+const show=()=>{const n=__gN();if(gi>n)gi=n;document.querySelectorAll('#bf .gpan').forEach(p=>p.hidden=+p.dataset.gi!==gi);
+ document.getElementById('gtitle').textContent=n>1?`Гість ${gi} з ${n}${gi===1?' · контактна особа':''}`:'Ваші контакти';
+ document.getElementById('gnote').innerHTML=gi===1?"З цією людиною ми зв'язуємося щодо броні.":"Можна заповнити зараз або пізніше, коли ми зв'яжемося з Вами.";
+ const nav=document.getElementById('gnav');nav.hidden=n<2;nav.children[0].disabled=gi<=1;nav.children[1].disabled=gi>=n};
+window.__gp=()=>{const n=__gN();for(let i=2;i<=4;i++){let p=gm.querySelector(`[data-gi="${i}"]`);if(i<=n&&!p){p=document.createElement('div');p.className='gpan';p.dataset.gi=i;p.innerHTML=`<div class="grid2" style="gap:0 16px"><div class="f"><label for="g${i}-n">Ім'я</label><input type="text" id="g${i}-n"></div><div class="f"><label for="g${i}-l">Прізвище</label><input type="text" id="g${i}-l"></div></div><div class="f"><label for="g${i}-c">Громадянство (як у паспорті)</label><input type="text" id="g${i}-c" list="countries" data-cz2><div class="err"></div></div>`;gm.appendChild(p)}if(i>n&&p)gm.removeChild(p)}show()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gp]');if(!b)return;gi=Math.max(1,Math.min(__gN(),gi+ +b.dataset.gp));show()});
+document.addEventListener('click',e=>{if(e.target.closest('#nav [data-a=book]')){setTimeout(()=>{const bad=document.querySelector('#bf .gpan .invalid');if(bad){gi=+bad.closest('.gpan').dataset.gi;show()}},0)}});}
+</script>
 </body>
 </html>
