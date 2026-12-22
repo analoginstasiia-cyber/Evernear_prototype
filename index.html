@@ -326,6 +326,9 @@ body.uxon .inv{display:inline-block}
 .bhead p{line-height:1.35}
 #bf .dtop{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}#bf .dtop .tabs{margin:0}
 #bf .cwrap .cl>p:first-child{min-height:46px;display:flex;align-items:center;margin:0 0 12px!important}#bf .cwrap .bskip{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:46px;margin:0 0 12px}#bsel{border:2px solid #111;border-radius:8px;padding:8px 16px;font-size:16px;background:#fff}#bsel b{font-size:20px}
+#bf fieldset[data-s="4"]{font-size:14px}#bf fieldset[data-s="4"] h3{font-size:18px!important}#bf fieldset[data-s="4"] .opt{padding:8px 12px;margin:6px 0;align-items:center;font-size:15px}
+#bf fieldset[data-s="4"] .calc-out .row{padding:6px 0;font-size:15px}#bf fieldset[data-s="4"] .calc-out .total{font-size:18px}
+.opt .oq{width:auto!important;flex:none;min-height:0!important;height:auto!important;margin-left:auto;font:inherit;font-size:14px;font-weight:400;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:#fff}
 </style>
 </head>
 <body>
@@ -887,10 +890,11 @@ const famPlan=()=>gN>=3&&(($('input[name=gplan]:checked')||{}).value==='fam');co
 const alloc=()=>{if(famPicked())return [[picks[0],gN]];return picks.map((n,i)=>[n,i<picks.length-1?2:gN-2*(picks.length-1)])};
 const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?b:c;
 const calc=()=>{const g=gN,x=g>1?` × ${g}`:'',lines=picks.length?alloc().map(([n,o])=>({n,o,c:CATS[catOf(n)-1]})):viewCat?(famPlan()?[{n:0,o:g,c:CATS[4]}]:[...Array(need())].map((_,i)=>({n:0,o:i<need()-1?2:g-2*(need()-1),c:CATS[viewCat-1]}))):[{n:0,o:g,c:CATS[0]}];
- const exp=lines.reduce((a,l)=>a+PR(CATS.indexOf(l.c)+1)*l.o,0),one=lines.find(l=>l.o===1&&!l.c.fam),sup=one&&oddMode()==='single'?PR(CATS.indexOf(one.c)+1)*0.5:0,c=lines[0].c,opts=OPTS.filter(o=>$(o[0]).checked).map(o=>[o[1]+x,o[2]*g]);
+ const exp=lines.reduce((a,l)=>a+PR(CATS.indexOf(l.c)+1)*l.o,0),one=lines.find(l=>l.o===1&&!l.c.fam),sup=one&&oddMode()==='single'?PR(CATS.indexOf(one.c)+1)*0.5:0,c=lines[0].c,opts=OPTS.filter(o=>$(o[0]).checked).map(o=>{const q=Math.min(g,+($(o[0]).closest('.opt').querySelector('.oq')?.value||g));return [o[1]+(q>1?' × '+q:''),o[2]*q]});
  const fixed=exp+sup+opts.reduce((a,o)=>a+o[1],0);
  return {c,g,x,exp,sup,lines,opts,fixed,dep:fixed*0.2,rest:fixed*0.8}};
-const drawCalc=()=>{const r=calc();
+const syncQ=()=>OPTS.forEach(o=>{const cb=$(o[0]),lab=cb.closest('.opt');let q=lab.querySelector('.oq');if(!q){q=document.createElement('select');q.className='oq';q.setAttribute('aria-label','Скільки гостей');q.addEventListener('change',drawCalc);q.addEventListener('click',e=>e.stopPropagation());lab.appendChild(q)}const v=+q.value||gN;if(q.options.length!==gN){q.innerHTML=[...Array(gN)].map((_,i)=>`<option value="${i+1}">для ${i+1} ${pl(i+1,'гостя','гостей','гостей')}</option>`).join('');q.value=String(q.dataset.t?Math.min(v,gN):gN);}q.dataset.t=1;q.hidden=!cb.checked||gN<2});
+const drawCalc=()=>{syncQ();const r=calc();
  const rows=[...r.lines.map(l=>[`Експедиція, ${l.n?'каюта '+l.n+' · ':''}${l.c.n}${l.o>1?' × '+l.o:''}`,fmt(PR(CATS.indexOf(l.c)+1)*l.o)]),...(r.sup?[['Одномісне розміщення, +50%',fmt(r.sup)]]:[]),...r.opts.map(o=>[o[0],fmt(o[1])])];
  $('#calcout').innerHTML=rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')+`<div class="row total"><span>Разом</span><b>${fmt(r.fixed)}</b></div><p class="sm">Депозит 20% — ${fmt(r.dep)}. Не входять: переліт до Ушуаї і назад, страховка з медичною евакуацією — їх Ви купуєте окремо.</p>`;
  if($('#paysum'))$('#paysum').innerHTML=`<p>Експедиція й активності: <b>${fmt(r.fixed)}</b>. <br>Депозит <b>${fmt(r.dep)} (20%)</b> оплатите протягом 72 годин, ми допоможемо.<br>Решта ${fmt(r.rest)}: за 3 місяці до початку експедиції.</p><p class="sm">Переліт і страховку купуєте окремо.</p>`};
