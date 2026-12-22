@@ -313,6 +313,8 @@ body.uxon .inv{display:inline-block}
 
 .rsvb{display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--box2);border-radius:8px;padding:32px}.rsvb h2{font-size:28px;margin:0}.rsvb p{margin:12px 0 0}.rsvb .btns{margin:0;flex:none}
 .vsl{font-weight:400;font-size:.85em}
+#bf .gwrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;max-width:none!important;align-items:start}#bf .gwrap .gl{grid-column:1/6}#bf .gwrap .gr{grid-column:7/13}#bf .gwrap .gr #godd>p{margin-top:0}#bf .gwrap .gr *{max-width:none!important}#bf .gwrap .gr #goddt{font-weight:700}#bf .gwrap .gr #gplan:not([hidden])+#godd>p{margin-top:16px}
+#bf:has(fieldset[data-s="2"]:not([hidden])){max-width:none}
 </style>
 </head>
 <body>
@@ -707,11 +709,13 @@ body.uxon .inv{display:inline-block}
    <div id="dates"></div>
   </fieldset>
   <fieldset data-s="2" style="border:0;padding:0;margin:0" hidden>
+   <div class="gwrap"><div class="gl">
    <p style="margin:0 0 8px"><b>Скільки людей їде?</b></p>
    <div class="gstep"><button type="button" data-gn="-1" aria-label="Менше">−</button><output id="gnum" aria-live="polite">2</output><button type="button" data-gn="1" aria-label="Більше">+</button></div>
    <p class="sm" id="gcab" style="margin:10px 0 0"></p>
-   <div id="gplan" class="gplan" hidden>
-    <p class="sm" style="margin:16px 0 4px"><b>Як розміститесь?</b></p>
+   <p class="sm" style="margin-top:16px">Пара, родина чи компанія друзів — кожні двоє займають одну каюту. Їде більше 4 людей — оформіть ще одне бронювання після цього або <a href="#ask">напишіть нам</a>, і ми підберемо каюти поруч для всіх.</p>
+  </div><div class="gr"><div id="gplan" class="gplan" hidden>
+    <p class="sm" style="margin:0 0 4px"><b>Як розміститесь?</b></p>
     <label class="opt"><input type="radio" name="gplan" value="two" checked> <span><b>Дві каюти</b> — будь-яких категорій, від 9 900 $ за людину</span></label>
     <label class="opt"><input type="radio" name="gplan" value="fam"> <span><b>Одна сімейна каюта на 3–4 людей</b> — двоспальне й двоярусне ліжко, від 8 900 $ за людину<span id="gfamnote" class="sm"></span></span></label>
    </div>
@@ -721,7 +725,7 @@ body.uxon .inv{display:inline-block}
     <label class="opt"><input type="radio" name="godd" value="share"> Поселіть мене з гостем моєї групи тієї ж статі, без доплати</label>
      <label class="opt"><input type="radio" name="godd" value="later"> Додам ще одного гостя в цю каюту пізніше — до другого платежу, за 3 місяці до початку експедиції. Якщо не додам — доплата 50%</label>
    </div>
-   <p class="sm" style="margin-top:16px">Пара, родина чи компанія друзів — кожні двоє займають одну каюту. Їде більше 4 людей — оформіть ще одне бронювання після цього або <a href="#ask">напишіть нам</a>, і ми підберемо каюти поруч для всіх.</p>
+   </div></div>
   </fieldset>
   <fieldset data-s="3" style="border:0;padding:0;margin:0" hidden>
    <div id="grpsw"><p class="sm" style="margin:0 0 6px">Група на цьому рейсі</p><div class="tabs" role="tablist"><button type="button" class="tab" data-grp="ua" aria-selected="true">Українська група</button><button type="button" class="tab" data-grp="in" aria-selected="false">Міжнародна група (англійською)</button></div><p class="sm" style="margin:6px 0 16px">Пара чи подружжя бронює одну каюту на двох у будь-якій групі — навіть якщо партнер не говорить українською.</p></div>
