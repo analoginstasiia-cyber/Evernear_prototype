@@ -524,9 +524,10 @@ section[id] .wrap>:last-child,section[id] .wrap>:last-child>:last-child{margin-b
 #prog .rday p,#prog .rday li{font-size:14px!important;line-height:1.35!important}
 #prog .rday h3{margin-bottom:6px!important}
 #vessel .vspecs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px 16px!important}
-#vessel .vspecs div{display:block!important;line-height:1.3}
-#vessel .vspecs dt{display:inline;margin-right:6px}
-#vessel .vspecs dd{display:inline}
+#vessel .vspecs div{display:block!important}
+#vessel .vspecs dt{display:block;line-height:1.1!important}
+#vessel .vspecs dd{display:block;line-height:1.25!important;margin-top:2px!important}
+#vessel .vspecs div:nth-child(1){order:1}#vessel .vspecs div:nth-child(3){order:2}#vessel .vspecs div:nth-child(4){order:3}#vessel .vspecs div:nth-child(2){order:4}
 #vessel .vspecs dt{font-size:18px!important}
 #vessel .vspecs dd{margin:0!important;font-size:13px}
 #shipview .vspecs div{display:block!important}
@@ -561,6 +562,28 @@ body{line-height:1.3}
 p,li,dd,dt,label,blockquote,.sm,.planb,.fact .fl,.fact .fq,.gdt,.tnote,.tsub,.ab-sub,.caption,.day,#faqlist span,#faqlist p{line-height:1.3!important}
 h1,h2{line-height:1.15!important}
 h3,h4{line-height:1.2!important}
+}
+.obl2{display:none}
+@media(max-width:600px){
+#obw .obl{display:none!important}
+#obw .obl2{display:block;margin-top:16px;font-size:14px;line-height:1.3}
+#obw .obl2 .obr{grid-template-columns:64px 1fr;gap:8px}
+#obw .oblg{list-style:none;margin:0;padding:0}
+#obw .oblg li{display:grid;grid-template-columns:24px 1fr;gap:8px;margin:0}
+#obw .oblg li+li{margin-top:6px}
+#obw .obnum{width:22px;height:22px;border-radius:50%;border:1px solid #111;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
+#obw .obsin .obz[data-m]{font-size:0!important;justify-content:center;padding:0!important}
+#obw .obsin .obz[data-m]::before{content:attr(data-m);font-size:12px;font-weight:600}
+#obw .obd{min-height:36px!important}
+#obw .obh{min-height:40px!important}
+#obw .obcrew{min-height:30px!important}
+#obw .obd .obz[style*="118px"]{flex:1 1 0!important}
+}
+@media(max-width:600px){
+.path.p3 li::after{display:block!important;content:"";position:absolute;left:10.5px;top:26px;bottom:-10px;right:auto;width:1px;height:auto;background:var(--line)}
+.path.p3 li:last-child::after{display:none!important}
+#tmw .tmg::after{content:'↓'}
+#tmw .tmg.on::after{content:''}
 }
 </style>
 <script>/* libphonenumber-js (mobile metadata), MIT */
@@ -1306,5 +1329,9 @@ const a=pts.querySelector('.pt.act .dot')||pts.querySelector('.pt .dot');if(!a)r
 const asp=r.width/r.height,vw=440,vh=vw/asp,cx=+a.getAttribute('cx'),cy=+a.getAttribute('cy');
 const x=Math.max(0,Math.min(660-vw,cx-vw/2)),y=Math.max(0,Math.min(732-vh,cy-vh/2));sv.setAttribute('viewBox',`${x} ${y} ${vw} ${vh}`);sv.setAttribute('preserveAspectRatio','xMidYMid slice')};
 new MutationObserver(fit).observe(pts,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});addEventListener('resize',fit);mq.addEventListener('change',fit);setTimeout(fit,50)})()</script>
+<script>(()=>{const w=document.getElementById('obw');if(!w)return;const desc={};w.querySelectorAll('.obl .obi[data-n]').forEach(i=>{const b=i.querySelector('b');desc[i.dataset.n]=i.innerHTML.split('<br>')[1]||''});
+let k=0;const out=[];w.querySelectorAll('.obsin>.obd').forEach(d=>{const deck=d.querySelector(':scope>b').textContent.trim();const items=[];d.querySelectorAll(':scope>.obz').forEach(z=>{if(z.classList.contains('oblift'))return;k++;z.dataset.m=k;const name=z.textContent.trim();const ds=z.dataset.n?desc[z.dataset.n]:'';items.push(`<li><span class="obnum">${k}</span><span><b>${name}</b>${ds?'<br>'+ds:''}</span></li>`)});out.push(`<div class="obr"><span class="obdn">Палуба ${deck}</span><ul class="oblg">${items.join('')}</ul></div>`)});
+out.push(`<div class="obr"><span class="obdn"><i class="obz oblift">↕</i></span><ul class="oblg"><li><span></span><span><b>Ліфт і сходи</b>${desc[9]?'<br>'+desc[9]:''}</span></li></ul></div>`);
+const L=document.createElement('div');L.className='obl2';L.innerHTML=out.join('');w.appendChild(L)})()</script>
 </body>
 </html>
