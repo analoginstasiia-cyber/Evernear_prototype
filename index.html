@@ -698,7 +698,7 @@ body.uxon .inv{display:inline-block}
   <div>
    <p style="margin:0 0 4px"><a href="#top" class="sm">← На сторінку експедиції</a></p>
    <h1 style="font-size:clamp(28px,3vw,40px);margin:0 0 6px">Забронювати каюту</h1>
-   <p style="margin:0 0 12px">Бронь діє 72 години і нічого не коштує.<br>Посилання на оплату депозиту 20% надішлемо в листі.</p>
+   <p style="margin:0 0 12px">Бронь діє 72 години і нічого не коштує.<br>Ми зв'яжемося з Вами, відповімо на питання й допоможемо оплатити депозит 20%.</p>
    <ol class="steps" id="steps" style="margin:0"></ol>
   </div>
   <div class="btns" id="topnav" style="margin:0"></div>
@@ -881,7 +881,7 @@ const calc=()=>{const g=gN,x=g>1?` × ${g}`:'',lines=picks.length?alloc().map(([
 const drawCalc=()=>{const r=calc();
  const rows=[...r.lines.map(l=>[`Експедиція, ${l.n?'каюта '+l.n+' · ':''}${l.c.n}${l.o>1?' × '+l.o:''}`,fmt(PR(CATS.indexOf(l.c)+1)*l.o)]),...(r.sup?[['Одномісне розміщення, +50%',fmt(r.sup)]]:[]),...r.opts.map(o=>[o[0],fmt(o[1])])];
  $('#calcout').innerHTML=rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')+`<div class="row total"><span>Разом</span><b>${fmt(r.fixed)}</b></div><p class="sm">Депозит 20% — ${fmt(r.dep)}. Не входять: переліт до Ушуаї і назад, страховка з медичною евакуацією — їх Ви купуєте окремо.</p>`;
- if($('#paysum'))$('#paysum').innerHTML=`<p>Експедиція й активності: <b>${fmt(r.fixed)}</b>. <br>Депозит <b>${fmt(r.dep)} (20%)</b> оплатите за посиланням з листа протягом 72 годин.<br>Решта ${fmt(r.rest)}: за 3 місяці до початку експедиції.</p><p class="sm">Переліт і страховку купуєте окремо.</p>`};
+ if($('#paysum'))$('#paysum').innerHTML=`<p>Експедиція й активності: <b>${fmt(r.fixed)}</b>. <br>Депозит <b>${fmt(r.dep)} (20%)</b> оплатите протягом 72 годин, ми допоможемо.<br>Решта ${fmt(r.rest)}: за 3 місяці до початку експедиції.</p><p class="sm">Переліт і страховку купуєте окремо.</p>`};
 OPTS.map(o=>o[0]).forEach(s=>$(s).addEventListener('change',drawCalc));
 document.addEventListener('change',e=>{if(e.target.matches('input[name=godd]'))drawCalc()});
 drawCalc();
@@ -990,7 +990,7 @@ const STATES={
  soldout:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">У категорії «Комфорт» вільних кают не лишилось</h1><p>В українській групі ще вільно: «Стандарт» від 9 900 $ або «Комфорт» на березневому рейсі.</p><div class="btns"><a class="btn" href="#book">Обрати іншу каюту</a><a class="btn ghost" href="#ask">Написати, якщо місце звільниться</a></div>`,
  expired:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">72 години минули, каюта повернулась у продаж</h1><p>Вона ще вільна — можна закріпити її зараз.</p><div class="btns"><a class="btn" href="#book">Сплатити депозит ${fmt(calc().dep)}</a></div>`,
  thanks:()=>{const v=curV(),r=calc();return `<h1 style="font-size:clamp(28px,3vw,40px)">Каюта Ваша. Ви їдете в Антарктиду:<br>${v.d}</h1><ol class="clean"><li>Договір і квитанція вже на ${esc(stMail())}.</li><li>Протягом тижня ми напишемо Вам і допоможемо обрати маршрут до Ушуаї.</li><li>Решту ${fmt(r.rest)} сплачуєте до ${v.pay} — нагадаємо листом за два тижні.</li></ol><div class="btns"><a class="btn" href="#top">Поділитися з тим, хто їде з Вами</a><a class="btn ghost" href="#book" data-again>Забронювати ще для своїх на цей рейс</a></div><p class="sm">Їде більше 4 людей? Перешліть цю кнопку друзям: рейс і група вже будуть обрані, лишиться вказати кількість людей і обрати каюти. Ця ж кнопка є в листі-підтвердженні.</p>`},
- reserved:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">Каюту заброньовано до ${until()}</h1><p>Посилання на оплату — у листі на ${esc(stMail())}. Не встигнете — каюта повернеться в продаж, з Вас нічого не спишемо.</p>`
+ reserved:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">Каюту заброньовано до ${until()}</h1><p>Ми зв'яжемося з Вами, відповімо на питання й допоможемо оплатити депозит.<br>Копію броні надіслали на ${esc(stMail())}.<br>Якщо не встигнете оплатити, каюта повернеться в продаж, з Вас нічого не спишемо.</p>`
 };
 
 /* ---- роутинг: #book, демо-стани, #ux; на Vercel також ?ux=1&state=… ---- */
