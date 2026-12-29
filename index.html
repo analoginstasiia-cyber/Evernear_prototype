@@ -605,6 +605,8 @@ h3,h4{line-height:1.2!important}
 @media(max-width:600px){
 .rmapw .pt text{font-size:48px!important;paint-order:stroke;stroke:#f2f2f0;stroke-width:12px;stroke-linejoin:round}
 .rmapw .pt.act text{font-size:60px!important}
+.rmapw .pt text.l0{text-anchor:end;transform:translate(-14px,0)}
+.rmapw .pt text.l1{transform:translate(12px,-10px)}
 .rmapw .pt .dot{r:16;stroke-width:5}
 .rmapw .pt.act .dot{r:22}
 .rmapw .pt.act .ring{r:40;stroke-width:7}
@@ -743,7 +745,7 @@ fieldset[data-s="4"] .opt .oq{flex-basis:100%;margin:6px 0 0 36px!important;max-
 <section class="band" id="extras"><div class="wrap">
  
  <h2>Що пропонуємо додатково</h2>
- <p>Додаєте під час бронювання і одразу бачите повну ціну поїздки.<br>На борту доплачувати не потрібно. Місць на кожну активність обмежено.</p>
+ <p>Додаєте під час бронювання і одразу бачите повну ціну поїздки.<br>На борту доплачувати не потрібно. Місць на кожну активність обмежено.<br>Якщо через погоду не відбудеться жоден вихід, повернемо вартість активності повністю.</p>
  <div class="xgrid" id="xgrid"><div class="card xcard"><div class="ph">Фото · Каякінг</div><div class="xbox"><b>Каякінг</b><p class="sm">Каяк на висадках упродовж рейсу.<br>З гідом-каякером і зодіаком поруч.<br>Без досвіду, від 16 років.</p><p class="xprice"><b>690 $</b> <span class="sm">на особу за рейс</span></p></div></div><div class="card xcard"><div class="ph">Фото · Снорклінг</div><div class="xbox"><b>Снорклінг</b><p class="sm">Пірнання з маскою в сухому гідрокостюмі під наглядом інструктора: лід і життя під водою зблизька.</p><p class="xprice"><b>490 $</b> <span class="sm">на особу за рейс</span></p></div></div><div class="card xcard"><div class="ph">Фото · Ходьба на снігоступах</div><div class="xbox"><b>Ходьба на снігоступах</b><p class="sm">Прогулянка засніженими схилами туди, куди у звичайному взутті не дійти.</p><p class="xprice"><b>150 $</b> <span class="sm">на особу за рейс</span></p></div></div><div class="card xcard"><div class="ph">Фото · Ніч на березі Антарктиди</div><div class="xbox"><b>Ніч на березі Антарктиди</b><p class="sm">Ночівля просто неба: після вечері на берег, сон у теплому спальнику на снігу, вранці назад на корабель.</p><p class="xprice"><b>250 $</b> <span class="sm">на особу за рейс</span></p></div></div></div>
 </div></section>
 
@@ -858,11 +860,13 @@ fieldset[data-s="4"] .opt .oq{flex-basis:100%;margin:6px 0 0 36px!important;max-
  <h2>Умови оплати й скасування</h2>
  <p class="tsub">Тут усе, що в договорі стосується грошей. Без дрібного шрифту.</p>
  <h3 class="th3">Оплата у два етапи</h3>
- <div class="tpay"><div class="tst tdark"><b>20%</b><span>депозит під час бронювання,<br>від вартості експедиції й обраних активностей</span></div><div class="tst"><b>80%</b><span>за 3 місяці до початку експедиції</span></div><p class="tnote">Бронюєте пізніше ніж за 3 місяці?<br>Оплачуєте всю суму одразу.<br>Початок експедиції — день посадки на судно в Ушуаї.</p></div>
+ <div class="tpay"><div class="tst tdark"><b>20%</b><span>депозит під час бронювання,<br>від вартості експедиції й обраних активностей</span></div><div class="tst"><b>80%</b><span>за 3 місяці до початку експедиції</span></div><p class="tnote">Ціна фіксується в день бронювання, без доплат і зборів потім.<br>Бронюєте пізніше ніж за 3 місяці?<br>Оплачуєте всю суму одразу.<br>Початок експедиції — день посадки на судно в Ушуаї.</p></div>
  <h3 class="th3">Якщо скасовуєте Ви</h3>
  <div class="tcx"><div class="tc tok"><i>більше ніж за 6 місяців</i><b>Депозит повертаємо</b><span>повністю</span></div><div class="tc"><i>менше ніж за 6 місяців</i><b>Депозит не повертаємо</b><span>але поїздку можна перенести</span></div><div class="tc"><i>менше ніж за 3 місяці</i><b>Сплачене не повертаємо</b><span>але поїздку можна перенести</span></div></div>
  <h3 class="th3">Якщо переносите поїздку</h3>
  <div class="tcx"><div class="tc"><i>коли</i><b>1 раз протягом сезону</b><span>у будь-який момент до початку експедиції,<br>без доплат і повернень</span></div><div class="tc"><i>куди</i><b>На іншу дату</b><span>якщо є вільні місця</span></div><div class="tc"><i>група</i><b>Українська або міжнародна</b><span>каюта тієї ж категорії</span></div></div>
+ <h3 class="th3">Якщо втрутилась погода</h3>
+ <div class="tcx"><div class="tc"><i>висадки</i><b>Не компенсуємо</b><span>місця й кількість висадок щодня<br>обирають капітан і керівник експедиції</span></div><div class="tc tok"><i>активність: жодного виходу</i><b>Повертаємо повністю</b><span>вартість активності</span></div><div class="tc"><i>активність: хоча б один вихід</i><b>Не повертаємо</b><span>вартість активності</span></div></div>
  <h3 class="th3">Якщо обрана каюта недоступна з технічних причин</h3>
  <div class="tcx"><div class="tc"><i>пропонуємо</i><b>Тієї ж категорії</b><span>рівноцінна заміна</span></div><div class="tc"><i>або</i><b>Вищої категорії</b><span>без доплати</span></div><div class="tc"><i>або</i><b>Нижчої категорії</b><span>лише з Вашої згоди й з поверненням різниці</span></div></div>
 </div></section>
@@ -870,7 +874,7 @@ fieldset[data-s="4"] .opt .oq{flex-basis:100%;margin:6px 0 0 36px!important;max-
 <section class="band" id="booking"><div class="wrap">
  
  <div class="bkban">
-  <span class="bkph">Фото на весь банер: група на зодіаку біля льоду</span>
+  <span class="bkph">Фото · група на зодіаку біля льоду</span>
   <div class="bkin"><h2 class="bkh">Антарктида буває раз у житті</h2><p class="bksub">Після неї зима вдома виглядатиме інакше</p>
   <div class="btns"><a class="btn" href="#book">Забронювати каюту</a></div></div>
  </div>
@@ -893,7 +897,7 @@ fieldset[data-s="4"] .opt .oq{flex-basis:100%;margin:6px 0 0 36px!important;max-
 
 <dialog id="askdlg" aria-labelledby="askttl">
  <div class="adlg">
-  <div class="ph adph">Фото: група на березі або в зодіаку<br>(без пінгвінів — за ТЗ)</div>
+  <div class="ph adph">Фото · група на березі або в зодіаку</div>
   <div class="adform">
    <button class="adx" type="button" aria-label="Закрити" data-askclose>✕</button>
    <h2 id="askttl">Поставте питання команді</h2>
@@ -1146,7 +1150,7 @@ const rNb=t=>t.replace(/ (\S+)$/,'\u00a0$1');const RP=[[159,34],[196,41],[263,19
 $('#prog').innerHTML=DAYS.map(d=>`<article class="rday" aria-label="День ${d[0]}"><h3>День ${d[0]} — ${esc(d[1])}</h3>${d[5]?`<span class="hotel">${esc(d[5])}</span>`:''}${d[2].split('\n').flatMap(t=>t.split(/(?<=[.!?])\s+(?=[А-ЯІЇЄҐA-Z])/)).map(t=>`<p>${esc(rNb(t))}</p>`).join('')}<div class="planb pb sm"><b>План Б</b> (якщо щось піде не так):${d[3].length>1?`<ul>${d[3].map(x=>`<li>${esc(rNb(x))}</li>`).join('')}</ul>`:' '+esc(rNb(d[3][0]))}</div><div class="pics${d[4]===1?' one':''}">${Array.from({length:d[4]},(_,i)=>`<div class="ph">Фото: ${esc(d[6]?d[6][i]:d[1])}</div>`).join('')}</div></article>`).join('');
 $('#rbar').innerHTML=DAYS.map(d=>`<button type="button" role="tab" aria-label="День ${d[0]}"></button>`).join('');
 const rpl=ix=>ix.map((k,n)=>(n?'L':'M')+RP[k][0]+' '+RP[k][1]).join('');$('#rtall').setAttribute('d',rpl(RO));
-$('#rtpts').innerHTML=RP.map((p,k)=>`<g class="pt" data-k="${k}"><circle class="ring" cx="${p[0]}" cy="${p[1]}" r="14"/><circle class="dot" cx="${p[0]}" cy="${p[1]}" r="5"/><text x="${p[0]+RL[k][1]}" y="${p[1]+RL[k][2]}">${RL[k][0]}</text></g>`).join('');
+$('#rtpts').innerHTML=RP.map((p,k)=>`<g class="pt" data-k="${k}"><circle class="ring" cx="${p[0]}" cy="${p[1]}" r="14"/><circle class="dot" cx="${p[0]}" cy="${p[1]}" r="5"/><text class="l${k}" x="${p[0]+RL[k][1]}" y="${p[1]+RL[k][2]}">${RL[k][0]}</text></g>`).join('');
 let rDay=-1;const rSet=i=>{if(i===rDay)return;rDay=i;const seq=i===11?RO:RO.slice(0,i+1),act=i===11?0:i;$('#prog').style.transform=`translateX(${-i*100}%)`;$('#rtdone').setAttribute('d',seq.length>1?rpl(seq):'');document.querySelectorAll('#rtpts .pt').forEach(g=>{const k=+g.dataset.k;g.classList.toggle('on',seq.includes(k));g.classList.toggle('act',k===act)});document.querySelectorAll('#rbar button').forEach((b,n)=>{b.classList.toggle('on',n<=i);b.setAttribute('aria-selected',n===i)});document.querySelectorAll('#prog .rday').forEach((a,n)=>a.toggleAttribute('inert',n!==i))};
 const rWide=matchMedia('(min-width:0px)'),rS=$('#rscroll');let rTick=0;const rScroll=()=>{rTick=0;if(!rWide.matches)return;const r=rS.getBoundingClientRect(),t=r.height-innerHeight;rSet(Math.min(11,Math.max(0,Math.floor(-r.top/t*12))))};addEventListener('scroll',()=>{if(!rTick){rTick=1;requestAnimationFrame(rScroll)}},{passive:true});document.addEventListener('click',e=>{const g=e.target.closest('[data-rgo]');if(!g||!rWide.matches)return;e.preventDefault();const top=rS.getBoundingClientRect().top+scrollY,t=rS.offsetHeight-innerHeight;scrollTo({top:g.dataset.rgo==='first'?top-64:top+t-2,behavior:'smooth'})});
 $('#rbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=[...$('#rbar').children].indexOf(b);if(!rWide.matches){rSet(n);return}const t=rS.offsetHeight-innerHeight;scrollTo({top:rS.getBoundingClientRect().top+scrollY+(n+.5)/12*t})});rSet(0);rScroll();
@@ -1330,10 +1334,8 @@ let demo=new URLSearchParams(location.search).get('state')||'';
 const stMail=()=>($('#b-mail').value.trim()||'Вашу пошту');
 const until=()=>{const t=new Date(Date.now()+3*864e5);return t.toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Kyiv'})+' за Києвом'};
 const STATES={
- payfail:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">Оплата не пройшла</h1><p>Банк відхилив оплату, ми нічого не списали. Каюта лишається за Вами ще 15 хвилин.</p><div class="btns"><a class="btn" href="#book">Спробувати ще раз</a><a class="btn ghost" href="#reserved">Зарезервувати на 72 години</a><a class="btn link" href="#ask">Написати нам</a></div>`,
  soldout:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">У категорії «Комфорт» вільних кают не лишилось</h1><p>В українській групі ще вільно: «Стандарт» від 9 900 $ або «Комфорт» на березневому рейсі.</p><div class="btns"><a class="btn" href="#book">Обрати іншу каюту</a><a class="btn ghost" href="#ask">Написати, якщо місце звільниться</a></div>`,
- expired:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">72 години минули, каюта повернулась у продаж</h1><p>Вона ще вільна, можна закріпити її зараз.</p><div class="btns"><a class="btn" href="#book">Сплатити депозит ${fmt(calc().dep)}</a></div>`,
- thanks:()=>{const v=curV(),r=calc();return `<h1 style="font-size:clamp(28px,3vw,40px)">Каюта Ваша. Ви їдете в Антарктиду:<br>${v.d}</h1><ol class="clean"><li>Договір і квитанція вже на ${esc(stMail())}.</li><li>Протягом тижня ми напишемо Вам і допоможемо обрати маршрут до Ушуаї.</li><li>Решту ${fmt(r.rest)} сплачуєте до ${v.pay}, нагадаємо листом за два тижні.</li></ol><div class="btns"><a class="btn" href="#top">Поділитися з тим, хто їде з Вами</a><a class="btn ghost" href="#book" data-again>Забронювати ще для своїх на цей рейс</a></div><p class="sm">Їде більше 4 людей? Перешліть цю кнопку друзям: рейс і група вже будуть обрані, лишиться вказати кількість людей і обрати каюти. Ця ж кнопка є в листі-підтвердженні.</p>`},
+ expired:()=>`<h1 style="font-size:clamp(28px,3vw,40px)">72 години минули, каюта повернулась у продаж</h1><p>Вона ще вільна, можна забронювати її знову.</p><div class="btns"><a class="btn" href="#book">Забронювати знову на 72 години</a></div>`,
  reserved:()=>`<h1 style="font-size:clamp(26px,2.6vw,36px);white-space:nowrap;max-width:none">Каюту заброньовано до ${until()}</h1><p><span class="rl">Ми зв'яжемося з Вами у WhatsApp${$('#b-tel').value.trim()?' за номером <span class="nw">'+esc($('#b-tel').value.trim())+'</span>':''}, відповімо на всі Ваші питання й допоможемо оплатити депозит</span><span class="rl">Копію броні надіслали на ${esc(stMail())}</span><span class="rl">Якщо не встигнете оплатити, каюта повернеться в продаж, з Вас нічого не спишемо</span></p>`.replace('<p>','<p style="max-width:none">')
 };
 
