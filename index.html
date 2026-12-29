@@ -45,6 +45,7 @@ a{color:inherit}
 header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 header.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;min-height:64px}
 .hwa{justify-self:end;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;white-space:nowrap}
+.hend{justify-self:end;display:flex;align-items:center;gap:24px}.lang{display:inline-flex;align-items:center;gap:6px;font-size:15px;white-space:nowrap;color:var(--mut)}.lang b{color:var(--ink,inherit);font-weight:600}.lang a{color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.lang a:hover{text-decoration:underline}
 .hwa svg{width:22px;height:22px;flex:none}
 .logo{font-weight:800;letter-spacing:.04em;font-size:18px;text-decoration:none}
 nav.menu{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
@@ -185,7 +186,7 @@ body.uxon .inv{display:inline-block}
 @media(max-width:700px){#askdlg{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0}#askdlg .adlg{display:block;min-height:100%}#askdlg .adph{display:none!important}#askdlg .adform{padding:20px 16px 0;min-height:100dvh;display:flex;flex-direction:column}#askdlg .adform h2{font-size:22px;margin:0 48px 4px 0}#askdlg .adform>p.sm{margin-bottom:12px}#askdlg textarea{height:96px}#askdlg .f{margin-bottom:10px}#askdlg form{display:flex;flex-direction:column;flex:1}#askdlg form .btns{position:sticky;bottom:0;background:var(--bg);margin-top:auto;padding:10px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}#askdlg form .btns .btn{flex:1}}
 
 .menubtn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.menubtn .ix{display:none}body.navopen .menubtn .ib{display:none}body.navopen .menubtn .ix{display:block}
-@media(max-width:900px){header.top .menubtn{border:0;padding:0;width:44px;justify-content:center;grid-column:4;grid-row:1}header.top .hwa{grid-column:3;grid-row:1}}
+@media(max-width:900px){header.top .menubtn{border:0;padding:0;width:44px;justify-content:center;grid-column:4;grid-row:1}header.top .hwa{grid-column:3;grid-row:1}header.top .hend{grid-column:3;grid-row:1;gap:12px}}
 
 .dacc .pday{border-top:0;padding:4px 0 24px}.dacc summary{font-size:18px;padding:16px 0}.dacc summary .d{width:92px}
 @media(max-width:600px){.dacc summary .d{width:72px}.dacc summary{font-size:16px}}
@@ -661,8 +662,8 @@ fieldset[data-s="4"] .opt .oq{flex-basis:100%;margin:6px 0 0 36px!important;max-
   <a href="#about">About</a><a href="#route">Itinerary</a><a href="#included">What’s included</a><a href="#vessel">Ship</a><a href="#ship">Cabins</a><a href="#getthere">Getting there</a><a href="#money">Terms</a>
  </nav>
  <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="ib" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ix" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
- <a class="hwa" href="https://wa.me/380670000000" aria-label="WhatsApp: +380 67 000 00 00"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>+380 67 000 00 00</span></a>
-</div></header>
+ <div class="hend"><span class="lang"><b aria-current="true">EN</b><span aria-hidden="true">/</span><a href="ua.html" hreflang="uk" lang="uk" aria-label="Українська версія" data-lang>UA</a></span><a class="hwa" href="https://wa.me/380670000000" aria-label="WhatsApp: +380 67 000 00 00"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>+380 67 000 00 00</span></a>
+</div></div></header>
 
 <!-- ===================== ЛЕНДИНГ ===================== -->
 <main id="landing" class="view on">
@@ -1394,5 +1395,6 @@ const L=document.createElement('div');L.className='obl2';L.innerHTML=out.join(''
 <script>(()=>{const mq=matchMedia('(max-width:600px)'),st=document.querySelector('.rsticky'),pr=document.getElementById('prog');if(!st||!pr)return;
 const fit=()=>{if(!mq.matches){st.style.removeProperty('--rdmax');return}let m=0;pr.querySelectorAll('.rday').forEach(d=>{const cs=getComputedStyle(d);let t=1e9,bt=-1e9;[...d.children].forEach(k=>{const c=getComputedStyle(k);if(c.display==='none')return;const q=k.getBoundingClientRect();t=Math.min(t,q.top-parseFloat(c.marginTop||0));bt=Math.max(bt,q.bottom+parseFloat(c.marginBottom||0))});if(bt>t)m=Math.max(m,bt-t+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom))});if(m)st.style.setProperty('--rdmax',Math.ceil(m+6)+'px');window.dispatchEvent(new Event('rfit'))};
 addEventListener('resize',fit);mq.addEventListener('change',fit);if(document.fonts)document.fonts.ready.then(fit);setTimeout(fit,60);setTimeout(fit,800);let lw=0;if(window.ResizeObserver)new ResizeObserver(()=>{const w=pr.clientWidth;if(w!==lw){lw=w;fit()}}).observe(pr)})()</script>
+<script>document.querySelectorAll("[data-lang]").forEach(a=>a.addEventListener("click",e=>{if(location.hash){e.preventDefault();location.href=a.getAttribute("href")+location.hash}}))</script>
 </body>
 </html>
